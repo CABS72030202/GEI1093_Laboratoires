@@ -23,6 +23,7 @@
 /* USER CODE BEGIN Includes */
 #include <stdio.h>    // snprintf
 #include <stdlib.h>   // atoi
+#include <string.h>   // strncmp
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -37,6 +38,8 @@
 #define K_RPM             (60.0f / (TS_S * COMPTES_PAR_TOUR))    // RPM = dcount × K_RPM
 #define N_HIST            100                                    // 100 × 10 ms = 1 s
 #define PWM_MAX           3999
+#define PWM_ZONE_MORTE    2350.0f   // juste sous ton seuil d'arrêt mesuré (2370)
+#define CONSIGNE_MAX_RPM  350.0f    // borne de sécurité sur la consigne (Max mesurée à 342)
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -76,6 +79,21 @@ char     cmd_buf[16];                   // commande en construction
 volatile uint8_t  cmd_len = 0;
 volatile uint8_t  uart_ready = 0;       // le flag de l'énoncé
 volatile uint32_t pwm_val = 0;          // rapport cyclique courant (0 à 3999)
+
+
+/* --- PID --- */
+volatile uint8_t  mode_pid = 0;        // 0 = PWM manuel, 1 = régulation PID
+volatile float    consigne_rpm = 0.0f; // vitesse de référence (RPM)
+volatile float    Kp = 2.0f;           // gains de départ (à régler)
+volatile float    Ki = 10.0f;
+volatile float    Kd = 0.0f;
+volatile float    coef_Ki = 0.0f;      // Ki * Ts  (précalculé)
+volatile float    coef_Kd = 0.0f;      // Kd / Ts  (précalculé)
+volatile float    u_pid = 0.0f;        // sortie du PID (= PWM)
+volatile float    erreur_rpm = 0.0f;   // pour les Live Expressions
+
+/* --- Mesure du temps d'exécution de l'ISR (TIM6) --- */
+volatile uint16_t duree_isr_ticks = 0; // 1 tick = 12,5 ns
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -93,6 +111,13 @@ static void MX_USART2_UART_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+
+/* Précalcule Ki·Ts et Kd/Ts HORS de l'ISR (aucune division dans l'interruption) */
+static void PID_MajCoefficients(void)
+{
+    coef_Ki = Ki * TS_S;
+    coef_Kd = Kd / TS_S;
+}
 
 /* USER CODE END 0 */
 
@@ -145,6 +170,9 @@ int main(void)
   HAL_TIM_Base_Start_IT(&htim5);                    // EN DERNIER : démarre la boucle 10 ms
 
   HAL_UART_Transmit(&huart2, (uint8_t*)"Lab1 pret\r\n", 11, 100);
+
+
+  PID_MajCoefficients();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -160,27 +188,60 @@ int main(void)
 	    if (flag_affichage)
 	    {
 	        flag_affichage = 0;
-	        char msg[64];
-	        int n = snprintf(msg, sizeof(msg), "Vitesse moy: %d RPM | PWM: %lu\r\n",
-	                         (int)vitesse_moy_rpm, (unsigned long)pwm_val);
+	        char msg[160];
+	        int n = snprintf(msg, sizeof(msg),
+	                "Cons: %5.1f | Vit moy: %6.1f RPM | PWM: %4lu | Kp: %.3f Ki: %.3f Kd: %.4f | ISR: %.2f us\r\n",
+	                consigne_rpm, vitesse_moy_rpm, (unsigned long)pwm_val,
+	                Kp, Ki, Kd,
+	                duree_isr_ticks * 0.0125f);
 	        HAL_UART_Transmit(&huart2, (uint8_t*)msg, n, 100);
 	    }
-
 	    /* --- Traitement d'une commande UART --- */
 	    if (uart_ready)
 	    {
-	        int val = atoi(cmd_buf);                 // "2000" -> 2000
-	        if (val < 0)       val = 0;
-	        if (val > PWM_MAX) val = PWM_MAX;
-	        pwm_val = (uint32_t)val;
-	        __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, pwm_val);
+	        char msg[64];
+	        int  n;
 
-	        char msg[32];
-	        int n = snprintf(msg, sizeof(msg), "PWM = %d\r\n", val);
+	        if (cmd_buf[0] == 'V')                              // V200 → consigne 200 RPM
+	        {
+	            float v = atof(&cmd_buf[1]);
+	            if (v < 0.0f)             v = 0.0f;
+	            if (v > CONSIGNE_MAX_RPM) v = CONSIGNE_MAX_RPM;
+	            consigne_rpm = v;
+	            mode_pid = 1;
+	            n = snprintf(msg, sizeof(msg), "Consigne = %.1f RPM (PID)\r\n", v);
+	        }
+	        else if (strncmp(cmd_buf, "KP", 2) == 0)
+	        {
+	            Kp = atof(&cmd_buf[2]);
+	            n = snprintf(msg, sizeof(msg), "Kp = %.4f\r\n", Kp);
+	        }
+	        else if (strncmp(cmd_buf, "KI", 2) == 0)
+	        {
+	            Ki = atof(&cmd_buf[2]);
+	            PID_MajCoefficients();
+	            n = snprintf(msg, sizeof(msg), "Ki = %.4f\r\n", Ki);
+	        }
+	        else if (strncmp(cmd_buf, "KD", 2) == 0)
+	        {
+	            Kd = atof(&cmd_buf[2]);
+	            PID_MajCoefficients();
+	            n = snprintf(msg, sizeof(msg), "Kd = %.5f\r\n", Kd);
+	        }
+	        else                                                // nombre seul → PWM manuel
+	        {
+	            int val = atoi(cmd_buf);
+	            if (val < 0)       val = 0;
+	            if (val > PWM_MAX) val = PWM_MAX;
+	            mode_pid = 0;                                   // d'abord couper le PID…
+	            pwm_val = (uint32_t)val;
+	            __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, pwm_val);   // …puis appliquer
+	            n = snprintf(msg, sizeof(msg), "PWM manuel = %d\r\n", val);
+	        }
+
 	        HAL_UART_Transmit(&huart2, (uint8_t*)msg, n, 100);
-
-	        cmd_len = 0;        // vider le tampon AVANT…
-	        uart_ready = 0;     // …de rouvrir la réception
+	        cmd_len = 0;
+	        uart_ready = 0;
 	    }
 	  }
   /* USER CODE END 3 */
@@ -559,37 +620,81 @@ static void MX_GPIO_Init(void)
 /* ===== Boucle temps réel : appelée toutes les 10 ms par TIM5 ===== */
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
-    if (htim->Instance == TIM5)
-    {
-        static float    somme = 0.0f;
-        static uint16_t n = 0;
+	 if (htim->Instance == TIM5)
+	    {
+	        uint16_t t0 = __HAL_TIM_GET_COUNTER(&htim6);     // chrono : début de l'ISR
 
-        cnt_enc = __HAL_TIM_GET_COUNTER(&htim1);
+	        static float    somme = 0.0f;
+	        static uint16_t n = 0;
+	        static float    e1 = 0.0f, e2 = 0.0f;            // e[k-1], e[k-2]
+	        static float    consigne_prec = 0.0f;
 
-        // Méthode naïve (démo du problème, point 4)
-        dcount_naif = (int32_t)cnt_enc - (int32_t)cnt_prec;
-        // Méthode corrigée : arithmétique modulo 2^16
-        dcount = (int16_t)(cnt_enc - cnt_prec);
-        cnt_prec = cnt_enc;
+	        /* ===== 1. Mesure de vitesse (étape 2, inchangé) ===== */
+	        cnt_enc = __HAL_TIM_GET_COUNTER(&htim1);
+	        dcount_naif = (int32_t)cnt_enc - (int32_t)cnt_prec;
+	        dcount = (int16_t)(cnt_enc - cnt_prec);
+	        cnt_prec = cnt_enc;
 
-        vitesse_rpm      = dcount      * K_RPM;
-        vitesse_naif_rpm = dcount_naif * K_RPM;
+	        vitesse_rpm      = dcount      * K_RPM;
+	        vitesse_naif_rpm = dcount_naif * K_RPM;
 
-        // Tables "static" pour les Live Expressions
-        hist_rpm[idx_hist]      = vitesse_rpm;
-        hist_naif_rpm[idx_hist] = vitesse_naif_rpm;
-        if (++idx_hist >= N_HIST) idx_hist = 0;
+	        hist_rpm[idx_hist]      = vitesse_rpm;
+	        hist_naif_rpm[idx_hist] = vitesse_naif_rpm;
+	        if (++idx_hist >= N_HIST) idx_hist = 0;
 
-        // Moyenne sur 1 s (100 échantillons)
-        somme += vitesse_rpm;
-        if (++n >= N_HIST)
-        {
-            vitesse_moy_rpm = somme / N_HIST;
-            somme = 0.0f;
-            n = 0;
-            flag_affichage = 1;
-        }
-    }
+	        somme += vitesse_rpm;
+	        if (++n >= N_HIST)
+	        {
+	            vitesse_moy_rpm = somme / N_HIST;
+	            somme = 0.0f;  n = 0;
+	            flag_affichage = 1;
+	        }
+
+	        /* ===== 2. Régulateur PID — forme incrémentale ===== */
+	        if (mode_pid)
+	        {
+	            float cons = consigne_rpm;
+
+	            if (cons <= 0.0f)                         // consigne nulle → arrêt propre
+	            {
+	                u_pid = 0.0f;
+	                e1 = 0.0f;  e2 = 0.0f;
+	                erreur_rpm = 0.0f;
+	            }
+	            else
+	            {
+	                float e = cons - vitesse_rpm;         // erreur e[k]
+
+	                if (consigne_prec <= 0.0f)            // démarrage depuis l'arrêt :
+	                {
+	                    u_pid = PWM_ZONE_MORTE;           //  → on saute la zone morte
+	                    e1 = 0.0f;  e2 = 0.0f;            //  → le 1er pas applique Kp·e complet
+	                }
+
+	                float du = Kp      * (e - e1)                   // P
+	                         + coef_Ki * e                          // I
+	                         + coef_Kd * (e - 2.0f * e1 + e2);      // D
+	                u_pid += du;                                    // u[k] = u[k-1] + Δu
+
+	                /* Saturation = anti-windup */
+	                if (u_pid > (float)PWM_MAX) u_pid = (float)PWM_MAX;
+	                if (u_pid < 0.0f)           u_pid = 0.0f;
+
+	                e2 = e1;  e1 = e;                     // décalage de l'historique
+	                erreur_rpm = e;
+	            }
+	            consigne_prec = cons;
+
+	            pwm_val = (uint32_t)u_pid;
+	            __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, pwm_val);
+	        }
+	        else
+	        {
+	            consigne_prec = 0.0f;   // au prochain passage en PID, on repartira de la zone morte
+	        }
+
+	        duree_isr_ticks = (uint16_t)(__HAL_TIM_GET_COUNTER(&htim6) - t0);   // chrono : fin
+	    }
 }
 
 /* ===== Réception UART : 1 caractère par interruption ===== */
