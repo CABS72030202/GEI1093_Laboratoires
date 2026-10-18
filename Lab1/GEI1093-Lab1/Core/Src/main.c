@@ -38,7 +38,7 @@
 #define K_RPM             (60.0f / (TS_S * COMPTES_PAR_TOUR))    // RPM = dcount × K_RPM
 #define N_HIST            100                                    // 100 × 10 ms = 1 s
 #define PWM_MAX           3999
-#define PWM_ZONE_MORTE    2350.0f   // juste sous ton seuil d'arrêt mesuré (2370)
+#define PWM_ZONE_MORTE    2350.0f   // juste sous le seuil d'arrêt mesuré (2370)
 #define CONSIGNE_MAX_RPM  350.0f    // borne de sécurité sur la consigne (Max mesurée à 342)
 /* USER CODE END PD */
 
@@ -85,8 +85,8 @@ volatile uint32_t pwm_val = 0;          // rapport cyclique courant (0 à 3999)
 volatile uint8_t  mode_pid = 0;        // 0 = PWM manuel, 1 = régulation PID
 volatile float    consigne_rpm = 0.0f; // vitesse de référence (RPM)
 volatile float    Kp = 2.0f;           // gains de départ (à régler)
-volatile float    Ki = 10.0f;
-volatile float    Kd = 0.0f;
+volatile float    Ki = 15.0f;
+volatile float    Kd = 0.005f;
 volatile float    coef_Ki = 0.0f;      // Ki * Ts  (précalculé)
 volatile float    coef_Kd = 0.0f;      // Kd / Ts  (précalculé)
 volatile float    u_pid = 0.0f;        // sortie du PID (= PWM)
@@ -156,6 +156,8 @@ int main(void)
   MX_TIM5_Init();
   MX_TIM6_Init();
   MX_USART2_UART_Init();
+
+
   /* USER CODE BEGIN 2 */
   // Sens de rotation : IN1 = 1, IN2 = 0
   HAL_GPIO_WritePin(GPIOC, GPIO_PIN_6, GPIO_PIN_SET);
@@ -196,6 +198,8 @@ int main(void)
 	                duree_isr_ticks * 0.0125f);
 	        HAL_UART_Transmit(&huart2, (uint8_t*)msg, n, 100);
 	    }
+
+
 	    /* --- Traitement d'une commande UART --- */
 	    if (uart_ready)
 	    {
