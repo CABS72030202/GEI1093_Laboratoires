@@ -21,7 +21,8 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include <stdio.h>    // snprintf
+#include <stdlib.h>   // atoi
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -31,7 +32,11 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-
+#define TS_S              0.01f                                  // période de TIM5 : 10 ms
+#define COMPTES_PAR_TOUR  (14.0f * 4.0f * 244904.0f / 12000.0f)  // ≈ 1142.9 comptes / tour de sortie
+#define K_RPM             (60.0f / (TS_S * COMPTES_PAR_TOUR))    // RPM = dcount × K_RPM
+#define N_HIST            100                                    // 100 × 10 ms = 1 s
+#define PWM_MAX           3999
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -52,7 +57,25 @@ TIM_HandleTypeDef htim6;
 UART_HandleTypeDef huart2;
 
 /* USER CODE BEGIN PV */
+/* --- Mesure de vitesse (écrites dans l'IT de TIM5) --- */
+volatile uint16_t cnt_enc = 0;          // lecture brute de TIM1
+volatile int16_t  dcount = 0;           // variation corrigée (passage par zéro géré)
+volatile int32_t  dcount_naif = 0;      // variation NAÏVE, pour la démo du point 4
+volatile float    vitesse_rpm = 0.0f;   // vitesse instantanée
+volatile float    vitesse_naif_rpm = 0.0f;
+volatile float    hist_rpm[N_HIST];     // table static (point 4)
+volatile float    hist_naif_rpm[N_HIST];
+volatile uint16_t idx_hist = 0;
+volatile float    vitesse_moy_rpm = 0.0f;   // moyenne sur 1 s
+volatile uint8_t  flag_affichage = 0;       // levé chaque seconde
+static   uint16_t cnt_prec = 0;
 
+/* --- UART --- */
+uint8_t  rx_octet;                      // caractère reçu
+char     cmd_buf[16];                   // commande en construction
+volatile uint8_t  cmd_len = 0;
+volatile uint8_t  uart_ready = 0;       // le flag de l'énoncé
+volatile uint32_t pwm_val = 0;          // rapport cyclique courant (0 à 3999)
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -109,7 +132,19 @@ int main(void)
   MX_TIM6_Init();
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
+  // Sens de rotation : IN1 = 1, IN2 = 0
+  HAL_GPIO_WritePin(GPIOC, GPIO_PIN_6, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(GPIOC, GPIO_PIN_8, GPIO_PIN_RESET);
 
+  HAL_TIM_Encoder_Start(&htim1, TIM_CHANNEL_ALL);   // encodeur
+  HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_1);         // PWM (0 % au départ)
+  HAL_TIM_Base_Start(&htim6);                       // chronomètre
+  HAL_UART_Receive_IT(&huart2, &rx_octet, 1);       // attend le 1er caractère
+
+  cnt_prec = __HAL_TIM_GET_COUNTER(&htim1);         // référence initiale
+  HAL_TIM_Base_Start_IT(&htim5);                    // EN DERNIER : démarre la boucle 10 ms
+
+  HAL_UART_Transmit(&huart2, (uint8_t*)"Lab1 pret\r\n", 11, 100);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -120,7 +155,34 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-  }
+
+	    /* --- Affichage de la vitesse moyenne, 1 fois par seconde --- */
+	    if (flag_affichage)
+	    {
+	        flag_affichage = 0;
+	        char msg[64];
+	        int n = snprintf(msg, sizeof(msg), "Vitesse moy: %d RPM | PWM: %lu\r\n",
+	                         (int)vitesse_moy_rpm, (unsigned long)pwm_val);
+	        HAL_UART_Transmit(&huart2, (uint8_t*)msg, n, 100);
+	    }
+
+	    /* --- Traitement d'une commande UART --- */
+	    if (uart_ready)
+	    {
+	        int val = atoi(cmd_buf);                 // "2000" -> 2000
+	        if (val < 0)       val = 0;
+	        if (val > PWM_MAX) val = PWM_MAX;
+	        pwm_val = (uint32_t)val;
+	        __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, pwm_val);
+
+	        char msg[32];
+	        int n = snprintf(msg, sizeof(msg), "PWM = %d\r\n", val);
+	        HAL_UART_Transmit(&huart2, (uint8_t*)msg, n, 100);
+
+	        cmd_len = 0;        // vider le tampon AVANT…
+	        uart_ready = 0;     // …de rouvrir la réception
+	    }
+	  }
   /* USER CODE END 3 */
 }
 
@@ -493,6 +555,64 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
+
+/* ===== Boucle temps réel : appelée toutes les 10 ms par TIM5 ===== */
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+{
+    if (htim->Instance == TIM5)
+    {
+        static float    somme = 0.0f;
+        static uint16_t n = 0;
+
+        cnt_enc = __HAL_TIM_GET_COUNTER(&htim1);
+
+        // Méthode naïve (démo du problème, point 4)
+        dcount_naif = (int32_t)cnt_enc - (int32_t)cnt_prec;
+        // Méthode corrigée : arithmétique modulo 2^16
+        dcount = (int16_t)(cnt_enc - cnt_prec);
+        cnt_prec = cnt_enc;
+
+        vitesse_rpm      = dcount      * K_RPM;
+        vitesse_naif_rpm = dcount_naif * K_RPM;
+
+        // Tables "static" pour les Live Expressions
+        hist_rpm[idx_hist]      = vitesse_rpm;
+        hist_naif_rpm[idx_hist] = vitesse_naif_rpm;
+        if (++idx_hist >= N_HIST) idx_hist = 0;
+
+        // Moyenne sur 1 s (100 échantillons)
+        somme += vitesse_rpm;
+        if (++n >= N_HIST)
+        {
+            vitesse_moy_rpm = somme / N_HIST;
+            somme = 0.0f;
+            n = 0;
+            flag_affichage = 1;
+        }
+    }
+}
+
+/* ===== Réception UART : 1 caractère par interruption ===== */
+void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
+{
+    if (huart->Instance == USART2)
+    {
+        if (rx_octet == '\r' || rx_octet == '\n')          // touche Entrée
+        {
+            if (cmd_len > 0)
+            {
+                cmd_buf[cmd_len] = '\0';
+                uart_ready = 1;                            // flag pour la boucle principale
+            }
+        }
+        else if (!uart_ready && cmd_len < sizeof(cmd_buf) - 1)
+        {
+            cmd_buf[cmd_len++] = rx_octet;
+        }
+        HAL_UART_Receive_IT(&huart2, &rx_octet, 1);        // ré-armer pour le suivant
+    }
+}
+
 
 /* USER CODE END 4 */
 
