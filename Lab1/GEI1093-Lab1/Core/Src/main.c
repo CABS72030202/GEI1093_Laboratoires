@@ -33,13 +33,18 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-#define TS_S              0.01f                                  // période de TIM5 : 10 ms
-#define COMPTES_PAR_TOUR  (14.0f * 4.0f * 244904.0f / 12000.0f)  // ≈ 1142.9 comptes / tour de sortie
-#define K_RPM             (60.0f / (TS_S * COMPTES_PAR_TOUR))    // RPM = dcount × K_RPM
-#define N_HIST            100                                    // 100 × 10 ms = 1 s
-#define PWM_MAX           3999
-#define PWM_ZONE_MORTE    2350.0f   // juste sous le seuil d'arrêt mesuré (2370)
-#define CONSIGNE_MAX_RPM  350.0f    // borne de sécurité sur la consigne (Max mesurée à 342)
+#define TS_S              	0.01f                                  // période de TIM5 : 10 ms
+#define COMPTES_PAR_TOUR  	(14.0f * 4.0f * 244904.0f / 12000.0f)  // ≈ 1142.9 comptes / tour de sortie
+#define K_RPM             	(60.0f / (TS_S * COMPTES_PAR_TOUR))    // RPM = dcount × K_RPM
+#define N_HIST            	100                                    // 100 × 10 ms = 1 s
+#define PWM_MAX           	3999
+#define PWM_ZONE_MORTE    	2350.0f   	// juste sous le seuil d'arrêt mesuré (2370)
+#define CONSIGNE_MAX_RPM  	350.0f    	// borne de sécurité sur la consigne (Max mesurée à 342)
+
+#define INA_ADDR			0x40 << 1	// adresse I2C du capteur de courant
+#define I_MAX_DEFAULT_mA	400.0f		// seuil de surintensité (mA)
+#define N_DEPASSEMENTS		10			// lectures consécutives > seuil
+volatile float i_max_mA = I_MAX_DEFAULT_mA;	// seuil actif (mA)
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -80,7 +85,6 @@ volatile uint8_t  cmd_len = 0;
 volatile uint8_t  uart_ready = 0;       // le flag de l'énoncé
 volatile uint32_t pwm_val = 0;          // rapport cyclique courant (0 à 3999)
 
-
 /* --- PID --- */
 volatile uint8_t  mode_pid = 0;        // 0 = PWM manuel, 1 = régulation PID
 volatile float    consigne_rpm = 0.0f; // vitesse de référence (RPM)
@@ -94,6 +98,17 @@ volatile float    erreur_rpm = 0.0f;   // pour les Live Expressions
 
 /* --- Mesure du temps d'exécution de l'ISR (TIM6) --- */
 volatile uint16_t duree_isr_ticks = 0; // 1 tick = 12,5 ns
+
+/* --- INA219 --- */
+uint8_t ina_cfg[2] 	 = {0x39, 0x9F};	// Config 0x399F : plage bus 32 V, PGA /8 (±320 mV → ±3,2 A avec 0,1 Ω), ADC 12 bits shunt + bus, mode continu
+uint8_t ina_calib[2] = {0x10, 0x00};	// Cal = trunc(0,04096 / (Current_LSB × R_shunt)) = trunc(0,04096 / (0,0001 × 0,1)) = 4096 = 0x1000
+volatile uint8_t  flag_ina    = 0;      // levé par TIM5, consommé par la boucle principale
+volatile float    i_mesure_mA = 0.0f;   // dernier courant lu
+volatile float    i_moy_mA    = 0.0f;   // moyenne sur 1 s (pour le point 4.2.3)
+volatile HAL_StatusTypeDef ina_status = HAL_OK;   // retour de la dernière lecture I2C
+volatile uint8_t  faute_verrouillee   = 0; 		  // 1 = moteur interdit jusqu'à "Reset"
+volatile uint16_t delai_coupure_ticks = 0; 		  // TIM6 : fin de lecture → PWM à 0 (1 tick = 12,5 ns)
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -159,6 +174,7 @@ int main(void)
 
 
   /* USER CODE BEGIN 2 */
+
   // Sens de rotation : IN1 = 1, IN2 = 0
   HAL_GPIO_WritePin(GPIOC, GPIO_PIN_6, GPIO_PIN_SET);
   HAL_GPIO_WritePin(GPIOC, GPIO_PIN_8, GPIO_PIN_RESET);
@@ -168,11 +184,19 @@ int main(void)
   HAL_TIM_Base_Start(&htim6);                       // chronomètre
   HAL_UART_Receive_IT(&huart2, &rx_octet, 1);       // attend le 1er caractère
 
+  // Setup INA219
+  if (HAL_I2C_Mem_Write(&hi2c1, INA_ADDR, 0x00, I2C_MEMADD_SIZE_8BIT, ina_cfg, 2, 100) != HAL_OK ||
+      HAL_I2C_Mem_Write(&hi2c1, INA_ADDR, 0x05, I2C_MEMADD_SIZE_8BIT, ina_calib, 2, 100) != HAL_OK)
+  {
+	  faute_verrouillee = 1;                               // capteur absent → moteur interdit
+	  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_SET);  // LD2 allumée
+	  HAL_UART_Transmit(&huart2, (uint8_t*)"Erreur init INA219\r\n", 20, 100);
+  }
+
   cnt_prec = __HAL_TIM_GET_COUNTER(&htim1);         // référence initiale
   HAL_TIM_Base_Start_IT(&htim5);                    // EN DERNIER : démarre la boucle 10 ms
 
   HAL_UART_Transmit(&huart2, (uint8_t*)"Lab1 pret\r\n", 11, 100);
-
 
   PID_MajCoefficients();
   /* USER CODE END 2 */
@@ -186,15 +210,90 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
 
+	  /* --- Lecture du courant non bloquante --- */
+	  if(flag_ina)
+	  {
+		  static float acc_i = 0.0f;		//
+		  static uint8_t acc_dep = 0;		//
+		  static uint16_t n_i = 0;			//
+		  uint8_t buf[2];					//
+
+		  flag_ina = 0;		// consume flag
+		  ina_status = HAL_I2C_Mem_Read(&hi2c1, INA_ADDR, 0x04, I2C_MEMADD_SIZE_8BIT, buf, 2, 5);	// get data
+		  uint16_t t_lecture = __HAL_TIM_GET_COUNTER(&htim6);	// chrono : lecture terminée
+
+		  if (ina_status == HAL_OK)
+		  {
+			  int16_t brut = (int16_t)((buf[0] << 8) | buf[1]);
+			  i_mesure_mA = brut * 0.1f;	// Current_LSB = 0,1 mA
+
+			  acc_i += i_mesure_mA;
+			  if (++n_i >= N_HIST)		// 100 × 10 ms = 1 s
+			  {
+				  i_moy_mA = acc_i / N_HIST;
+				  acc_i = 0.0f;
+				  n_i = 0;
+			  }
+		  }
+
+		  /* =====================================================================
+		   * Étape 4.2.3
+		   *
+		   *  PWM (%) | PWM (brut) | Courant (mA) | Vitesse (RPM)
+		   * ---------+------------+--------------+---------------
+		   *     0    |      0     |     25.1     |      0
+		   *    25    |   1000     |  37.0 ± 0.1  |      0
+		   *    50    |   2000     |  52.5 ± 0.1  |      0
+		   *    75    |   3000     |   119 ± 1    |   146 ± 2
+		   *   100    |   3999     |   182 ± 2    |   340 ± 1
+		   *
+		   * Rapport cyclique = CCR / (ARR + 1) = CCR / 4000
+		   * ===================================================================== */
+
+		  // Error detection
+		  if (!faute_verrouillee)
+		  {
+			  uint8_t nouvelle_faute = 0;
+			  if (ina_status != HAL_OK)
+				  nouvelle_faute = 1;      // erreur I2C → faute immédiate
+
+			  else if (i_mesure_mA > i_max_mA)
+			  {
+				  if (++acc_dep >= N_DEPASSEMENTS)
+					  nouvelle_faute = 1;
+			  }
+
+			  else
+				  acc_dep = 0;             // erreur non consécutive → on recommence
+
+			  if (nouvelle_faute)
+			  {
+				  faute_verrouillee = 1;                              // AVANT de couper le PWM
+				  __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, 0);    // coupure
+				  delai_coupure_ticks = (uint16_t)(__HAL_TIM_GET_COUNTER(&htim6) - t_lecture);
+				  pwm_val  = 0;
+				  mode_pid = 0;
+				  acc_dep  = 0;
+				  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_SET); // LD2 allumée
+				  char msg[96];
+				  int n = snprintf(msg, sizeof(msg),
+						  "FAUTE %s : I = %.1f mA, seuil = %.1f mA, delai = %.2f us -> tapez Reset\r\n",
+						  (ina_status != HAL_OK) ? "I2C" : "surintensite",
+						  i_mesure_mA, i_max_mA, delai_coupure_ticks * 0.0125f);
+				  HAL_UART_Transmit(&huart2, (uint8_t*)msg, n, 100);
+			  }
+		  }
+	  }
+
 	    /* --- Affichage de la vitesse moyenne, 1 fois par seconde --- */
 	    if (flag_affichage)
 	    {
 	        flag_affichage = 0;
 	        char msg[160];
 	        int n = snprintf(msg, sizeof(msg),
-	                "Cons: %5.1f | Vit moy: %6.1f RPM | PWM: %4lu | Kp: %.3f Ki: %.3f Kd: %.4f | ISR: %.2f us\r\n",
-	                consigne_rpm, vitesse_moy_rpm, (unsigned long)pwm_val,
-	                Kp, Ki, Kd,
+	                "Cons: %5.1f | Vit moy: %6.1f RPM | I moy: %6.1f mA | PWM: %4lu | Kp: %.3f Ki: %.3f Kd: %.4f | I max: %6.1f mA | ISR: %.2f us\r\n",
+	                consigne_rpm, vitesse_moy_rpm, i_moy_mA, (unsigned long)pwm_val,
+	                Kp, Ki, Kd, i_max_mA,
 	                duree_isr_ticks * 0.0125f);
 	        HAL_UART_Transmit(&huart2, (uint8_t*)msg, n, 100);
 	    }
@@ -206,7 +305,17 @@ int main(void)
 	        char msg[64];
 	        int  n;
 
-	        if (cmd_buf[0] == 'V')                              // V200 → consigne 200 RPM
+	        if (strcmp(cmd_buf, "Reset") == 0)              // Reset → déverrouille la faute
+	        {
+	            faute_verrouillee = 0;
+	            HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);
+	            n = snprintf(msg, sizeof(msg), "Faute effacee, moteur a l'arret\r\n");
+	        }
+	        else if (faute_verrouillee && cmd_buf[0] != 'I' && cmd_buf[0] != 'K')
+	        {
+	            n = snprintf(msg, sizeof(msg), "En faute : tapez Reset d'abord\r\n");
+	        }
+	        else if (cmd_buf[0] == 'V')                              // V200 → consigne 200 RPM
 	        {
 	            float v = atof(&cmd_buf[1]);
 	            if (v < 0.0f)             v = 0.0f;
@@ -214,6 +323,13 @@ int main(void)
 	            consigne_rpm = v;
 	            mode_pid = 1;
 	            n = snprintf(msg, sizeof(msg), "Consigne = %.1f RPM (PID)\r\n", v);
+	        }
+	        else if (cmd_buf[0] == 'I')                        // I200 → courant max 200 mA
+	        {
+	        	float i = atof(&cmd_buf[1]);
+	        	if (i < 0.0f)             i = 0.0f;
+	        	i_max_mA = i;
+	        	n = snprintf(msg, sizeof(msg), "Courant max = %.1f mA\r\n", i);
 	        }
 	        else if (strncmp(cmd_buf, "KP", 2) == 0)
 	        {
@@ -655,7 +771,13 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 	        }
 
 	        /* ===== 2. Régulateur PID — forme incrémentale ===== */
-	        if (mode_pid)
+	        if (faute_verrouillee)                        // moteur interdit : PWM forcé à 0
+	        {
+	            __HAL_TIM_SET_COMPARE(&htim2, TIM_CHANNEL_1, 0);
+	            u_pid = 0.0f;  e1 = 0.0f;  e2 = 0.0f;
+	            consigne_prec = 0.0f;                     // après Reset, on repartira de la zone morte
+	        }
+	        else if (mode_pid)
 	        {
 	            float cons = consigne_rpm;
 
@@ -696,6 +818,9 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 	        {
 	            consigne_prec = 0.0f;   // au prochain passage en PID, on repartira de la zone morte
 	        }
+
+	        /* ===== 3. Demande d'une lecture du courant à la boucle principale ===== */
+	        flag_ina = 1;
 
 	        duree_isr_ticks = (uint16_t)(__HAL_TIM_GET_COUNTER(&htim6) - t0);   // chrono : fin
 	    }
