@@ -14,13 +14,11 @@ Ce document présente les résultats obtenus sous la forme des tableaux demandé
 | A53 - fib_series, n = 69 | -O2, chaud | 1200    | 294        | 295,6       | 578        | 246,3           |
 | A53 - fib_rec, n = 20    | -O2, chaud | 1200    | 202 786    | 202 799,7   | 206 068    | 169 000,1       |
 
-FPGA : latence mesurée à l'ILA (`lab2_fpga/p1/iladata_1_n19.csv` et `iladata_1_n69.csv`), du front montant de `en` (échantillon 100) à l'apparition du résultat final ; F(20) = 6 765 à l'échantillon 124 et F(69) = 117 669 030 460 994 à l'échantillon 173. Latence = n + 4 cycles (4 cycles de démarrage, puis 1 terme par cycle). Fixe au cycle près : min = moy. = max.
-
 ### Tableau 3. Division Q16.16 : latence, débit et précision
 | Implémentation             | Conditions | f (MHz) | Latence moy. (cycles) | Latence max (cycles) | Débit (div/µs) | Erreur max (LSB) |
 |----------------            |:----------:|:-------:|:---------------------:|:--------------------:|:--------------:|:----------------:|
-| FPGA - NR, 1 itération     | -          | 100     | | | | |
-| FPGA - NR, 2 itérations    | -          | 100     | | | | |
+| FPGA - NR, 1 itération     | -          | 100     | 14 | 14 | 7,1 | 2 135 |
+| FPGA - NR, 2 itérations    | -          | 100     | 20 | 20 | 5,0 | 1 091 |
 | A53 - div_nr, 0 itération  | -O2, chaud | 1200    | 25,0                  | 517                  | —              | 981 968          |
 | A53 - div_nr, 1 itération  | -O2, chaud | 1200    | 85,8                  | 890                  | —              | 240              |
 | A53 - div_nr, 2 itérations | -O2, chaud | 1200    | 96,7                  | 811                  | 26,7           | 3                |
@@ -42,5 +40,5 @@ FPGA : latence mesurée à l'ILA (`lab2_fpga/p1/iladata_1_n19.csv` et `iladata_1
 | Algorithme              | LUT | FF | DSP48E2 | BRAM | WNS (ns) |
 |----------------         |:---:|:--:|:-------:|:----:|:--------:|
 | Fibonacci               | 1 461 | 2 605 | 1 | 1,5 | 7,410 |
-| Division Newton-Raphson | | | | | |
-| Matrice x vecteur       | | | | | |
+| Division Newton-Raphson | 1 491 | 2 825 | 12 | 3 |  |
+| Matrice x vecteur       | 3 437 | 6 406 | 16 | 72,5 | 5,017 |

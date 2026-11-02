@@ -3,7 +3,7 @@
 <!--                                                         -->
 <!-- Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.   -->
 
-<Project Version="7" Minor="61" Path="C:/Users/yoyol/lab02p2/lab02p2.xpr">
+<Project Version="7" Minor="61" Path="C:/Users/sebas/Repositories/GEI1093_Laboratoires/Lab2/lab2_fpga/p2/lab02p2/lab02p2.xpr">
   <DefaultLaunch Dir="$PRUNDIR"/>
   <Configuration>
     <Option Name="Id" Val="46a6152ddb9e4cb19d64ea22d8503d7d"/>
@@ -43,8 +43,7 @@
     <Option Name="SimulatorGccVersionRiviera" Val="9.3.0"/>
     <Option Name="SimulatorGccVersionActiveHdl" Val="9.3.0"/>
     <Option Name="TargetLanguage" Val="VHDL"/>
-    <Option Name="BoardPart" Val="avnet.com:zuboard_1cg:part0:1.0"/>
-    <Option Name="BoardPartRepoPaths" Val="$PPRDIR/../AppData/Roaming/Xilinx/Vivado/2022.2/xhub/board_store/xilinx_board_store"/>
+    <Option Name="BoardPart" Val=""/>
     <Option Name="ActiveSimSet" Val="sim_1"/>
     <Option Name="DefaultLib" Val="xil_defaultlib"/>
     <Option Name="ProjectType" Val="Default"/>
@@ -98,14 +97,14 @@
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
-        <CompFileExtendedInfo CompFileName="design_p2.bd" FileRelPathName="ip/design_p2_vio_0_0/design_p2_vio_0_0.xci">
-          <Proxy FileSetName="design_p2_vio_0_0"/>
-        </CompFileExtendedInfo>
         <CompFileExtendedInfo CompFileName="design_p2.bd" FileRelPathName="ip/design_p2_zynq_ultra_ps_e_0_0/design_p2_zynq_ultra_ps_e_0_0.xci">
           <Proxy FileSetName="design_p2_zynq_ultra_ps_e_0_0"/>
         </CompFileExtendedInfo>
         <CompFileExtendedInfo CompFileName="design_p2.bd" FileRelPathName="ip/design_p2_Newton_Rhapson_0_0/design_p2_Newton_Rhapson_0_0.xci">
           <Proxy FileSetName="design_p2_Newton_Rhapson_0_0"/>
+        </CompFileExtendedInfo>
+        <CompFileExtendedInfo CompFileName="design_p2.bd" FileRelPathName="ip/design_p2_vio_0_0/design_p2_vio_0_0.xci">
+          <Proxy FileSetName="design_p2_vio_0_0"/>
         </CompFileExtendedInfo>
         <CompFileExtendedInfo CompFileName="design_p2.bd" FileRelPathName="ip/design_p2_ila_0_0/design_p2_ila_0_0.xci">
           <Proxy FileSetName="design_p2_ila_0_0"/>
@@ -219,9 +218,7 @@
     </Run>
     <Run Id="design_p2_vio_0_0_synth_1" Type="Ft3:Synth" SrcSet="design_p2_vio_0_0" Part="xczu1cg-sbva484-1-e" ConstrsSet="design_p2_vio_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/design_p2_vio_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/design_p2_vio_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/design_p2_vio_0_0_synth_1">
       <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2022">
-          <Desc>Vivado Synthesis Defaults</Desc>
-        </StratHandle>
+        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2022"/>
         <Step Id="synth_design"/>
       </Strategy>
       <GeneratedRun Dir="$PRUNDIR" File="gen_run.xml"/>
@@ -231,9 +228,7 @@
     </Run>
     <Run Id="design_p2_zynq_ultra_ps_e_0_0_synth_1" Type="Ft3:Synth" SrcSet="design_p2_zynq_ultra_ps_e_0_0" Part="xczu1cg-sbva484-1-e" ConstrsSet="design_p2_zynq_ultra_ps_e_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/design_p2_zynq_ultra_ps_e_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/design_p2_zynq_ultra_ps_e_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/design_p2_zynq_ultra_ps_e_0_0_synth_1">
       <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2022">
-          <Desc>Vivado Synthesis Defaults</Desc>
-        </StratHandle>
+        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2022"/>
         <Step Id="synth_design"/>
       </Strategy>
       <GeneratedRun Dir="$PRUNDIR" File="gen_run.xml"/>
@@ -243,9 +238,7 @@
     </Run>
     <Run Id="design_p2_Newton_Rhapson_0_0_synth_1" Type="Ft3:Synth" SrcSet="design_p2_Newton_Rhapson_0_0" Part="xczu1cg-sbva484-1-e" ConstrsSet="design_p2_Newton_Rhapson_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/design_p2_Newton_Rhapson_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/design_p2_Newton_Rhapson_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/design_p2_Newton_Rhapson_0_0_synth_1">
       <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2022">
-          <Desc>Vivado Synthesis Defaults</Desc>
-        </StratHandle>
+        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2022"/>
         <Step Id="synth_design"/>
       </Strategy>
       <GeneratedRun Dir="$PRUNDIR" File="gen_run.xml"/>
@@ -255,9 +248,7 @@
     </Run>
     <Run Id="design_p2_ila_0_0_synth_1" Type="Ft3:Synth" SrcSet="design_p2_ila_0_0" Part="xczu1cg-sbva484-1-e" ConstrsSet="design_p2_ila_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/design_p2_ila_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/design_p2_ila_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/design_p2_ila_0_0_synth_1">
       <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2022">
-          <Desc>Vivado Synthesis Defaults</Desc>
-        </StratHandle>
+        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2022"/>
         <Step Id="synth_design"/>
       </Strategy>
       <GeneratedRun Dir="$PRUNDIR" File="gen_run.xml"/>
@@ -285,9 +276,7 @@
     </Run>
     <Run Id="design_p2_vio_0_0_impl_1" Type="Ft2:EntireDesign" Part="xczu1cg-sbva484-1-e" ConstrsSet="design_p2_vio_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="design_p2_vio_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/design_p2_vio_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/design_p2_vio_0_0_impl_1">
       <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2022">
-          <Desc>Default settings for Implementation.</Desc>
-        </StratHandle>
+        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2022"/>
         <Step Id="init_design"/>
         <Step Id="opt_design"/>
         <Step Id="power_opt_design"/>
@@ -304,9 +293,7 @@
     </Run>
     <Run Id="design_p2_zynq_ultra_ps_e_0_0_impl_1" Type="Ft2:EntireDesign" Part="xczu1cg-sbva484-1-e" ConstrsSet="design_p2_zynq_ultra_ps_e_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="design_p2_zynq_ultra_ps_e_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/design_p2_zynq_ultra_ps_e_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/design_p2_zynq_ultra_ps_e_0_0_impl_1">
       <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2022">
-          <Desc>Default settings for Implementation.</Desc>
-        </StratHandle>
+        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2022"/>
         <Step Id="init_design"/>
         <Step Id="opt_design"/>
         <Step Id="power_opt_design"/>
@@ -323,9 +310,7 @@
     </Run>
     <Run Id="design_p2_Newton_Rhapson_0_0_impl_1" Type="Ft2:EntireDesign" Part="xczu1cg-sbva484-1-e" ConstrsSet="design_p2_Newton_Rhapson_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="design_p2_Newton_Rhapson_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/design_p2_Newton_Rhapson_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/design_p2_Newton_Rhapson_0_0_impl_1">
       <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2022">
-          <Desc>Default settings for Implementation.</Desc>
-        </StratHandle>
+        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2022"/>
         <Step Id="init_design"/>
         <Step Id="opt_design"/>
         <Step Id="power_opt_design"/>
@@ -342,9 +327,7 @@
     </Run>
     <Run Id="design_p2_ila_0_0_impl_1" Type="Ft2:EntireDesign" Part="xczu1cg-sbva484-1-e" ConstrsSet="design_p2_ila_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="design_p2_ila_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/design_p2_ila_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/design_p2_ila_0_0_impl_1">
       <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2022">
-          <Desc>Default settings for Implementation.</Desc>
-        </StratHandle>
+        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2022"/>
         <Step Id="init_design"/>
         <Step Id="opt_design"/>
         <Step Id="power_opt_design"/>
@@ -360,9 +343,7 @@
       <RQSFiles/>
     </Run>
   </Runs>
-  <Board>
-    <Jumpers/>
-  </Board>
+  <Board/>
   <DashboardSummary Version="1" Minor="0">
     <Dashboards>
       <Dashboard Name="default_dashboard">

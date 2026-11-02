@@ -9,12 +9,12 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="100"></ZoomStartTime>
-      <ZoomEndTime time="121"></ZoomEndTime>
-      <Cursor1Time time="107"></Cursor1Time>
+      <ZoomStartTime time="73"></ZoomStartTime>
+      <ZoomEndTime time="281"></ZoomEndTime>
+      <Cursor1Time time="173"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="274"></NameColumnWidth>
+      <NameColumnWidth column_width="268"></NameColumnWidth>
       <ValueColumnWidth column_width="90"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="2" />
