@@ -1,0 +1,23 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"1.5",
+   "Default View_TopLeft":"-51,-331",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.0r6  2020-01-29 bk=1.5227 VDI=41 GEI=36 GUI=JA:10.0 non-TLS
+#  -string -flagsOSRD
+preplace inst zynq_ultra_ps_e_0 -pg 1 -lvl 2 -x 860 -y 90 -defaultsOSRD
+preplace inst fibonnaci_0 -pg 1 -lvl 1 -x 450 -y -200 -defaultsOSRD
+preplace inst vio_0 -pg 1 -lvl 2 -x 860 -y -220 -defaultsOSRD -resize 225 93
+preplace inst ila_0 -pg 1 -lvl 1 -x 450 -y 60 -defaultsOSRD
+preplace netloc zynq_ultra_ps_e_0_pl_clk0 1 0 3 20 -100 630J -100 1080
+preplace netloc fibonnaci_0_fibonnaci_output 1 0 2 30 -20 640
+preplace netloc vio_0_probe_out1 1 0 3 10 -290 NJ -290 1090
+preplace netloc vio_0_probe_out0 1 0 3 10 -110 NJ -110 1080
+levelinfo -pg 1 -10 450 860 1120
+pagesize -pg 1 -db -bbox -sgen -10 -350 1120 180
+"
+}
+{
+   "da_clkrst_cnt":"1",
+   "da_zynq_ultra_ps_e_cnt":"1"
+}
