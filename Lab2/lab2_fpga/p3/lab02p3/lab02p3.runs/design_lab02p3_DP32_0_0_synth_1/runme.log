@@ -1,0 +1,1098 @@
+
+*** Running vivado
+    with args -log design_lab02p3_DP32_0_0.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_lab02p3_DP32_0_0.tcl
+
+
+
+****** Vivado v2022.2 (64-bit)
+  **** SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+  **** IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source design_lab02p3_DP32_0_0.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/Xilinx/tempReel/p3/netlist/ip'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/2022/Vivado/2022.2/data/ip'.
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: design_lab02p3_DP32_0_0
+Command: synth_design -top design_lab02p3_DP32_0_0 -part xczu1cg-sbva484-1-e -incremental_mode off -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xczu1cg'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xczu1cg'
+INFO: [Device 21-403] Loading part xczu1cg-sbva484-1-e
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 12908
+INFO: [Synth 8-11241] undeclared symbol 'REGCCE', assumed default net type 'wire' [C:/Xilinx/2022/Vivado/2022.2/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:2170]
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1347.746 ; gain = 405.969
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'design_lab02p3_DP32_0_0' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/synth/design_lab02p3_DP32_0_0.vhd:84]
+INFO: [Synth 8-3491] module 'dp32' declared at 'c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32.vhd:2224' bound to instance 'U0' of component 'dp32' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/synth/design_lab02p3_DP32_0_0.vhd:179]
+INFO: [Synth 8-638] synthesizing module 'dp32' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32.vhd:2248]
+INFO: [Synth 8-638] synthesizing module 'dp32_default_clock_driver' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32.vhd:2204]
+INFO: [Synth 8-638] synthesizing module 'xlclockdriver' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/xlclockdriver_rd.vhd:59]
+	Parameter width bound to: 1 - type: integer 
+	Parameter init_index bound to: 0 - type: integer 
+	Parameter init_value bound to: 4'b0000 
+	Parameter latency bound to: 1 - type: integer 
+INFO: [Synth 8-3491] module 'synth_reg_w_init' declared at 'c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/synth_reg_w_init.vhd:31' bound to instance 'clr_reg' of component 'synth_reg_w_init' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/xlclockdriver_rd.vhd:236]
+INFO: [Synth 8-638] synthesizing module 'synth_reg_w_init' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/synth_reg_w_init.vhd:47]
+	Parameter width bound to: 1 - type: integer 
+	Parameter init_index bound to: 0 - type: integer 
+	Parameter init_value bound to: 4'b0000 
+INFO: [Synth 8-3491] module 'single_reg_w_init' declared at 'c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:22' bound to instance 'reg_comp' of component 'single_reg_w_init' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/synth_reg_w_init.vhd:79]
+INFO: [Synth 8-638] synthesizing module 'single_reg_w_init' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:37]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-256] done synthesizing module 'single_reg_w_init' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:37]
+INFO: [Synth 8-256] done synthesizing module 'synth_reg_w_init' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/synth_reg_w_init.vhd:47]
+INFO: [Synth 8-256] done synthesizing module 'xlclockdriver' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/xlclockdriver_rd.vhd:59]
+INFO: [Synth 8-256] done synthesizing module 'dp32_default_clock_driver' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32.vhd:2204]
+INFO: [Synth 8-638] synthesizing module 'dp32_struct' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32.vhd:129]
+INFO: [Synth 8-638] synthesizing module 'dp32_en_latch_rising_edge' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32.vhd:57]
+INFO: [Synth 8-638] synthesizing module 'dp32_subsystem1' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32.vhd:14]
+INFO: [Synth 8-638] synthesizing module 'sysgen_inverter_6a3b27878d' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:962]
+INFO: [Synth 8-256] done synthesizing module 'sysgen_inverter_6a3b27878d' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:962]
+INFO: [Synth 8-638] synthesizing module 'sysgen_logical_e54abc4b84' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:1006]
+INFO: [Synth 8-256] done synthesizing module 'sysgen_logical_e54abc4b84' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:1006]
+INFO: [Synth 8-256] done synthesizing module 'dp32_subsystem1' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32.vhd:14]
+INFO: [Synth 8-638] synthesizing module 'sysgen_constant_ffee4a57ed' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:942]
+INFO: [Synth 8-256] done synthesizing module 'sysgen_constant_ffee4a57ed' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:942]
+INFO: [Synth 8-638] synthesizing module 'dp32_xlregister' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:816]
+	Parameter width bound to: 1 - type: integer 
+	Parameter init_index bound to: 2 - type: integer 
+	Parameter init_value bound to: 1'b0 
+	Parameter latency bound to: 1 - type: integer 
+INFO: [Synth 8-3491] module 'synth_reg_w_init' declared at 'c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/synth_reg_w_init.vhd:31' bound to instance 'synth_reg_inst' of component 'synth_reg_w_init' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:842]
+INFO: [Synth 8-638] synthesizing module 'synth_reg_w_init__parameterized1' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/synth_reg_w_init.vhd:47]
+	Parameter width bound to: 1 - type: integer 
+	Parameter init_index bound to: 2 - type: integer 
+	Parameter init_value bound to: 1'b0 
+INFO: [Synth 8-3491] module 'single_reg_w_init' declared at 'c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:22' bound to instance 'reg_comp' of component 'single_reg_w_init' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/synth_reg_w_init.vhd:79]
+INFO: [Synth 8-638] synthesizing module 'single_reg_w_init__parameterized1' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:37]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-256] done synthesizing module 'single_reg_w_init__parameterized1' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:37]
+INFO: [Synth 8-256] done synthesizing module 'synth_reg_w_init__parameterized1' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/synth_reg_w_init.vhd:47]
+INFO: [Synth 8-256] done synthesizing module 'dp32_xlregister' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:816]
+INFO: [Synth 8-256] done synthesizing module 'dp32_en_latch_rising_edge' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32.vhd:57]
+INFO: [Synth 8-638] synthesizing module 'dp32_xladdsub' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:1110]
+INFO: [Synth 8-3491] module 'dp32_c_addsub_v12_0_i0' declared at 'c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_c_addsub_v12_0_i0/synth/dp32_c_addsub_v12_0_i0.vhd:59' bound to instance 'core_instance0' of component 'dp32_c_addsub_v12_0_i0' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:1215]
+INFO: [Synth 8-638] synthesizing module 'dp32_c_addsub_v12_0_i0' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_c_addsub_v12_0_i0/synth/dp32_c_addsub_v12_0_i0.vhd:69]
+	Parameter C_VERBOSITY bound to: 0 - type: integer 
+	Parameter C_XDEVICEFAMILY bound to: zynquplus - type: string 
+	Parameter C_IMPLEMENTATION bound to: 0 - type: integer 
+	Parameter C_A_WIDTH bound to: 33 - type: integer 
+	Parameter C_B_WIDTH bound to: 33 - type: integer 
+	Parameter C_OUT_WIDTH bound to: 33 - type: integer 
+	Parameter C_CE_OVERRIDES_SCLR bound to: 0 - type: integer 
+	Parameter C_A_TYPE bound to: 0 - type: integer 
+	Parameter C_B_TYPE bound to: 0 - type: integer 
+	Parameter C_LATENCY bound to: 1 - type: integer 
+	Parameter C_ADD_MODE bound to: 0 - type: integer 
+	Parameter C_B_CONSTANT bound to: 0 - type: integer 
+	Parameter C_B_VALUE bound to: 000000000000000000000000000000000 - type: string 
+	Parameter C_AINIT_VAL bound to: 0 - type: string 
+	Parameter C_SINIT_VAL bound to: 0 - type: string 
+	Parameter C_CE_OVERRIDES_BYPASS bound to: 1 - type: integer 
+	Parameter C_BYPASS_LOW bound to: 0 - type: integer 
+	Parameter C_SCLR_OVERRIDES_SSET bound to: 1 - type: integer 
+	Parameter C_HAS_C_IN bound to: 0 - type: integer 
+	Parameter C_HAS_C_OUT bound to: 0 - type: integer 
+	Parameter C_BORROW_LOW bound to: 1 - type: integer 
+	Parameter C_HAS_CE bound to: 1 - type: integer 
+	Parameter C_HAS_BYPASS bound to: 0 - type: integer 
+	Parameter C_HAS_SCLR bound to: 0 - type: integer 
+	Parameter C_HAS_SSET bound to: 0 - type: integer 
+	Parameter C_HAS_SINIT bound to: 0 - type: integer 
+INFO: [Synth 8-3491] module 'c_addsub_v12_0_14' declared at 'c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_c_counter_binary_v12_0_i0/hdl/c_addsub_v12_0_vh_rfs.vhd:7026' bound to instance 'U0' of component 'c_addsub_v12_0_14' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_c_addsub_v12_0_i0/synth/dp32_c_addsub_v12_0_i0.vhd:136]
+INFO: [Synth 8-256] done synthesizing module 'dp32_c_addsub_v12_0_i0' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_c_addsub_v12_0_i0/synth/dp32_c_addsub_v12_0_i0.vhd:69]
+INFO: [Synth 8-256] done synthesizing module 'dp32_xladdsub' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:1110]
+INFO: [Synth 8-638] synthesizing module 'dp32_xladdsub__parameterized0' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:1110]
+INFO: [Synth 8-3491] module 'dp32_c_addsub_v12_0_i1' declared at 'c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_c_addsub_v12_0_i1/synth/dp32_c_addsub_v12_0_i1.vhd:59' bound to instance 'core_instance1' of component 'dp32_c_addsub_v12_0_i1' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:1226]
+INFO: [Synth 8-638] synthesizing module 'dp32_c_addsub_v12_0_i1' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_c_addsub_v12_0_i1/synth/dp32_c_addsub_v12_0_i1.vhd:69]
+	Parameter C_VERBOSITY bound to: 0 - type: integer 
+	Parameter C_XDEVICEFAMILY bound to: zynquplus - type: string 
+	Parameter C_IMPLEMENTATION bound to: 0 - type: integer 
+	Parameter C_A_WIDTH bound to: 34 - type: integer 
+	Parameter C_B_WIDTH bound to: 34 - type: integer 
+	Parameter C_OUT_WIDTH bound to: 34 - type: integer 
+	Parameter C_CE_OVERRIDES_SCLR bound to: 0 - type: integer 
+	Parameter C_A_TYPE bound to: 0 - type: integer 
+	Parameter C_B_TYPE bound to: 0 - type: integer 
+	Parameter C_LATENCY bound to: 1 - type: integer 
+	Parameter C_ADD_MODE bound to: 0 - type: integer 
+	Parameter C_B_CONSTANT bound to: 0 - type: integer 
+	Parameter C_B_VALUE bound to: 0000000000000000000000000000000000 - type: string 
+	Parameter C_AINIT_VAL bound to: 0 - type: string 
+	Parameter C_SINIT_VAL bound to: 0 - type: string 
+	Parameter C_CE_OVERRIDES_BYPASS bound to: 1 - type: integer 
+	Parameter C_BYPASS_LOW bound to: 0 - type: integer 
+	Parameter C_SCLR_OVERRIDES_SSET bound to: 1 - type: integer 
+	Parameter C_HAS_C_IN bound to: 0 - type: integer 
+	Parameter C_HAS_C_OUT bound to: 0 - type: integer 
+	Parameter C_BORROW_LOW bound to: 1 - type: integer 
+	Parameter C_HAS_CE bound to: 1 - type: integer 
+	Parameter C_HAS_BYPASS bound to: 0 - type: integer 
+	Parameter C_HAS_SCLR bound to: 0 - type: integer 
+	Parameter C_HAS_SSET bound to: 0 - type: integer 
+	Parameter C_HAS_SINIT bound to: 0 - type: integer 
+INFO: [Synth 8-3491] module 'c_addsub_v12_0_14' declared at 'c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_c_counter_binary_v12_0_i0/hdl/c_addsub_v12_0_vh_rfs.vhd:7026' bound to instance 'U0' of component 'c_addsub_v12_0_14' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_c_addsub_v12_0_i1/synth/dp32_c_addsub_v12_0_i1.vhd:136]
+INFO: [Synth 8-256] done synthesizing module 'dp32_c_addsub_v12_0_i1' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_c_addsub_v12_0_i1/synth/dp32_c_addsub_v12_0_i1.vhd:69]
+INFO: [Synth 8-256] done synthesizing module 'dp32_xladdsub__parameterized0' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:1110]
+INFO: [Synth 8-638] synthesizing module 'dp32_xladdsub__parameterized1' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:1110]
+INFO: [Synth 8-3491] module 'dp32_c_addsub_v12_0_i2' declared at 'c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_c_addsub_v12_0_i2/synth/dp32_c_addsub_v12_0_i2.vhd:59' bound to instance 'core_instance2' of component 'dp32_c_addsub_v12_0_i2' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:1237]
+INFO: [Synth 8-638] synthesizing module 'dp32_c_addsub_v12_0_i2' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_c_addsub_v12_0_i2/synth/dp32_c_addsub_v12_0_i2.vhd:69]
+	Parameter C_VERBOSITY bound to: 0 - type: integer 
+	Parameter C_XDEVICEFAMILY bound to: zynquplus - type: string 
+	Parameter C_IMPLEMENTATION bound to: 0 - type: integer 
+	Parameter C_A_WIDTH bound to: 35 - type: integer 
+	Parameter C_B_WIDTH bound to: 35 - type: integer 
+	Parameter C_OUT_WIDTH bound to: 35 - type: integer 
+	Parameter C_CE_OVERRIDES_SCLR bound to: 0 - type: integer 
+	Parameter C_A_TYPE bound to: 0 - type: integer 
+	Parameter C_B_TYPE bound to: 0 - type: integer 
+	Parameter C_LATENCY bound to: 1 - type: integer 
+	Parameter C_ADD_MODE bound to: 0 - type: integer 
+	Parameter C_B_CONSTANT bound to: 0 - type: integer 
+	Parameter C_B_VALUE bound to: 00000000000000000000000000000000000 - type: string 
+	Parameter C_AINIT_VAL bound to: 0 - type: string 
+	Parameter C_SINIT_VAL bound to: 0 - type: string 
+	Parameter C_CE_OVERRIDES_BYPASS bound to: 1 - type: integer 
+	Parameter C_BYPASS_LOW bound to: 0 - type: integer 
+	Parameter C_SCLR_OVERRIDES_SSET bound to: 1 - type: integer 
+	Parameter C_HAS_C_IN bound to: 0 - type: integer 
+	Parameter C_HAS_C_OUT bound to: 0 - type: integer 
+	Parameter C_BORROW_LOW bound to: 1 - type: integer 
+	Parameter C_HAS_CE bound to: 1 - type: integer 
+	Parameter C_HAS_BYPASS bound to: 0 - type: integer 
+	Parameter C_HAS_SCLR bound to: 0 - type: integer 
+	Parameter C_HAS_SSET bound to: 0 - type: integer 
+	Parameter C_HAS_SINIT bound to: 0 - type: integer 
+INFO: [Synth 8-3491] module 'c_addsub_v12_0_14' declared at 'c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_c_counter_binary_v12_0_i0/hdl/c_addsub_v12_0_vh_rfs.vhd:7026' bound to instance 'U0' of component 'c_addsub_v12_0_14' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_c_addsub_v12_0_i2/synth/dp32_c_addsub_v12_0_i2.vhd:136]
+INFO: [Synth 8-256] done synthesizing module 'dp32_c_addsub_v12_0_i2' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_c_addsub_v12_0_i2/synth/dp32_c_addsub_v12_0_i2.vhd:69]
+INFO: [Synth 8-256] done synthesizing module 'dp32_xladdsub__parameterized1' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:1110]
+INFO: [Synth 8-638] synthesizing module 'dp32_xladdsub__parameterized2' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:1110]
+INFO: [Synth 8-3491] module 'dp32_c_addsub_v12_0_i3' declared at 'c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_c_addsub_v12_0_i3/synth/dp32_c_addsub_v12_0_i3.vhd:59' bound to instance 'core_instance3' of component 'dp32_c_addsub_v12_0_i3' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:1248]
+INFO: [Synth 8-638] synthesizing module 'dp32_c_addsub_v12_0_i3' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_c_addsub_v12_0_i3/synth/dp32_c_addsub_v12_0_i3.vhd:69]
+	Parameter C_VERBOSITY bound to: 0 - type: integer 
+	Parameter C_XDEVICEFAMILY bound to: zynquplus - type: string 
+	Parameter C_IMPLEMENTATION bound to: 0 - type: integer 
+	Parameter C_A_WIDTH bound to: 36 - type: integer 
+	Parameter C_B_WIDTH bound to: 36 - type: integer 
+	Parameter C_OUT_WIDTH bound to: 36 - type: integer 
+	Parameter C_CE_OVERRIDES_SCLR bound to: 0 - type: integer 
+	Parameter C_A_TYPE bound to: 0 - type: integer 
+	Parameter C_B_TYPE bound to: 0 - type: integer 
+	Parameter C_LATENCY bound to: 1 - type: integer 
+	Parameter C_ADD_MODE bound to: 0 - type: integer 
+	Parameter C_B_CONSTANT bound to: 0 - type: integer 
+	Parameter C_B_VALUE bound to: 000000000000000000000000000000000000 - type: string 
+	Parameter C_AINIT_VAL bound to: 0 - type: string 
+	Parameter C_SINIT_VAL bound to: 0 - type: string 
+	Parameter C_CE_OVERRIDES_BYPASS bound to: 1 - type: integer 
+	Parameter C_BYPASS_LOW bound to: 0 - type: integer 
+	Parameter C_SCLR_OVERRIDES_SSET bound to: 1 - type: integer 
+	Parameter C_HAS_C_IN bound to: 0 - type: integer 
+	Parameter C_HAS_C_OUT bound to: 0 - type: integer 
+	Parameter C_BORROW_LOW bound to: 1 - type: integer 
+	Parameter C_HAS_CE bound to: 1 - type: integer 
+	Parameter C_HAS_BYPASS bound to: 0 - type: integer 
+	Parameter C_HAS_SCLR bound to: 0 - type: integer 
+	Parameter C_HAS_SSET bound to: 0 - type: integer 
+	Parameter C_HAS_SINIT bound to: 0 - type: integer 
+INFO: [Synth 8-3491] module 'c_addsub_v12_0_14' declared at 'c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_c_counter_binary_v12_0_i0/hdl/c_addsub_v12_0_vh_rfs.vhd:7026' bound to instance 'U0' of component 'c_addsub_v12_0_14' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_c_addsub_v12_0_i3/synth/dp32_c_addsub_v12_0_i3.vhd:136]
+INFO: [Synth 8-256] done synthesizing module 'dp32_c_addsub_v12_0_i3' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_c_addsub_v12_0_i3/synth/dp32_c_addsub_v12_0_i3.vhd:69]
+INFO: [Synth 8-256] done synthesizing module 'dp32_xladdsub__parameterized2' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:1110]
+INFO: [Synth 8-638] synthesizing module 'sysgen_constant_8988c114ff' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:50]
+INFO: [Synth 8-256] done synthesizing module 'sysgen_constant_8988c114ff' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:50]
+INFO: [Synth 8-638] synthesizing module 'sysgen_constant_981603480c' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:69]
+INFO: [Synth 8-256] done synthesizing module 'sysgen_constant_981603480c' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:69]
+INFO: [Synth 8-638] synthesizing module 'sysgen_constant_4846639699' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:88]
+INFO: [Synth 8-256] done synthesizing module 'sysgen_constant_4846639699' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:88]
+INFO: [Synth 8-638] synthesizing module 'sysgen_constant_98e5e68b35' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:107]
+INFO: [Synth 8-256] done synthesizing module 'sysgen_constant_98e5e68b35' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:107]
+INFO: [Synth 8-638] synthesizing module 'sysgen_constant_70ac5a5a9b' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:126]
+INFO: [Synth 8-256] done synthesizing module 'sysgen_constant_70ac5a5a9b' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:126]
+INFO: [Synth 8-638] synthesizing module 'sysgen_constant_9a55fe06f5' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:145]
+INFO: [Synth 8-256] done synthesizing module 'sysgen_constant_9a55fe06f5' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:145]
+INFO: [Synth 8-638] synthesizing module 'sysgen_constant_cc76977377' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:164]
+INFO: [Synth 8-256] done synthesizing module 'sysgen_constant_cc76977377' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:164]
+INFO: [Synth 8-638] synthesizing module 'sysgen_constant_f400b9aac2' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:183]
+INFO: [Synth 8-256] done synthesizing module 'sysgen_constant_f400b9aac2' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:183]
+INFO: [Synth 8-638] synthesizing module 'sysgen_constant_a2985d7839' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:202]
+INFO: [Synth 8-256] done synthesizing module 'sysgen_constant_a2985d7839' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:202]
+INFO: [Synth 8-638] synthesizing module 'sysgen_constant_8e85e46b62' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:221]
+INFO: [Synth 8-256] done synthesizing module 'sysgen_constant_8e85e46b62' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:221]
+INFO: [Synth 8-638] synthesizing module 'sysgen_constant_0fc121ebf8' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:240]
+INFO: [Synth 8-256] done synthesizing module 'sysgen_constant_0fc121ebf8' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:240]
+INFO: [Synth 8-638] synthesizing module 'sysgen_constant_28498a6859' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:259]
+INFO: [Synth 8-256] done synthesizing module 'sysgen_constant_28498a6859' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:259]
+INFO: [Synth 8-638] synthesizing module 'sysgen_constant_c9d12ce3ad' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:278]
+INFO: [Synth 8-256] done synthesizing module 'sysgen_constant_c9d12ce3ad' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:278]
+INFO: [Synth 8-638] synthesizing module 'sysgen_constant_fe3d250ba5' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:297]
+INFO: [Synth 8-256] done synthesizing module 'sysgen_constant_fe3d250ba5' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:297]
+INFO: [Synth 8-638] synthesizing module 'sysgen_constant_48f8ba99f8' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:316]
+INFO: [Synth 8-256] done synthesizing module 'sysgen_constant_48f8ba99f8' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:316]
+INFO: [Synth 8-638] synthesizing module 'sysgen_constant_da008a6d51' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:335]
+INFO: [Synth 8-256] done synthesizing module 'sysgen_constant_da008a6d51' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:335]
+INFO: [Synth 8-638] synthesizing module 'sysgen_constant_913a5199d2' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:354]
+INFO: [Synth 8-256] done synthesizing module 'sysgen_constant_913a5199d2' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:354]
+INFO: [Synth 8-638] synthesizing module 'sysgen_constant_53547d0d15' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:373]
+INFO: [Synth 8-256] done synthesizing module 'sysgen_constant_53547d0d15' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:373]
+INFO: [Synth 8-638] synthesizing module 'sysgen_constant_03d12f76e6' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:392]
+INFO: [Synth 8-256] done synthesizing module 'sysgen_constant_03d12f76e6' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:392]
+INFO: [Synth 8-638] synthesizing module 'dp32_xlconvert' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:486]
+	Parameter din_width bound to: 8 - type: integer 
+	Parameter din_bin_pt bound to: 0 - type: integer 
+	Parameter din_arith bound to: 1 - type: integer 
+	Parameter dout_width bound to: 4 - type: integer 
+	Parameter dout_bin_pt bound to: 0 - type: integer 
+	Parameter dout_arith bound to: 1 - type: integer 
+	Parameter quantization bound to: 1 - type: integer 
+	Parameter overflow bound to: 1 - type: integer 
+INFO: [Synth 8-3491] module 'convert_func_call_dp32_xlconvert' declared at 'c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:430' bound to instance 'convert' of component 'convert_func_call_dp32_xlconvert' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:538]
+INFO: [Synth 8-638] synthesizing module 'convert_func_call_dp32_xlconvert' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:445]
+INFO: [Synth 8-256] done synthesizing module 'convert_func_call_dp32_xlconvert' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:445]
+INFO: [Synth 8-256] done synthesizing module 'dp32_xlconvert' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:486]
+INFO: [Synth 8-638] synthesizing module 'dp32_xlcounter_limit' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:1368]
+INFO: [Synth 8-3491] module 'dp32_c_counter_binary_v12_0_i0' declared at 'c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_c_counter_binary_v12_0_i0/synth/dp32_c_counter_binary_v12_0_i0.vhd:59' bound to instance 'core_instance0' of component 'dp32_c_counter_binary_v12_0_i0' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:1455]
+INFO: [Synth 8-638] synthesizing module 'dp32_c_counter_binary_v12_0_i0' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_c_counter_binary_v12_0_i0/synth/dp32_c_counter_binary_v12_0_i0.vhd:68]
+	Parameter C_IMPLEMENTATION bound to: 0 - type: integer 
+	Parameter C_VERBOSITY bound to: 0 - type: integer 
+	Parameter C_XDEVICEFAMILY bound to: zynquplus - type: string 
+	Parameter C_WIDTH bound to: 8 - type: integer 
+	Parameter C_HAS_CE bound to: 1 - type: integer 
+	Parameter C_HAS_SCLR bound to: 0 - type: integer 
+	Parameter C_RESTRICT_COUNT bound to: 0 - type: integer 
+	Parameter C_COUNT_TO bound to: 1 - type: string 
+	Parameter C_COUNT_BY bound to: 1 - type: string 
+	Parameter C_COUNT_MODE bound to: 0 - type: integer 
+	Parameter C_THRESH0_VALUE bound to: 1 - type: string 
+	Parameter C_CE_OVERRIDES_SYNC bound to: 0 - type: integer 
+	Parameter C_HAS_THRESH0 bound to: 0 - type: integer 
+	Parameter C_HAS_LOAD bound to: 0 - type: integer 
+	Parameter C_LOAD_LOW bound to: 0 - type: integer 
+	Parameter C_LATENCY bound to: 1 - type: integer 
+	Parameter C_FB_LATENCY bound to: 0 - type: integer 
+	Parameter C_AINIT_VAL bound to: 0 - type: string 
+	Parameter C_SINIT_VAL bound to: 0 - type: string 
+	Parameter C_SCLR_OVERRIDES_SSET bound to: 1 - type: integer 
+	Parameter C_HAS_SSET bound to: 0 - type: integer 
+	Parameter C_HAS_SINIT bound to: 1 - type: integer 
+INFO: [Synth 8-3491] module 'c_counter_binary_v12_0_15' declared at 'c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_c_counter_binary_v12_0_i0/hdl/c_counter_binary_v12_0_vh_rfs.vhd:2146' bound to instance 'U0' of component 'c_counter_binary_v12_0_15' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_c_counter_binary_v12_0_i0/synth/dp32_c_counter_binary_v12_0_i0.vhd:127]
+INFO: [Synth 8-256] done synthesizing module 'dp32_c_counter_binary_v12_0_i0' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_c_counter_binary_v12_0_i0/synth/dp32_c_counter_binary_v12_0_i0.vhd:68]
+INFO: [Synth 8-256] done synthesizing module 'dp32_xlcounter_limit' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:1368]
+INFO: [Synth 8-638] synthesizing module 'dp32_xldelay' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:598]
+	Parameter width bound to: 1 - type: integer 
+	Parameter latency bound to: 1 - type: integer 
+INFO: [Synth 8-3491] module 'synth_reg' declared at 'c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/synth_reg.vhd:20' bound to instance 'synth_reg_srl_inst' of component 'synth_reg' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:625]
+INFO: [Synth 8-638] synthesizing module 'synth_reg' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/synth_reg.vhd:30]
+	Parameter width bound to: 1 - type: integer 
+	Parameter latency bound to: 1 - type: integer 
+INFO: [Synth 8-3491] module 'srlc33e' declared at 'c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/srl33e.vhd:22' bound to instance 'last_srlc33e' of component 'srlc33e' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/synth_reg.vhd:84]
+INFO: [Synth 8-638] synthesizing module 'srlc33e' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/srl33e.vhd:31]
+INFO: [Synth 8-113] binding component instance 'u2' to cell 'FDE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/srl33e.vhd:75]
+INFO: [Synth 8-256] done synthesizing module 'srlc33e' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/srl33e.vhd:31]
+INFO: [Synth 8-256] done synthesizing module 'synth_reg' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/synth_reg.vhd:30]
+INFO: [Synth 8-256] done synthesizing module 'dp32_xldelay' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:598]
+INFO: [Synth 8-638] synthesizing module 'dp32_xldelay__parameterized0' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:598]
+	Parameter width bound to: 8 - type: integer 
+	Parameter latency bound to: 7 - type: integer 
+INFO: [Synth 8-3491] module 'synth_reg' declared at 'c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/synth_reg.vhd:20' bound to instance 'synth_reg_srl_inst' of component 'synth_reg' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:625]
+INFO: [Synth 8-638] synthesizing module 'synth_reg__parameterized1' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/synth_reg.vhd:30]
+	Parameter width bound to: 8 - type: integer 
+	Parameter latency bound to: 7 - type: integer 
+INFO: [Synth 8-3491] module 'srlc33e' declared at 'c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/srl33e.vhd:22' bound to instance 'last_srlc33e' of component 'srlc33e' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/synth_reg.vhd:84]
+INFO: [Synth 8-638] synthesizing module 'srlc33e__parameterized1' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/srl33e.vhd:31]
+INFO: [Synth 8-113] binding component instance 'u1' to cell 'SRLC32E' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/srl33e.vhd:64]
+INFO: [Synth 8-113] binding component instance 'u2' to cell 'FDE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/srl33e.vhd:75]
+INFO: [Synth 8-113] binding component instance 'u1' to cell 'SRLC32E' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/srl33e.vhd:64]
+INFO: [Synth 8-113] binding component instance 'u2' to cell 'FDE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/srl33e.vhd:75]
+INFO: [Synth 8-113] binding component instance 'u1' to cell 'SRLC32E' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/srl33e.vhd:64]
+INFO: [Synth 8-113] binding component instance 'u2' to cell 'FDE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/srl33e.vhd:75]
+INFO: [Synth 8-113] binding component instance 'u1' to cell 'SRLC32E' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/srl33e.vhd:64]
+INFO: [Synth 8-113] binding component instance 'u2' to cell 'FDE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/srl33e.vhd:75]
+INFO: [Synth 8-113] binding component instance 'u1' to cell 'SRLC32E' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/srl33e.vhd:64]
+INFO: [Synth 8-113] binding component instance 'u2' to cell 'FDE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/srl33e.vhd:75]
+INFO: [Synth 8-113] binding component instance 'u1' to cell 'SRLC32E' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/srl33e.vhd:64]
+INFO: [Synth 8-113] binding component instance 'u2' to cell 'FDE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/srl33e.vhd:75]
+INFO: [Synth 8-113] binding component instance 'u1' to cell 'SRLC32E' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/srl33e.vhd:64]
+INFO: [Synth 8-113] binding component instance 'u2' to cell 'FDE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/srl33e.vhd:75]
+INFO: [Synth 8-113] binding component instance 'u1' to cell 'SRLC32E' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/srl33e.vhd:64]
+INFO: [Synth 8-113] binding component instance 'u2' to cell 'FDE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/srl33e.vhd:75]
+INFO: [Synth 8-256] done synthesizing module 'srlc33e__parameterized1' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/srl33e.vhd:31]
+INFO: [Synth 8-256] done synthesizing module 'synth_reg__parameterized1' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/synth_reg.vhd:30]
+INFO: [Synth 8-256] done synthesizing module 'dp32_xldelay__parameterized0' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:598]
+INFO: [Synth 8-638] synthesizing module 'dp32_xlmult' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:1554]
+INFO: [Synth 8-3491] module 'dp32_mult_gen_v12_0_i0' declared at 'c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_mult_gen_v12_0_i0/synth/dp32_mult_gen_v12_0_i0.vhd:59' bound to instance 'core_instance0' of component 'dp32_mult_gen_v12_0_i0' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:1616]
+INFO: [Synth 8-638] synthesizing module 'dp32_mult_gen_v12_0_i0' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_mult_gen_v12_0_i0/synth/dp32_mult_gen_v12_0_i0.vhd:70]
+WARNING: [Synth 8-5640] Port 'zero_detect' is missing in component declaration [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_mult_gen_v12_0_i0/synth/dp32_mult_gen_v12_0_i0.vhd:73]
+WARNING: [Synth 8-5640] Port 'pcasc' is missing in component declaration [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_mult_gen_v12_0_i0/synth/dp32_mult_gen_v12_0_i0.vhd:73]
+	Parameter C_VERBOSITY bound to: 0 - type: integer 
+	Parameter C_MODEL_TYPE bound to: 0 - type: integer 
+	Parameter C_OPTIMIZE_GOAL bound to: 1 - type: integer 
+	Parameter C_XDEVICEFAMILY bound to: zynquplus - type: string 
+	Parameter C_HAS_CE bound to: 1 - type: integer 
+	Parameter C_HAS_SCLR bound to: 1 - type: integer 
+	Parameter C_LATENCY bound to: 2 - type: integer 
+	Parameter C_A_WIDTH bound to: 16 - type: integer 
+	Parameter C_A_TYPE bound to: 0 - type: integer 
+	Parameter C_B_WIDTH bound to: 16 - type: integer 
+	Parameter C_B_TYPE bound to: 0 - type: integer 
+	Parameter C_OUT_HIGH bound to: 31 - type: integer 
+	Parameter C_OUT_LOW bound to: 0 - type: integer 
+	Parameter C_MULT_TYPE bound to: 1 - type: integer 
+	Parameter C_CE_OVERRIDES_SCLR bound to: 1 - type: integer 
+	Parameter C_CCM_IMP bound to: 0 - type: integer 
+	Parameter C_B_VALUE bound to: 10000001 - type: string 
+	Parameter C_HAS_ZERO_DETECT bound to: 0 - type: integer 
+	Parameter C_ROUND_OUTPUT bound to: 0 - type: integer 
+	Parameter C_ROUND_PT bound to: 0 - type: integer 
+INFO: [Synth 8-3491] module 'mult_gen_v12_0_18' declared at 'c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_mult_gen_v12_0_i0/hdl/mult_gen_v12_0_vh_rfs.vhd:21010' bound to instance 'U0' of component 'mult_gen_v12_0_18' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_mult_gen_v12_0_i0/synth/dp32_mult_gen_v12_0_i0.vhd:126]
+WARNING: [Synth 8-5974] attribute "use_dsp48" has been deprecated, please use "use_dsp" instead 
+INFO: [Synth 8-256] done synthesizing module 'dp32_mult_gen_v12_0_i0' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/dp32_mult_gen_v12_0_i0/synth/dp32_mult_gen_v12_0_i0.vhd:70]
+INFO: [Synth 8-256] done synthesizing module 'dp32_xlmult' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:1554]
+INFO: [Synth 8-638] synthesizing module 'sysgen_mux_77cda3e014' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:667]
+INFO: [Synth 8-256] done synthesizing module 'sysgen_mux_77cda3e014' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:667]
+INFO: [Synth 8-638] synthesizing module 'dp32_xlsprom' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+	Parameter MEMORY_SIZE bound to: 256 - type: integer 
+	Parameter MEMORY_PRIMITIVE bound to: block - type: string 
+	Parameter MEMORY_INIT_FILE bound to: xpm_c5c3a1_vivado.mem - type: string 
+	Parameter MEMORY_INIT_PARAM bound to: (null) - type: string 
+	Parameter USE_MEM_INIT bound to: 1 - type: integer 
+	Parameter WAKEUP_TIME bound to: disable_sleep - type: string 
+	Parameter MESSAGE_CONTROL bound to: 0 - type: integer 
+	Parameter READ_DATA_WIDTH_A bound to: 16 - type: integer 
+	Parameter ADDR_WIDTH_A bound to: 4 - type: integer 
+	Parameter READ_RESET_VALUE_A bound to: 0 - type: string 
+	Parameter READ_LATENCY_A bound to: 1 - type: integer 
+INFO: [Synth 8-3491] module 'xpm_memory_sprom' declared at 'C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813' bound to instance 'xpm_memory_sprom_inst' of component 'xpm_memory_sprom' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:743]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_sprom' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_base' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-3876] $readmem data file 'xpm_c5c3a1_vivado.mem' is read successfully [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:1132]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_base' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_sprom' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-256] done synthesizing module 'dp32_xlsprom' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+INFO: [Synth 8-638] synthesizing module 'dp32_xlsprom__parameterized0' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+	Parameter MEMORY_SIZE bound to: 256 - type: integer 
+	Parameter MEMORY_PRIMITIVE bound to: block - type: string 
+	Parameter MEMORY_INIT_FILE bound to: xpm_f756c2_vivado.mem - type: string 
+	Parameter MEMORY_INIT_PARAM bound to: (null) - type: string 
+	Parameter USE_MEM_INIT bound to: 1 - type: integer 
+	Parameter WAKEUP_TIME bound to: disable_sleep - type: string 
+	Parameter MESSAGE_CONTROL bound to: 0 - type: integer 
+	Parameter READ_DATA_WIDTH_A bound to: 16 - type: integer 
+	Parameter ADDR_WIDTH_A bound to: 4 - type: integer 
+	Parameter READ_RESET_VALUE_A bound to: 0 - type: string 
+	Parameter READ_LATENCY_A bound to: 1 - type: integer 
+INFO: [Synth 8-3491] module 'xpm_memory_sprom' declared at 'C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813' bound to instance 'xpm_memory_sprom_inst' of component 'xpm_memory_sprom' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:743]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_sprom__parameterized1' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_base__parameterized0' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-3876] $readmem data file 'xpm_f756c2_vivado.mem' is read successfully [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:1132]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_base__parameterized0' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_sprom__parameterized1' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-256] done synthesizing module 'dp32_xlsprom__parameterized0' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+INFO: [Synth 8-638] synthesizing module 'dp32_xlsprom__parameterized1' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+	Parameter MEMORY_SIZE bound to: 256 - type: integer 
+	Parameter MEMORY_PRIMITIVE bound to: block - type: string 
+	Parameter MEMORY_INIT_FILE bound to: xpm_7caa39_vivado.mem - type: string 
+	Parameter MEMORY_INIT_PARAM bound to: (null) - type: string 
+	Parameter USE_MEM_INIT bound to: 1 - type: integer 
+	Parameter WAKEUP_TIME bound to: disable_sleep - type: string 
+	Parameter MESSAGE_CONTROL bound to: 0 - type: integer 
+	Parameter READ_DATA_WIDTH_A bound to: 16 - type: integer 
+	Parameter ADDR_WIDTH_A bound to: 4 - type: integer 
+	Parameter READ_RESET_VALUE_A bound to: 0 - type: string 
+	Parameter READ_LATENCY_A bound to: 1 - type: integer 
+INFO: [Synth 8-3491] module 'xpm_memory_sprom' declared at 'C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813' bound to instance 'xpm_memory_sprom_inst' of component 'xpm_memory_sprom' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:743]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_sprom__parameterized3' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_base__parameterized1' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-3876] $readmem data file 'xpm_7caa39_vivado.mem' is read successfully [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:1132]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_base__parameterized1' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_sprom__parameterized3' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-256] done synthesizing module 'dp32_xlsprom__parameterized1' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+INFO: [Synth 8-638] synthesizing module 'dp32_xlsprom__parameterized2' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+	Parameter MEMORY_SIZE bound to: 256 - type: integer 
+	Parameter MEMORY_PRIMITIVE bound to: block - type: string 
+	Parameter MEMORY_INIT_FILE bound to: xpm_5b1710_vivado.mem - type: string 
+	Parameter MEMORY_INIT_PARAM bound to: (null) - type: string 
+	Parameter USE_MEM_INIT bound to: 1 - type: integer 
+	Parameter WAKEUP_TIME bound to: disable_sleep - type: string 
+	Parameter MESSAGE_CONTROL bound to: 0 - type: integer 
+	Parameter READ_DATA_WIDTH_A bound to: 16 - type: integer 
+	Parameter ADDR_WIDTH_A bound to: 4 - type: integer 
+	Parameter READ_RESET_VALUE_A bound to: 0 - type: string 
+	Parameter READ_LATENCY_A bound to: 1 - type: integer 
+INFO: [Synth 8-3491] module 'xpm_memory_sprom' declared at 'C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813' bound to instance 'xpm_memory_sprom_inst' of component 'xpm_memory_sprom' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:743]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_sprom__parameterized5' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_base__parameterized2' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-3876] $readmem data file 'xpm_5b1710_vivado.mem' is read successfully [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:1132]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_base__parameterized2' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_sprom__parameterized5' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-256] done synthesizing module 'dp32_xlsprom__parameterized2' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+INFO: [Synth 8-638] synthesizing module 'dp32_xlsprom__parameterized3' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+	Parameter MEMORY_SIZE bound to: 256 - type: integer 
+	Parameter MEMORY_PRIMITIVE bound to: block - type: string 
+	Parameter MEMORY_INIT_FILE bound to: xpm_54315b_vivado.mem - type: string 
+	Parameter MEMORY_INIT_PARAM bound to: (null) - type: string 
+	Parameter USE_MEM_INIT bound to: 1 - type: integer 
+	Parameter WAKEUP_TIME bound to: disable_sleep - type: string 
+	Parameter MESSAGE_CONTROL bound to: 0 - type: integer 
+	Parameter READ_DATA_WIDTH_A bound to: 16 - type: integer 
+	Parameter ADDR_WIDTH_A bound to: 4 - type: integer 
+	Parameter READ_RESET_VALUE_A bound to: 0 - type: string 
+	Parameter READ_LATENCY_A bound to: 1 - type: integer 
+INFO: [Synth 8-3491] module 'xpm_memory_sprom' declared at 'C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813' bound to instance 'xpm_memory_sprom_inst' of component 'xpm_memory_sprom' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:743]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_sprom__parameterized7' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_base__parameterized3' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-3876] $readmem data file 'xpm_54315b_vivado.mem' is read successfully [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:1132]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_base__parameterized3' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_sprom__parameterized7' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-256] done synthesizing module 'dp32_xlsprom__parameterized3' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+INFO: [Synth 8-638] synthesizing module 'dp32_xlsprom__parameterized4' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+	Parameter MEMORY_SIZE bound to: 256 - type: integer 
+	Parameter MEMORY_PRIMITIVE bound to: block - type: string 
+	Parameter MEMORY_INIT_FILE bound to: xpm_1ec84e_vivado.mem - type: string 
+	Parameter MEMORY_INIT_PARAM bound to: (null) - type: string 
+	Parameter USE_MEM_INIT bound to: 1 - type: integer 
+	Parameter WAKEUP_TIME bound to: disable_sleep - type: string 
+	Parameter MESSAGE_CONTROL bound to: 0 - type: integer 
+	Parameter READ_DATA_WIDTH_A bound to: 16 - type: integer 
+	Parameter ADDR_WIDTH_A bound to: 4 - type: integer 
+	Parameter READ_RESET_VALUE_A bound to: 0 - type: string 
+	Parameter READ_LATENCY_A bound to: 1 - type: integer 
+INFO: [Synth 8-3491] module 'xpm_memory_sprom' declared at 'C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813' bound to instance 'xpm_memory_sprom_inst' of component 'xpm_memory_sprom' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:743]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_sprom__parameterized9' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_base__parameterized4' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-3876] $readmem data file 'xpm_1ec84e_vivado.mem' is read successfully [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:1132]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_base__parameterized4' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_sprom__parameterized9' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-256] done synthesizing module 'dp32_xlsprom__parameterized4' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+INFO: [Synth 8-638] synthesizing module 'dp32_xlsprom__parameterized5' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+	Parameter MEMORY_SIZE bound to: 256 - type: integer 
+	Parameter MEMORY_PRIMITIVE bound to: block - type: string 
+	Parameter MEMORY_INIT_FILE bound to: xpm_6b8a33_vivado.mem - type: string 
+	Parameter MEMORY_INIT_PARAM bound to: (null) - type: string 
+	Parameter USE_MEM_INIT bound to: 1 - type: integer 
+	Parameter WAKEUP_TIME bound to: disable_sleep - type: string 
+	Parameter MESSAGE_CONTROL bound to: 0 - type: integer 
+	Parameter READ_DATA_WIDTH_A bound to: 16 - type: integer 
+	Parameter ADDR_WIDTH_A bound to: 4 - type: integer 
+	Parameter READ_RESET_VALUE_A bound to: 0 - type: string 
+	Parameter READ_LATENCY_A bound to: 1 - type: integer 
+INFO: [Synth 8-3491] module 'xpm_memory_sprom' declared at 'C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813' bound to instance 'xpm_memory_sprom_inst' of component 'xpm_memory_sprom' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:743]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_sprom__parameterized11' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_base__parameterized5' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-3876] $readmem data file 'xpm_6b8a33_vivado.mem' is read successfully [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:1132]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_base__parameterized5' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_sprom__parameterized11' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-256] done synthesizing module 'dp32_xlsprom__parameterized5' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+INFO: [Synth 8-638] synthesizing module 'dp32_xlsprom__parameterized6' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+	Parameter MEMORY_SIZE bound to: 256 - type: integer 
+	Parameter MEMORY_PRIMITIVE bound to: block - type: string 
+	Parameter MEMORY_INIT_FILE bound to: xpm_6d4632_vivado.mem - type: string 
+	Parameter MEMORY_INIT_PARAM bound to: (null) - type: string 
+	Parameter USE_MEM_INIT bound to: 1 - type: integer 
+	Parameter WAKEUP_TIME bound to: disable_sleep - type: string 
+	Parameter MESSAGE_CONTROL bound to: 0 - type: integer 
+	Parameter READ_DATA_WIDTH_A bound to: 16 - type: integer 
+	Parameter ADDR_WIDTH_A bound to: 4 - type: integer 
+	Parameter READ_RESET_VALUE_A bound to: 0 - type: string 
+	Parameter READ_LATENCY_A bound to: 1 - type: integer 
+INFO: [Synth 8-3491] module 'xpm_memory_sprom' declared at 'C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813' bound to instance 'xpm_memory_sprom_inst' of component 'xpm_memory_sprom' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:743]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_sprom__parameterized13' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_base__parameterized6' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-3876] $readmem data file 'xpm_6d4632_vivado.mem' is read successfully [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:1132]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_base__parameterized6' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_sprom__parameterized13' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-256] done synthesizing module 'dp32_xlsprom__parameterized6' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+INFO: [Synth 8-638] synthesizing module 'dp32_xlsprom__parameterized7' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+	Parameter MEMORY_SIZE bound to: 256 - type: integer 
+	Parameter MEMORY_PRIMITIVE bound to: block - type: string 
+	Parameter MEMORY_INIT_FILE bound to: xpm_9900e5_vivado.mem - type: string 
+	Parameter MEMORY_INIT_PARAM bound to: (null) - type: string 
+	Parameter USE_MEM_INIT bound to: 1 - type: integer 
+	Parameter WAKEUP_TIME bound to: disable_sleep - type: string 
+	Parameter MESSAGE_CONTROL bound to: 0 - type: integer 
+	Parameter READ_DATA_WIDTH_A bound to: 16 - type: integer 
+	Parameter ADDR_WIDTH_A bound to: 4 - type: integer 
+	Parameter READ_RESET_VALUE_A bound to: 0 - type: string 
+	Parameter READ_LATENCY_A bound to: 1 - type: integer 
+INFO: [Synth 8-3491] module 'xpm_memory_sprom' declared at 'C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813' bound to instance 'xpm_memory_sprom_inst' of component 'xpm_memory_sprom' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:743]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_sprom__parameterized15' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_base__parameterized7' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-3876] $readmem data file 'xpm_9900e5_vivado.mem' is read successfully [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:1132]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_base__parameterized7' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_sprom__parameterized15' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-256] done synthesizing module 'dp32_xlsprom__parameterized7' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+INFO: [Synth 8-638] synthesizing module 'dp32_xlsprom__parameterized8' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+	Parameter MEMORY_SIZE bound to: 256 - type: integer 
+	Parameter MEMORY_PRIMITIVE bound to: block - type: string 
+	Parameter MEMORY_INIT_FILE bound to: xpm_10f071_vivado.mem - type: string 
+	Parameter MEMORY_INIT_PARAM bound to: (null) - type: string 
+	Parameter USE_MEM_INIT bound to: 1 - type: integer 
+	Parameter WAKEUP_TIME bound to: disable_sleep - type: string 
+	Parameter MESSAGE_CONTROL bound to: 0 - type: integer 
+	Parameter READ_DATA_WIDTH_A bound to: 16 - type: integer 
+	Parameter ADDR_WIDTH_A bound to: 4 - type: integer 
+	Parameter READ_RESET_VALUE_A bound to: 0 - type: string 
+	Parameter READ_LATENCY_A bound to: 1 - type: integer 
+INFO: [Synth 8-3491] module 'xpm_memory_sprom' declared at 'C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813' bound to instance 'xpm_memory_sprom_inst' of component 'xpm_memory_sprom' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:743]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_sprom__parameterized17' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_base__parameterized8' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-3876] $readmem data file 'xpm_10f071_vivado.mem' is read successfully [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:1132]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_base__parameterized8' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_sprom__parameterized17' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-256] done synthesizing module 'dp32_xlsprom__parameterized8' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+INFO: [Synth 8-638] synthesizing module 'dp32_xlsprom__parameterized9' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+	Parameter MEMORY_SIZE bound to: 256 - type: integer 
+	Parameter MEMORY_PRIMITIVE bound to: block - type: string 
+	Parameter MEMORY_INIT_FILE bound to: xpm_38f7e4_vivado.mem - type: string 
+	Parameter MEMORY_INIT_PARAM bound to: (null) - type: string 
+	Parameter USE_MEM_INIT bound to: 1 - type: integer 
+	Parameter WAKEUP_TIME bound to: disable_sleep - type: string 
+	Parameter MESSAGE_CONTROL bound to: 0 - type: integer 
+	Parameter READ_DATA_WIDTH_A bound to: 16 - type: integer 
+	Parameter ADDR_WIDTH_A bound to: 4 - type: integer 
+	Parameter READ_RESET_VALUE_A bound to: 0 - type: string 
+	Parameter READ_LATENCY_A bound to: 1 - type: integer 
+INFO: [Synth 8-3491] module 'xpm_memory_sprom' declared at 'C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813' bound to instance 'xpm_memory_sprom_inst' of component 'xpm_memory_sprom' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:743]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_sprom__parameterized19' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_base__parameterized9' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-3876] $readmem data file 'xpm_38f7e4_vivado.mem' is read successfully [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:1132]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_base__parameterized9' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_sprom__parameterized19' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-256] done synthesizing module 'dp32_xlsprom__parameterized9' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+INFO: [Synth 8-638] synthesizing module 'dp32_xlsprom__parameterized10' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+	Parameter MEMORY_SIZE bound to: 256 - type: integer 
+	Parameter MEMORY_PRIMITIVE bound to: block - type: string 
+	Parameter MEMORY_INIT_FILE bound to: xpm_fcb7a5_vivado.mem - type: string 
+	Parameter MEMORY_INIT_PARAM bound to: (null) - type: string 
+	Parameter USE_MEM_INIT bound to: 1 - type: integer 
+	Parameter WAKEUP_TIME bound to: disable_sleep - type: string 
+	Parameter MESSAGE_CONTROL bound to: 0 - type: integer 
+	Parameter READ_DATA_WIDTH_A bound to: 16 - type: integer 
+	Parameter ADDR_WIDTH_A bound to: 4 - type: integer 
+	Parameter READ_RESET_VALUE_A bound to: 0 - type: string 
+	Parameter READ_LATENCY_A bound to: 1 - type: integer 
+INFO: [Synth 8-3491] module 'xpm_memory_sprom' declared at 'C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813' bound to instance 'xpm_memory_sprom_inst' of component 'xpm_memory_sprom' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:743]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_sprom__parameterized21' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_base__parameterized10' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-3876] $readmem data file 'xpm_fcb7a5_vivado.mem' is read successfully [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:1132]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_base__parameterized10' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_sprom__parameterized21' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-256] done synthesizing module 'dp32_xlsprom__parameterized10' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+INFO: [Synth 8-638] synthesizing module 'dp32_xlsprom__parameterized11' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+	Parameter MEMORY_SIZE bound to: 256 - type: integer 
+	Parameter MEMORY_PRIMITIVE bound to: block - type: string 
+	Parameter MEMORY_INIT_FILE bound to: xpm_98236f_vivado.mem - type: string 
+	Parameter MEMORY_INIT_PARAM bound to: (null) - type: string 
+	Parameter USE_MEM_INIT bound to: 1 - type: integer 
+	Parameter WAKEUP_TIME bound to: disable_sleep - type: string 
+	Parameter MESSAGE_CONTROL bound to: 0 - type: integer 
+	Parameter READ_DATA_WIDTH_A bound to: 16 - type: integer 
+	Parameter ADDR_WIDTH_A bound to: 4 - type: integer 
+	Parameter READ_RESET_VALUE_A bound to: 0 - type: string 
+	Parameter READ_LATENCY_A bound to: 1 - type: integer 
+INFO: [Synth 8-3491] module 'xpm_memory_sprom' declared at 'C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813' bound to instance 'xpm_memory_sprom_inst' of component 'xpm_memory_sprom' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:743]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_sprom__parameterized23' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_base__parameterized11' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-3876] $readmem data file 'xpm_98236f_vivado.mem' is read successfully [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:1132]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_base__parameterized11' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_sprom__parameterized23' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-256] done synthesizing module 'dp32_xlsprom__parameterized11' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+INFO: [Synth 8-638] synthesizing module 'dp32_xlsprom__parameterized12' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+	Parameter MEMORY_SIZE bound to: 256 - type: integer 
+	Parameter MEMORY_PRIMITIVE bound to: block - type: string 
+	Parameter MEMORY_INIT_FILE bound to: xpm_358e13_vivado.mem - type: string 
+	Parameter MEMORY_INIT_PARAM bound to: (null) - type: string 
+	Parameter USE_MEM_INIT bound to: 1 - type: integer 
+	Parameter WAKEUP_TIME bound to: disable_sleep - type: string 
+	Parameter MESSAGE_CONTROL bound to: 0 - type: integer 
+	Parameter READ_DATA_WIDTH_A bound to: 16 - type: integer 
+	Parameter ADDR_WIDTH_A bound to: 4 - type: integer 
+	Parameter READ_RESET_VALUE_A bound to: 0 - type: string 
+	Parameter READ_LATENCY_A bound to: 1 - type: integer 
+INFO: [Synth 8-3491] module 'xpm_memory_sprom' declared at 'C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813' bound to instance 'xpm_memory_sprom_inst' of component 'xpm_memory_sprom' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:743]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_sprom__parameterized25' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_base__parameterized12' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-3876] $readmem data file 'xpm_358e13_vivado.mem' is read successfully [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:1132]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_base__parameterized12' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_sprom__parameterized25' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-256] done synthesizing module 'dp32_xlsprom__parameterized12' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+INFO: [Synth 8-638] synthesizing module 'dp32_xlsprom__parameterized13' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+	Parameter MEMORY_SIZE bound to: 256 - type: integer 
+	Parameter MEMORY_PRIMITIVE bound to: block - type: string 
+	Parameter MEMORY_INIT_FILE bound to: xpm_03e0ce_vivado.mem - type: string 
+	Parameter MEMORY_INIT_PARAM bound to: (null) - type: string 
+	Parameter USE_MEM_INIT bound to: 1 - type: integer 
+	Parameter WAKEUP_TIME bound to: disable_sleep - type: string 
+	Parameter MESSAGE_CONTROL bound to: 0 - type: integer 
+	Parameter READ_DATA_WIDTH_A bound to: 16 - type: integer 
+	Parameter ADDR_WIDTH_A bound to: 4 - type: integer 
+	Parameter READ_RESET_VALUE_A bound to: 0 - type: string 
+	Parameter READ_LATENCY_A bound to: 1 - type: integer 
+INFO: [Synth 8-3491] module 'xpm_memory_sprom' declared at 'C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813' bound to instance 'xpm_memory_sprom_inst' of component 'xpm_memory_sprom' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:743]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_sprom__parameterized27' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_base__parameterized13' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-3876] $readmem data file 'xpm_03e0ce_vivado.mem' is read successfully [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:1132]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_base__parameterized13' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_sprom__parameterized27' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-256] done synthesizing module 'dp32_xlsprom__parameterized13' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+INFO: [Synth 8-638] synthesizing module 'dp32_xlsprom__parameterized14' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+	Parameter MEMORY_SIZE bound to: 256 - type: integer 
+	Parameter MEMORY_PRIMITIVE bound to: block - type: string 
+	Parameter MEMORY_INIT_FILE bound to: xpm_36d7ac_vivado.mem - type: string 
+	Parameter MEMORY_INIT_PARAM bound to: (null) - type: string 
+	Parameter USE_MEM_INIT bound to: 1 - type: integer 
+	Parameter WAKEUP_TIME bound to: disable_sleep - type: string 
+	Parameter MESSAGE_CONTROL bound to: 0 - type: integer 
+	Parameter READ_DATA_WIDTH_A bound to: 16 - type: integer 
+	Parameter ADDR_WIDTH_A bound to: 4 - type: integer 
+	Parameter READ_RESET_VALUE_A bound to: 0 - type: string 
+	Parameter READ_LATENCY_A bound to: 1 - type: integer 
+INFO: [Synth 8-3491] module 'xpm_memory_sprom' declared at 'C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813' bound to instance 'xpm_memory_sprom_inst' of component 'xpm_memory_sprom' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:743]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_sprom__parameterized29' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_base__parameterized14' [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-3876] $readmem data file 'xpm_36d7ac_vivado.mem' is read successfully [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:1132]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_base__parameterized14' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:56]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_sprom__parameterized29' (0#1) [C:/Xilinx/2022/Vivado/2022.2/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:8813]
+INFO: [Synth 8-256] done synthesizing module 'dp32_xlsprom__parameterized14' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:735]
+INFO: [Synth 8-638] synthesizing module 'dp32_xlregister__parameterized0' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:816]
+	Parameter width bound to: 36 - type: integer 
+	Parameter init_index bound to: 2 - type: integer 
+	Parameter init_value bound to: 36'b000000000000000000000000000000000000 
+	Parameter latency bound to: 1 - type: integer 
+INFO: [Synth 8-3491] module 'synth_reg_w_init' declared at 'c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/synth_reg_w_init.vhd:31' bound to instance 'synth_reg_inst' of component 'synth_reg_w_init' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:842]
+INFO: [Synth 8-638] synthesizing module 'synth_reg_w_init__parameterized3' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/synth_reg_w_init.vhd:47]
+	Parameter width bound to: 36 - type: integer 
+	Parameter init_index bound to: 2 - type: integer 
+	Parameter init_value bound to: 36'b000000000000000000000000000000000000 
+INFO: [Synth 8-3491] module 'single_reg_w_init' declared at 'c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:22' bound to instance 'reg_comp' of component 'single_reg_w_init' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/synth_reg_w_init.vhd:79]
+INFO: [Synth 8-638] synthesizing module 'single_reg_w_init__parameterized3' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:37]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-113] binding component instance 'fdre_comp' to cell 'FDRE' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:86]
+INFO: [Synth 8-256] done synthesizing module 'single_reg_w_init__parameterized3' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/single_reg_w_init.vhd:37]
+INFO: [Synth 8-256] done synthesizing module 'synth_reg_w_init__parameterized3' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/synth_reg_w_init.vhd:47]
+INFO: [Synth 8-256] done synthesizing module 'dp32_xlregister__parameterized0' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:816]
+INFO: [Synth 8-638] synthesizing module 'sysgen_relational_7b01ac8532' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:871]
+INFO: [Synth 8-256] done synthesizing module 'sysgen_relational_7b01ac8532' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:871]
+INFO: [Synth 8-638] synthesizing module 'sysgen_relational_15c61c01c6' [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:917]
+INFO: [Synth 8-256] done synthesizing module 'sysgen_relational_15c61c01c6' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32_entity_declarations.vhd:917]
+INFO: [Synth 8-256] done synthesizing module 'dp32_struct' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32.vhd:129]
+INFO: [Synth 8-256] done synthesizing module 'dp32' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/dp32.vhd:2248]
+INFO: [Synth 8-256] done synthesizing module 'design_lab02p3_DP32_0_0' (0#1) [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/synth/design_lab02p3_DP32_0_0.vhd:84]
+WARNING: [Synth 8-6014] Unused sequential element clk_num_reg was removed.  [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ipshared/4947/hdl/xlclockdriver_rd.vhd:212]
+WARNING: [Synth 8-7129] Port clk in module sysgen_relational_15c61c01c6 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ce in module sysgen_relational_15c61c01c6 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port clr in module sysgen_relational_15c61c01c6 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port clr in module sysgen_relational_7b01ac8532 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port sleep in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port regcea in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port wea[0] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[15] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[14] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[13] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[12] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[11] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[10] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[9] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[8] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[7] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[6] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[5] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[4] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[3] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[2] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[1] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[0] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port injectsbiterra in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port injectdbiterra in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port clkb in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rstb in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port enb in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port regceb in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port web[0] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addrb[3] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addrb[2] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addrb[1] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addrb[0] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[15] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[14] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[13] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[12] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[11] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[10] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[9] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[8] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[7] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[6] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[5] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[4] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[3] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[2] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[1] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[0] in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port injectsbiterrb in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port injectdbiterrb in module xpm_memory_base__parameterized14 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port sleep in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port regcea in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port wea[0] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[15] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[14] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[13] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[12] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[11] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[10] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[9] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[8] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[7] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[6] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[5] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[4] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[3] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[2] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[1] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dina[0] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port injectsbiterra in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port injectdbiterra in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port clkb in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port rstb in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port enb in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port regceb in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port web[0] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addrb[3] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addrb[2] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addrb[1] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addrb[0] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[15] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[14] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[13] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[12] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[11] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[10] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[9] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[8] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[7] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[6] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[5] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[4] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[3] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[2] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[1] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dinb[0] in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port injectsbiterrb in module xpm_memory_base__parameterized13 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port injectdbiterrb in module xpm_memory_base__parameterized13 is either unconnected or has no load
+INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:09 ; elapsed = 00:00:11 . Memory (MB): peak = 1522.070 ; gain = 580.293
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:09 ; elapsed = 00:00:11 . Memory (MB): peak = 1522.070 ; gain = 580.293
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:09 ; elapsed = 00:00:11 . Memory (MB): peak = 1522.070 ; gain = 580.293
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.106 . Memory (MB): peak = 1522.070 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 1021 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/constrs/dp32.xdc] for cell 'U0'
+Finished Parsing XDC File [c:/Users/yoyol/lab02p3/lab02p3.gen/sources_1/bd/design_lab02p3/ip/design_lab02p3_DP32_0_0/constrs/dp32.xdc] for cell 'U0'
+Parsing XDC File [C:/Users/yoyol/lab02p3/lab02p3.runs/design_lab02p3_DP32_0_0_synth_1/dont_touch.xdc]
+Finished Parsing XDC File [C:/Users/yoyol/lab02p3/lab02p3.runs/design_lab02p3_DP32_0_0_synth_1/dont_touch.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1622.895 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 9 instances were transformed.
+  FDE => FDRE: 9 instances
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.062 . Memory (MB): peak = 1624.086 ; gain = 1.191
+INFO: [Designutils 20-5008] Incremental synthesis strategy off
+INFO: [Synth 8-11241] undeclared symbol 'REGCCE', assumed default net type 'wire' [C:/Xilinx/2022/Vivado/2022.2/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:2170]
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:14 ; elapsed = 00:00:16 . Memory (MB): peak = 1624.086 ; gain = 682.309
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xczu1cg-sbva484-1-e
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:14 ; elapsed = 00:00:16 . Memory (MB): peak = 1624.086 ; gain = 682.309
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+Applied set_property KEEP_HIERARCHY = SOFT for U0. (constraint file  C:/Users/yoyol/lab02p3/lab02p3.runs/design_lab02p3_DP32_0_0_synth_1/dont_touch.xdc, line 27).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/mult/\comp0.core_instance0 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/mult1/\comp0.core_instance0 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/mult10/\comp0.core_instance0 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/mult11/\comp0.core_instance0 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/mult12/\comp0.core_instance0 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/mult13/\comp0.core_instance0 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/mult14/\comp0.core_instance0 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/mult15/\comp0.core_instance0 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/mult2/\comp0.core_instance0 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/mult3/\comp0.core_instance0 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/mult4/\comp0.core_instance0 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/mult5/\comp0.core_instance0 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/mult6/\comp0.core_instance0 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/mult7/\comp0.core_instance0 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/mult8/\comp0.core_instance0 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/mult9/\comp0.core_instance0 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/counter/\comp0.core_instance0 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/addsub14/\comp3.core_instance3 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/addsub12/\comp2.core_instance2 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/addsub13/\comp2.core_instance2 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/addsub10/\comp1.core_instance1 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/addsub11/\comp1.core_instance1 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/addsub8/\comp1.core_instance1 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/addsub9/\comp1.core_instance1 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/addsub/\comp0.core_instance0 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/addsub1/\comp0.core_instance0 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/addsub2/\comp0.core_instance0 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/addsub3/\comp0.core_instance0 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/addsub4/\comp0.core_instance0 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/addsub5/\comp0.core_instance0 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/addsub6/\comp0.core_instance0 . (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for U0/dp32_struct/addsub7/\comp0.core_instance0 . (constraint file  auto generated constraint).
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:14 ; elapsed = 00:00:16 . Memory (MB): peak = 1624.086 ; gain = 682.309
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:15 ; elapsed = 00:00:17 . Memory (MB): peak = 1624.086 ; gain = 682.309
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 216 (col length:72)
+BRAMs: 216 (col length: RAMB18 72 RAMB36 36)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+WARNING: [Synth 8-3332] Sequential element (dp32_default_clock_driver/clockdriver/clr_reg/latency_gt_0.fd_array[1].reg_comp/fd_prim_array[0].bit_is_0.fdre_comp) is unused and will be removed from module dp32.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:16 ; elapsed = 00:00:18 . Memory (MB): peak = 1624.086 ; gain = 682.309
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:20 ; elapsed = 00:00:22 . Memory (MB): peak = 1624.086 ; gain = 682.309
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:20 ; elapsed = 00:00:22 . Memory (MB): peak = 1624.086 ; gain = 682.309
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance U0/dp32_struct/rom/xpm_memory_sprom_inst/xpm_memory_base_inst/gen_rd_a.gen_rd_a_synth_template.gen_rf_narrow_reg.douta_reg_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U0/dp32_struct/rom1/xpm_memory_sprom_inst/xpm_memory_base_inst/gen_rd_a.gen_rd_a_synth_template.gen_rf_narrow_reg.douta_reg_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U0/dp32_struct/rom10/xpm_memory_sprom_inst/xpm_memory_base_inst/gen_rd_a.gen_rd_a_synth_template.gen_rf_narrow_reg.douta_reg_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U0/dp32_struct/rom11/xpm_memory_sprom_inst/xpm_memory_base_inst/gen_rd_a.gen_rd_a_synth_template.gen_rf_narrow_reg.douta_reg_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U0/dp32_struct/rom12/xpm_memory_sprom_inst/xpm_memory_base_inst/gen_rd_a.gen_rd_a_synth_template.gen_rf_narrow_reg.douta_reg_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U0/dp32_struct/rom13/xpm_memory_sprom_inst/xpm_memory_base_inst/gen_rd_a.gen_rd_a_synth_template.gen_rf_narrow_reg.douta_reg_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U0/dp32_struct/rom14/xpm_memory_sprom_inst/xpm_memory_base_inst/gen_rd_a.gen_rd_a_synth_template.gen_rf_narrow_reg.douta_reg_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U0/dp32_struct/rom15/xpm_memory_sprom_inst/xpm_memory_base_inst/gen_rd_a.gen_rd_a_synth_template.gen_rf_narrow_reg.douta_reg_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U0/dp32_struct/rom2/xpm_memory_sprom_inst/xpm_memory_base_inst/gen_rd_a.gen_rd_a_synth_template.gen_rf_narrow_reg.douta_reg_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U0/dp32_struct/rom3/xpm_memory_sprom_inst/xpm_memory_base_inst/gen_rd_a.gen_rd_a_synth_template.gen_rf_narrow_reg.douta_reg_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U0/dp32_struct/rom4/xpm_memory_sprom_inst/xpm_memory_base_inst/gen_rd_a.gen_rd_a_synth_template.gen_rf_narrow_reg.douta_reg_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U0/dp32_struct/rom5/xpm_memory_sprom_inst/xpm_memory_base_inst/gen_rd_a.gen_rd_a_synth_template.gen_rf_narrow_reg.douta_reg_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U0/dp32_struct/rom6/xpm_memory_sprom_inst/xpm_memory_base_inst/gen_rd_a.gen_rd_a_synth_template.gen_rf_narrow_reg.douta_reg_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U0/dp32_struct/rom7/xpm_memory_sprom_inst/xpm_memory_base_inst/gen_rd_a.gen_rd_a_synth_template.gen_rf_narrow_reg.douta_reg_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U0/dp32_struct/rom8/xpm_memory_sprom_inst/xpm_memory_base_inst/gen_rd_a.gen_rd_a_synth_template.gen_rf_narrow_reg.douta_reg_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U0/dp32_struct/rom9/xpm_memory_sprom_inst/xpm_memory_base_inst/gen_rd_a.gen_rd_a_synth_template.gen_rf_narrow_reg.douta_reg_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:21 ; elapsed = 00:00:23 . Memory (MB): peak = 1634.633 ; gain = 692.855
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:23 ; elapsed = 00:00:25 . Memory (MB): peak = 1641.965 ; gain = 700.188
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:23 ; elapsed = 00:00:25 . Memory (MB): peak = 1641.965 ; gain = 700.188
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:23 ; elapsed = 00:00:26 . Memory (MB): peak = 1641.965 ; gain = 700.188
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:23 ; elapsed = 00:00:26 . Memory (MB): peak = 1641.965 ; gain = 700.188
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:23 ; elapsed = 00:00:26 . Memory (MB): peak = 1641.965 ; gain = 700.188
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:23 ; elapsed = 00:00:26 . Memory (MB): peak = 1641.965 ; gain = 700.188
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name | DSP Mapping | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|dsp         | (A'*B')'    | 30     | 10     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|dsp         | (A'*B')'    | 30     | 10     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|dsp         | (A'*B')'    | 30     | 10     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|dsp         | (A'*B')'    | 30     | 10     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|dsp         | (A'*B')'    | 30     | 10     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|dsp         | (A'*B')'    | 30     | 10     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|dsp         | (A'*B')'    | 30     | 10     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|dsp         | (A'*B')'    | 30     | 10     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|dsp         | (A'*B')'    | 30     | 10     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|dsp         | (A'*B')'    | 30     | 10     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|dsp         | (A'*B')'    | 30     | 10     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|dsp         | (A'*B')'    | 30     | 10     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|dsp         | (A'*B')'    | 30     | 10     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|dsp         | (A'*B')'    | 30     | 10     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|dsp         | (A'*B')'    | 30     | 10     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 1    | 
+|dsp         | (A'*B')'    | 30     | 10     | -      | -      | 32     | 1    | 1    | -    | -    | -     | 0    | 1    | 
++------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+----------------+------+
+|      |Cell            |Count |
++------+----------------+------+
+|1     |DSP_ALU         |    16|
+|2     |DSP_A_B_DATA    |    16|
+|3     |DSP_C_DATA      |    16|
+|4     |DSP_MULTIPLIER  |    16|
+|5     |DSP_M_DATA      |    16|
+|6     |DSP_OUTPUT      |    16|
+|7     |DSP_PREADD      |    16|
+|8     |DSP_PREADD_DATA |    16|
+|9     |LUT1            |     2|
+|10    |LUT2            |   507|
+|11    |LUT3            |     1|
+|12    |LUT4            |     1|
+|13    |LUT5            |    17|
+|14    |LUT6            |     1|
+|15    |MUXCY           |   498|
+|16    |RAMB18E2        |    16|
+|32    |SRLC32E         |     8|
+|33    |XORCY           |   514|
+|34    |FDE             |     9|
+|35    |FDRE            |  1095|
++------+----------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:23 ; elapsed = 00:00:26 . Memory (MB): peak = 1641.965 ; gain = 700.188
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 790 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:12 ; elapsed = 00:00:24 . Memory (MB): peak = 1641.965 ; gain = 598.172
+Synthesis Optimization Complete : Time (s): cpu = 00:00:23 ; elapsed = 00:00:26 . Memory (MB): peak = 1641.965 ; gain = 700.188
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.065 . Memory (MB): peak = 1641.965 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 1037 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1692.246 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 101 instances were transformed.
+  (CARRY4) => CARRY8: 76 instances
+  DSP48E2 => DSP48E2 (DSP_ALU, DSP_A_B_DATA, DSP_C_DATA, DSP_MULTIPLIER, DSP_M_DATA, DSP_OUTPUT, DSP_PREADD, DSP_PREADD_DATA): 16 instances
+  FDE => FDRE: 9 instances
+
+Synth Design complete, checksum: 2d3218fd
+INFO: [Common 17-83] Releasing license: Synthesis
+368 Infos, 106 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:26 ; elapsed = 00:00:30 . Memory (MB): peak = 1692.246 ; gain = 1218.066
+INFO: [Common 17-1381] The checkpoint 'C:/Users/yoyol/lab02p3/lab02p3.runs/design_lab02p3_DP32_0_0_synth_1/design_lab02p3_DP32_0_0.dcp' has been generated.
+INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP design_lab02p3_DP32_0_0, cache-ID = e8aa0dd1fee31f31
+INFO: [Coretcl 2-1174] Renamed 321 cell refs.
+INFO: [Common 17-1381] The checkpoint 'C:/Users/yoyol/lab02p3/lab02p3.runs/design_lab02p3_DP32_0_0_synth_1/design_lab02p3_DP32_0_0.dcp' has been generated.
+INFO: [runtcl-4] Executing : report_utilization -file design_lab02p3_DP32_0_0_utilization_synth.rpt -pb design_lab02p3_DP32_0_0_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Mon Nov  2 15:45:16 2026...
