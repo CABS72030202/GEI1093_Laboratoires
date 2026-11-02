@@ -1,0 +1,13 @@
+#-----------------------------------------------------------
+# Vivado v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Mon Nov  2 13:50:28 2026
+# Process ID: 868
+# Current directory: C:/Users/lefebvyo/Documents/Temps reel/netlist
+# Command line: vivado.exe -mode batch -source ProjectGeneration.tcl -notrace
+# Log file: C:/Users/lefebvyo/Documents/Temps reel/netlist/vivado.log
+# Journal file: C:/Users/lefebvyo/Documents/Temps reel/netlist\vivado.jou
+# Running On: LIUL2482X136308, OS: Windows, CPU Frequency: 2304 MHz, CPU Physical cores: 6, Host memory: 16944 MB
+#-----------------------------------------------------------
+source ProjectGeneration.tcl -notrace

@@ -1,0 +1,158 @@
+{
+  "design": {
+    "design_info": {
+      "boundary_crc": "0xEB6DABE17E03EAD9",
+      "design_src": "SYSGEN",
+      "device": "xczu1cg-sbva484-1-e",
+      "gen_directory": "../../../../newton_rhapson.gen/sources_1/bd/Newton_Rhapson_bd",
+      "name": "Newton_Rhapson_bd",
+      "rev_ctrl_bd_flag": "RevCtrlBdOff",
+      "synth_flow_mode": "Hierarchical",
+      "tool_version": "2022.2",
+      "validated": "true"
+    },
+    "design_tree": {
+      "Newton_Rhapson_1": ""
+    },
+    "ports": {
+      "clk": {
+        "type": "clk",
+        "direction": "I",
+        "parameters": {
+          "CLK_DOMAIN": {
+            "value": "Newton_Rhapson_bd_clk",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "100000000",
+            "value_src": "default"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          }
+        }
+      },
+      "gateway_out": {
+        "type": "data",
+        "direction": "O",
+        "left": "32",
+        "right": "0",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": [
+              "xilinx.com:interface:datatypes:1.0 {",
+              "DATA {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type immediate dependency {} format long minimum {}",
+              "maximum {}} value 33} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} real {fixed {fractwidth {attribs {resolve_type immediate dependency {} format",
+              "long minimum {} maximum {}} value 16} signed {attribs {resolve_type immediate dependency {} format bool minimum {} maximum {}} value true}}}}}",
+              "}"
+            ],
+            "value_src": "const_prop"
+          }
+        }
+      },
+      "i_a": {
+        "type": "data",
+        "direction": "I",
+        "left": "31",
+        "right": "0",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          }
+        }
+      },
+      "i_b": {
+        "type": "data",
+        "direction": "I",
+        "left": "31",
+        "right": "0",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          }
+        }
+      },
+      "i_en": {
+        "type": "data",
+        "direction": "I",
+        "left": "0",
+        "right": "0",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          }
+        }
+      },
+      "nbite": {
+        "type": "data",
+        "direction": "I",
+        "left": "7",
+        "right": "0",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          }
+        }
+      }
+    },
+    "components": {
+      "Newton_Rhapson_1": {
+        "vlnv": "User_Company:VMC:Newton_Rhapson:1.0",
+        "xci_name": "Newton_Rhapson_bd_Newton_Rhapson_1_0",
+        "xci_path": "ip\\Newton_Rhapson_bd_Newton_Rhapson_1_0\\Newton_Rhapson_bd_Newton_Rhapson_1_0.xci",
+        "inst_hier_path": "Newton_Rhapson_1"
+      }
+    },
+    "nets": {
+      "Newton_Rhapson_1_gateway_out": {
+        "ports": [
+          "Newton_Rhapson_1/gateway_out",
+          "gateway_out"
+        ]
+      },
+      "clk_1": {
+        "ports": [
+          "clk",
+          "Newton_Rhapson_1/clk"
+        ]
+      },
+      "i_a_1": {
+        "ports": [
+          "i_a",
+          "Newton_Rhapson_1/i_a"
+        ]
+      },
+      "i_b_1": {
+        "ports": [
+          "i_b",
+          "Newton_Rhapson_1/i_b"
+        ]
+      },
+      "i_en_1": {
+        "ports": [
+          "i_en",
+          "Newton_Rhapson_1/i_en"
+        ]
+      },
+      "nbite_1": {
+        "ports": [
+          "nbite",
+          "Newton_Rhapson_1/nbite"
+        ]
+      }
+    }
+  }
+}

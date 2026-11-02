@@ -1,0 +1,293 @@
+#-----------------------------------------------------------
+# Vivado v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Mon Nov  2 13:54:40 2026
+# Process ID: 5508
+# Current directory: C:/Users/lefebvyo/Desktop/TempsReel/netlist
+# Command line: vivado.exe -mode batch -source ProjectGeneration.tcl -notrace
+# Log file: C:/Users/lefebvyo/Desktop/TempsReel/netlist/vivado.log
+# Journal file: C:/Users/lefebvyo/Desktop/TempsReel/netlist\vivado.jou
+# Running On: LIUL2482X136308, OS: Windows, CPU Frequency: 2304 MHz, CPU Physical cores: 6, Host memory: 16944 MB
+#-----------------------------------------------------------
+source ProjectGeneration.tcl -notrace
+create_project: Time (s): cpu = 00:00:06 ; elapsed = 00:00:09 . Memory (MB): peak = 412.566 ; gain = 77.820
+WARNING: [Coretcl 2-176] No IPs found
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/Vivado/2022.2/data/ip'.
+WARNING: [IP_Flow 19-4832] The IP name 'fibonnaci_c_counter_binary_v12_0_i0' you have specified is long. The Windows operating system has path length limitations. It is recommended you use shorter names to reduce the likelihood of issues.
+WARNING: [Vivado 12-3523] Attempt to change 'Component_Name' from 'fibonnaci_c_counter_binary_v12_0_i0' to 'fibonnaci_c_counter_binary_v12_0_i0' is not allowed and is ignored.
+IP Repository Located at : C:/Xilinx/Vivado/2022.2/data/ip
+Scanning sources...
+Finished scanning sources
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/Vivado/2022.2/data/ip'.
+Adding File c:/Users/lefebvyo/Desktop/TempsReel/netlist/ip_catalog/fibonnaci.srcs/sources_1/ip/fibonnaci_c_counter_binary_v12_0_i0/fibonnaci_c_counter_binary_v12_0_i0.xci
+Adding File C:/Users/lefebvyo/Desktop/TempsReel/netlist/sysgen/fibonnaci.xdc
+INFO: [IP_Flow 19-5107] Inferred bus interface 'clk' of definition 'xilinx.com:signal:clock:1.0' (from TCL Argument).
+WARNING: [IP_Flow 19-5661] Bus Interface 'clk' does not have any bus interfaces associated with it.
+INFO: [IP_Flow 19-2181] Payment Required is not set for this core.
+INFO: [IP_Flow 19-2187] The Product Guide file is missing.
+INFO: [Ipptcl 7-1486] check_integrity: Integrity check passed.
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/Users/lefebvyo/Desktop/TempsReel/netlist/ip'.
+WARNING: [IP_Flow 19-3656] If you move the project, the path for repository 'c:/Users/lefebvyo/Desktop/TempsReel/netlist/ip' may become invalid. A better location for the repository would be in a path adjacent to the project. (Current project location is 'c:/Users/lefebvyo/Desktop/TempsReel/netlist/ip_catalog'.)
+0
+Wrote  : <C:\Users\lefebvyo\Desktop\TempsReel\netlist\ip_catalog\fibonnaci.srcs\sources_1\bd\fibonnaci_bd\fibonnaci_bd.bd> 
+WARNING: [BD 5-232] No interface pins matched 'get_bd_intf_pins /fibonnaci_1/*'
+WARNING: [BD 5-232] No interface pins matched 'get_bd_intf_pins /fibonnaci_1/*'
+WARNING: [BD 5-670] It is required to provide a frequency value for a user created input clock port. Please use the <-freq_hz $freq_val> argument of the create_bd_port command. ie create_bd_port -dir I -type clk -freq_hz 100000000 clkin
+WARNING: [BD 5-232] No interface pins matched 'get_bd_intf_pins /fibonnaci_1/*'
+Wrote  : <C:\Users\lefebvyo\Desktop\TempsReel\netlist\ip_catalog\fibonnaci.srcs\sources_1\bd\fibonnaci_bd\fibonnaci_bd.bd> 
+INFO: Setting More Options property of synthesis to -mode out_of_context.
+INFO: To enable analysis of IP Catalog flow results the top module is set to fibonnaci_stub.
+INFO: SG_Analyzer -- Running synth_1 ...
+INFO: [BD 41-1662] The design 'fibonnaci_bd.bd' is already validated. Therefore parameter propagation will not be re-run.
+VHDL Output written to : C:/Users/lefebvyo/Desktop/TempsReel/netlist/ip_catalog/fibonnaci.gen/sources_1/bd/fibonnaci_bd/synth/fibonnaci_bd.vhd
+VHDL Output written to : C:/Users/lefebvyo/Desktop/TempsReel/netlist/ip_catalog/fibonnaci.gen/sources_1/bd/fibonnaci_bd/sim/fibonnaci_bd.vhd
+VHDL Output written to : C:/Users/lefebvyo/Desktop/TempsReel/netlist/ip_catalog/fibonnaci.gen/sources_1/bd/fibonnaci_bd/hdl/fibonnaci_bd_wrapper.vhd
+INFO: [BD 41-1029] Generation completed for the IP Integrator block fibonnaci_1 .
+Exporting to file C:/Users/lefebvyo/Desktop/TempsReel/netlist/ip_catalog/fibonnaci.gen/sources_1/bd/fibonnaci_bd/hw_handoff/fibonnaci_bd.hwh
+Generated Hardware Definition File C:/Users/lefebvyo/Desktop/TempsReel/netlist/ip_catalog/fibonnaci.gen/sources_1/bd/fibonnaci_bd/synth/fibonnaci_bd.hwdef
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: fibonnaci_bd_fibonnaci_1_0
+WARNING: [Vivado 12-7122] Auto Incremental Compile:: No reference checkpoint was found in run synth_1. Auto-incremental flow will not be run, the standard flow will be run instead.
+[Mon Nov  2 13:55:34 2026] Launched fibonnaci_bd_fibonnaci_1_0_synth_1...
+Run output will be captured here: C:/Users/lefebvyo/Desktop/TempsReel/netlist/ip_catalog/fibonnaci.runs/fibonnaci_bd_fibonnaci_1_0_synth_1/runme.log
+[Mon Nov  2 13:55:34 2026] Launched synth_1...
+Run output will be captured here: C:/Users/lefebvyo/Desktop/TempsReel/netlist/ip_catalog/fibonnaci.runs/synth_1/runme.log
+launch_runs: Time (s): cpu = 00:00:01 ; elapsed = 00:00:06 . Memory (MB): peak = 716.797 ; gain = 0.000
+[Mon Nov  2 13:55:34 2026] Waiting for synth_1 to finish...
+
+*** Running vivado
+    with args -log fibonnaci_bd_wrapper.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source fibonnaci_bd_wrapper.tcl
+
+
+
+****** Vivado v2022.2 (64-bit)
+  **** SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+  **** IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source fibonnaci_bd_wrapper.tcl -notrace
+create_project: Time (s): cpu = 00:00:07 ; elapsed = 00:00:09 . Memory (MB): peak = 413.648 ; gain = 94.773
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/Users/lefebvyo/Desktop/TempsReel/netlist/ip'.
+WARNING: [IP_Flow 19-3656] If you move the project, the path for repository 'c:/Users/lefebvyo/Desktop/TempsReel/netlist/ip' may become invalid. A better location for the repository would be in a path adjacent to the project. (Current project location is 'c:/Users/lefebvyo/Desktop/TempsReel/netlist/ip_catalog/fibonnaci.runs/synth_1'.)
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/Vivado/2022.2/data/ip'.
+Command: synth_design -top fibonnaci_bd_wrapper -part xczu1cg-sbva484-1-e -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xczu1cg'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xczu1cg'
+INFO: [Device 21-403] Loading part xczu1cg-sbva484-1-e
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 760
+INFO: [Synth 8-11241] undeclared symbol 'REGCCE', assumed default net type 'wire' [C:/Xilinx/Vivado/2022.2/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:2170]
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 1355.230 ; gain = 405.594
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'fibonnaci_bd_wrapper' [C:/Users/lefebvyo/Desktop/TempsReel/netlist/ip_catalog/fibonnaci.srcs/sources_1/imports/hdl/fibonnaci_bd_wrapper.vhd:23]
+INFO: [Synth 8-3491] module 'fibonnaci_bd' declared at 'c:/Users/lefebvyo/Desktop/TempsReel/netlist/ip_catalog/fibonnaci.gen/sources_1/bd/fibonnaci_bd/synth/fibonnaci_bd.vhd:14' bound to instance 'fibonnaci_bd_i' of component 'fibonnaci_bd' [C:/Users/lefebvyo/Desktop/TempsReel/netlist/ip_catalog/fibonnaci.srcs/sources_1/imports/hdl/fibonnaci_bd_wrapper.vhd:33]
+INFO: [Synth 8-638] synthesizing module 'fibonnaci_bd' [c:/Users/lefebvyo/Desktop/TempsReel/netlist/ip_catalog/fibonnaci.gen/sources_1/bd/fibonnaci_bd/synth/fibonnaci_bd.vhd:27]
+INFO: [Synth 8-3491] module 'fibonnaci_bd_fibonnaci_1_0' declared at 'C:/Users/lefebvyo/Desktop/TempsReel/netlist/ip_catalog/fibonnaci.runs/synth_1/.Xil/Vivado-17216-LIUL2482X136308/realtime/fibonnaci_bd_fibonnaci_1_0_stub.vhdl:5' bound to instance 'fibonnaci_1' of component 'fibonnaci_bd_fibonnaci_1_0' [c:/Users/lefebvyo/Desktop/TempsReel/netlist/ip_catalog/fibonnaci.gen/sources_1/bd/fibonnaci_bd/synth/fibonnaci_bd.vhd:55]
+INFO: [Synth 8-638] synthesizing module 'fibonnaci_bd_fibonnaci_1_0' [C:/Users/lefebvyo/Desktop/TempsReel/netlist/ip_catalog/fibonnaci.runs/synth_1/.Xil/Vivado-17216-LIUL2482X136308/realtime/fibonnaci_bd_fibonnaci_1_0_stub.vhdl:15]
+INFO: [Synth 8-256] done synthesizing module 'fibonnaci_bd' (0#1) [c:/Users/lefebvyo/Desktop/TempsReel/netlist/ip_catalog/fibonnaci.gen/sources_1/bd/fibonnaci_bd/synth/fibonnaci_bd.vhd:27]
+INFO: [Synth 8-256] done synthesizing module 'fibonnaci_bd_wrapper' (0#1) [C:/Users/lefebvyo/Desktop/TempsReel/netlist/ip_catalog/fibonnaci.srcs/sources_1/imports/hdl/fibonnaci_bd_wrapper.vhd:23]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 1450.473 ; gain = 500.836
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 1450.473 ; gain = 500.836
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 1450.473 ; gain = 500.836
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1450.473 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [c:/Users/lefebvyo/Desktop/TempsReel/netlist/ip_catalog/fibonnaci.gen/sources_1/bd/fibonnaci_bd/ip/fibonnaci_bd_fibonnaci_1_0/fibonnaci_bd_fibonnaci_1_0/fibonnaci_bd_fibonnaci_1_0_in_context.xdc] for cell 'fibonnaci_bd_i/fibonnaci_1'
+Finished Parsing XDC File [c:/Users/lefebvyo/Desktop/TempsReel/netlist/ip_catalog/fibonnaci.gen/sources_1/bd/fibonnaci_bd/ip/fibonnaci_bd_fibonnaci_1_0/fibonnaci_bd_fibonnaci_1_0/fibonnaci_bd_fibonnaci_1_0_in_context.xdc] for cell 'fibonnaci_bd_i/fibonnaci_1'
+Parsing XDC File [C:/Users/lefebvyo/Desktop/TempsReel/netlist/ip_catalog/fibonnaci.srcs/constrs_1/imports/sysgen/fibonnaci_clock.xdc]
+create_clock: Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1450.473 ; gain = 0.000
+Finished Parsing XDC File [C:/Users/lefebvyo/Desktop/TempsReel/netlist/ip_catalog/fibonnaci.srcs/constrs_1/imports/sysgen/fibonnaci_clock.xdc]
+Parsing XDC File [C:/Users/lefebvyo/Desktop/TempsReel/netlist/ip_catalog/fibonnaci.srcs/constrs_1/imports/sysgen/fibonnaci.xdc]
+Finished Parsing XDC File [C:/Users/lefebvyo/Desktop/TempsReel/netlist/ip_catalog/fibonnaci.srcs/constrs_1/imports/sysgen/fibonnaci.xdc]
+Parsing XDC File [C:/Users/lefebvyo/Desktop/TempsReel/netlist/ip_catalog/fibonnaci.runs/synth_1/dont_touch.xdc]
+Finished Parsing XDC File [C:/Users/lefebvyo/Desktop/TempsReel/netlist/ip_catalog/fibonnaci.runs/synth_1/dont_touch.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1450.473 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.026 . Memory (MB): peak = 1450.473 ; gain = 0.000
+INFO: [Synth 8-11241] undeclared symbol 'REGCCE', assumed default net type 'wire' [C:/Xilinx/Vivado/2022.2/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:2170]
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:21 ; elapsed = 00:00:22 . Memory (MB): peak = 1450.473 ; gain = 500.836
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xczu1cg-sbva484-1-e
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:21 ; elapsed = 00:00:22 . Memory (MB): peak = 1450.473 ; gain = 500.836
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+Applied set_property KEEP_HIERARCHY = SOFT for fibonnaci_bd_i. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for fibonnaci_bd_i/fibonnaci_1. (constraint file  auto generated constraint).
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:21 ; elapsed = 00:00:22 . Memory (MB): peak = 1450.473 ; gain = 500.836
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:21 ; elapsed = 00:00:22 . Memory (MB): peak = 1450.473 ; gain = 500.836
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 216 (col length:72)
+BRAMs: 216 (col length: RAMB18 72 RAMB36 36)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:23 ; elapsed = 00:00:24 . Memory (MB): peak = 1450.473 ; gain = 500.836
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:29 ; elapsed = 00:00:31 . Memory (MB): peak = 1557.473 ; gain = 607.836
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:29 ; elapsed = 00:00:31 . Memory (MB): peak = 1557.602 ; gain = 607.965
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:29 ; elapsed = 00:00:31 . Memory (MB): peak = 1576.711 ; gain = 627.074
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:34 ; elapsed = 00:00:37 . Memory (MB): peak = 1582.500 ; gain = 632.863
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:34 ; elapsed = 00:00:37 . Memory (MB): peak = 1582.500 ; gain = 632.863
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:34 ; elapsed = 00:00:37 . Memory (MB): peak = 1582.500 ; gain = 632.863
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:34 ; elapsed = 00:00:37 . Memory (MB): peak = 1582.500 ; gain = 632.863
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:34 ; elapsed = 00:00:37 . Memory (MB): peak = 1582.500 ; gain = 632.863
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:34 ; elapsed = 00:00:37 . Memory (MB): peak = 1582.500 ; gain = 632.863
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++------+---------------------------+----------+
+|      |BlackBox name              |Instances |
++------+---------------------------+----------+
+|1     |fibonnaci_bd_fibonnaci_1_0 |         1|
++------+---------------------------+----------+
+
+Report Cell Usage: 
++------+--------------------------------+------+
+|      |Cell                            |Count |
++------+--------------------------------+------+
+|1     |fibonnaci_bd_fibonnaci_1_0_bbox |     1|
++------+--------------------------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:34 ; elapsed = 00:00:37 . Memory (MB): peak = 1582.500 ; gain = 632.863
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 1 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:20 ; elapsed = 00:00:30 . Memory (MB): peak = 1582.500 ; gain = 632.863
+Synthesis Optimization Complete : Time (s): cpu = 00:00:34 ; elapsed = 00:00:37 . Memory (MB): peak = 1582.500 ; gain = 632.863
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1582.500 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1615.543 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete, checksum: 5853ad4e
+INFO: [Common 17-83] Releasing license: Synthesis
+25 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:40 ; elapsed = 00:00:57 . Memory (MB): peak = 1615.543 ; gain = 1132.125
+INFO: [Common 17-1381] The checkpoint 'C:/Users/lefebvyo/Desktop/TempsReel/netlist/ip_catalog/fibonnaci.runs/synth_1/fibonnaci_bd_wrapper.dcp' has been generated.
+INFO: [runtcl-4] Executing : report_utilization -file fibonnaci_bd_wrapper_utilization_synth.rpt -pb fibonnaci_bd_wrapper_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Mon Nov  2 13:58:28 2026...
+[Mon Nov  2 13:58:30 2026] synth_1 finished
+wait_on_runs: Time (s): cpu = 00:00:00 ; elapsed = 00:02:56 . Memory (MB): peak = 716.797 ; gain = 0.000
+INFO: SG_Analyzer -- Timing paths data will be collected from the post-synthesis design ...
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+get_timing_paths: Time (s): cpu = 00:00:25 ; elapsed = 00:00:27 . Memory (MB): peak = 2382.500 ; gain = 1286.145
+WARNING: [Common 17-673] Cannot get value of property 'ULTRA_RAMS' because this property is not valid in conjunction with other property setting on this object.
+INFO: Setting More Options property of synthesis to empty string.
+INFO: For IP Catalog flow the top module is reverted back to fibonnaci_bd_wrapper after collecting results for analysis.
+INFO: SG_Analyzer -- Collected Vivado timing paths and resource utilization information ...
+INFO: [Common 17-206] Exiting Vivado at Mon Nov  2 13:59:07 2026...

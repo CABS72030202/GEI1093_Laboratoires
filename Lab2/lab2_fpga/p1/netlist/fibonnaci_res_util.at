@@ -1,0 +1,197 @@
+# Vivado resource utilization data is represented in anytable format
+# The data will be consumed by Resource Utilization flow in SysGen.
+
+{
+   'Design_Information' => [
+     { 
+        'PART' => 'xczu1cg-sbva484-1-e',
+        'Vivado_Stage' => 'Post Synthesis',
+        'Top_Module' => 'fibonnaci',
+        'HDL_Language' => 'vhdl',
+        'Netlist_Crossprobe_File' => 'fibonnaci.vhd.at',
+     },
+   ],
+   'Device_Resources' => [
+     { 
+        'BRAMs' => '108',
+        'DSPs' => '216',
+        'Registers' => '74880',
+        'LUTs' => '37440',
+     },
+   ],
+   'Resource_Utilization_Data' => [
+     {
+          'File_Name' => 'fibonnaci.vhd',
+          'Line_Num' => 'Line_206',
+          'Hier_Name' => 'fibonnaci_bd_wrapper.fibonnaci_bd_i.fibonnaci_1.U0.fibonnaci_struct.counter',
+          'Cell_Name' => 'fibonnaci_bd_i/fibonnaci_1/U0/fibonnaci_struct/counter',
+          'Primitives' => [ 
+               {
+                    'FDRE' => 8,
+                    'LUT1' => 1,
+                    'CARRY8' => 1,
+                    'Total_Registers' => 8,
+                    'Total_LUTs' => 1,
+               },
+          ], 
+     },
+     {
+          'File_Name' => 'fibonnaci.vhd',
+          'Line_Num' => 'Line_308',
+          'Hier_Name' => 'fibonnaci_bd_wrapper.fibonnaci_bd_i.fibonnaci_1.U0.fibonnaci_struct.delay1',
+          'Cell_Name' => 'fibonnaci_bd_i/fibonnaci_1/U0/fibonnaci_struct/delay1',
+          'Primitives' => [ 
+               {
+                    'FDRE' => 1,
+                    'Total_Registers' => 1,
+               },
+          ], 
+     },
+     {
+          'File_Name' => 'fibonnaci.vhd',
+          'Line_Num' => 'Line_323',
+          'Hier_Name' => 'fibonnaci_bd_wrapper.fibonnaci_bd_i.fibonnaci_1.U0.fibonnaci_struct.delay2',
+          'Cell_Name' => 'fibonnaci_bd_i/fibonnaci_1/U0/fibonnaci_struct/delay2',
+          'Primitives' => [ 
+               {
+                    'FDRE' => 1,
+                    'Total_Registers' => 1,
+               },
+          ], 
+     },
+     {
+          'File_Name' => 'fibonnaci.vhd',
+          'Line_Num' => 'Line_220',
+          'Hier_Name' => 'fibonnaci_bd_wrapper.fibonnaci_bd_i.fibonnaci_1.U0.fibonnaci_struct.dsp48e2',
+          'Cell_Name' => 'fibonnaci_bd_i/fibonnaci_1/U0/fibonnaci_struct/dsp48e2',
+          'Primitives' => [ 
+               {
+                    'DSP48E2' => 1,
+                    'Total_DSPs' => 1,
+               },
+          ], 
+     },
+     {
+          'File_Name' => 'fibonnaci.vhd',
+          'Line_Num' => 'Line_85',
+          'Hier_Name' => 'fibonnaci_bd_wrapper.fibonnaci_bd_i.fibonnaci_1.U0.fibonnaci_struct.en_latch_rising_edge.latch_register',
+          'Cell_Name' => 'fibonnaci_bd_i/fibonnaci_1/U0/fibonnaci_struct/en_latch_rising_edge/latch_register',
+          'Primitives' => [ 
+               {
+                    'FDRE' => 1,
+                    'Total_Registers' => 1,
+               },
+          ], 
+     },
+     {
+          'File_Name' => 'fibonnaci.vhd',
+          'Line_Num' => 'Line_25',
+          'Hier_Name' => 'fibonnaci_bd_wrapper.fibonnaci_bd_i.fibonnaci_1.U0.fibonnaci_struct.en_latch_rising_edge.rising_edge_detector.inverter',
+          'Cell_Name' => 'fibonnaci_bd_i/fibonnaci_1/U0/fibonnaci_struct/en_latch_rising_edge/rising_edge_detector/inverter',
+          'Primitives' => [ 
+               {
+                    'FDRE' => 1,
+                    'Total_Registers' => 1,
+               },
+          ], 
+     },
+     {
+          'File_Name' => 'fibonnaci.vhd',
+          'Line_Num' => 'Line_71',
+          'Hier_Name' => 'fibonnaci_bd_wrapper.fibonnaci_bd_i.fibonnaci_1.U0.fibonnaci_struct.en_latch_rising_edge.rising_edge_detector',
+          'Cell_Name' => 'fibonnaci_bd_i/fibonnaci_1/U0/fibonnaci_struct/en_latch_rising_edge/rising_edge_detector',
+          'Primitives' => [ 
+               {
+                    'FDRE' => 1,
+                    'Total_Registers' => 1,
+               },
+          ], 
+     },
+     {
+          'File_Name' => 'fibonnaci.vhd',
+          'Line_Num' => 'Line_142',
+          'Hier_Name' => 'fibonnaci_bd_wrapper.fibonnaci_bd_i.fibonnaci_1.U0.fibonnaci_struct.en_latch_rising_edge',
+          'Cell_Name' => 'fibonnaci_bd_i/fibonnaci_1/U0/fibonnaci_struct/en_latch_rising_edge',
+          'Primitives' => [ 
+               {
+                    'FDRE' => 2,
+                    'Total_Registers' => 2,
+               },
+          ], 
+     },
+     {
+          'File_Name' => 'fibonnaci.vhd',
+          'Line_Num' => 'Line_338',
+          'Hier_Name' => 'fibonnaci_bd_wrapper.fibonnaci_bd_i.fibonnaci_1.U0.fibonnaci_struct.mux',
+          'Cell_Name' => 'fibonnaci_bd_i/fibonnaci_1/U0/fibonnaci_struct/mux',
+          'Primitives' => [ 
+               {
+                    'LUT2' => 47,
+                    'LUT3' => 1,
+                    'Total_LUTs' => 48,
+               },
+          ], 
+     },
+     {
+          'File_Name' => 'fibonnaci.vhd',
+          'Line_Num' => 'Line_371',
+          'Hier_Name' => 'fibonnaci_bd_wrapper.fibonnaci_bd_i.fibonnaci_1.U0.fibonnaci_struct.register1',
+          'Cell_Name' => 'fibonnaci_bd_i/fibonnaci_1/U0/fibonnaci_struct/register1',
+          'Primitives' => [ 
+               {
+                    'FDRE' => 48,
+                    'Total_Registers' => 48,
+               },
+          ], 
+     },
+     {
+          'File_Name' => 'fibonnaci.vhd',
+          'Line_Num' => 'Line_358',
+          'Hier_Name' => 'fibonnaci_bd_wrapper.fibonnaci_bd_i.fibonnaci_1.U0.fibonnaci_struct.register_x0',
+          'Cell_Name' => 'fibonnaci_bd_i/fibonnaci_1/U0/fibonnaci_struct/register_x0',
+          'Primitives' => [ 
+               {
+                    'FDRE' => 1,
+                    'LUT2' => 1,
+                    'LUT1' => 1,
+                    'Total_Registers' => 1,
+                    'Total_LUTs' => 2,
+               },
+          ], 
+     },
+     {
+          'File_Name' => 'fibonnaci.vhd',
+          'Line_Num' => 'Line_384',
+          'Hier_Name' => 'fibonnaci_bd_wrapper.fibonnaci_bd_i.fibonnaci_1.U0.fibonnaci_struct.relational',
+          'Cell_Name' => 'fibonnaci_bd_i/fibonnaci_1/U0/fibonnaci_struct/relational',
+          'Primitives' => [ 
+               {
+                    'LUT6' => 3,
+                    'FDRE' => 1,
+                    'Total_LUTs' => 3,
+                    'Total_Registers' => 1,
+               },
+          ], 
+     },
+     { 
+          'File_Name' => 'fibonnaci.vhd',
+          'Line_Num' => 'Line_000',
+          'Hier_Name' => 'fibonnaci',
+          'Cell_Name' => 'fibonnaci',
+          'Primitives' => [ 
+               { 
+                    'FDRE' => 62,
+                    'LUT1' => 2,
+                    'CARRY8' => 1,
+                    'DSP48E2' => 1,
+                    'LUT2' => 48,
+                    'LUT3' => 1,
+                    'LUT6' => 3,
+                    'Total_Registers' => 62,
+                    'Total_LUTs' => 54,
+                    'Total_DSPs' => 1,
+               },
+          ],
+     },
+   ],
+} 

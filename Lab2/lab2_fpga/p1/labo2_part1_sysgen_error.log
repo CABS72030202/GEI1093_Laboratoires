@@ -1,0 +1,27 @@
+--------------------------------- Version Log ----------------------------------
+Version                                 Path
+System Generator 2022.2                 C:/Xilinx/Vivado/2022.2
+Matlab 9.10.0.1649659 (R2021a) Update 1 C:\Program Files\MATLAB\R2021a
+Vivado 2022.2                           C:/Xilinx/Vivado/2022.2
+--------------------------------------------------------------------------------
+Summary of Errors:
+Error 0001: ERROR: An error occurred when creating the Vivado project...
+     Block: Unspecified
+--------------------------------------------------------------------------------
+
+Error 0001:
+
+Reported by:
+  Unspecified
+
+Details:
+ERROR: An error occurred when creating the Vivado project.
+error copying "{C:/Users/lefebvyo/Documents/Temps
+reel/netlist/sysgen/fibonnaci_clock.xdc}": no such file or directory
+INFO: [Common 17-206] Exiting Vivado at Mon Nov  2 13:50:46 2026...
+... 
+
+For more information please refer to
+'C:/Users/lefebvyo/Documents/Temps reel/netlist/vivado.log'
+
+--------------------------------------------------------------------------------

@@ -1,0 +1,122 @@
+{
+  "design": {
+    "design_info": {
+      "boundary_crc": "0x3302B0A92282A26",
+      "design_src": "SYSGEN",
+      "device": "xczu1cg-sbva484-1-e",
+      "gen_directory": "../../../../fibonnaci.gen/sources_1/bd/fibonnaci_bd",
+      "name": "fibonnaci_bd",
+      "rev_ctrl_bd_flag": "RevCtrlBdOff",
+      "synth_flow_mode": "Hierarchical",
+      "tool_version": "2022.2",
+      "validated": "true"
+    },
+    "design_tree": {
+      "fibonnaci_1": ""
+    },
+    "ports": {
+      "clk": {
+        "type": "clk",
+        "direction": "I",
+        "parameters": {
+          "CLK_DOMAIN": {
+            "value": "fibonnaci_bd_clk",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "100000000",
+            "value_src": "default"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          }
+        }
+      },
+      "en": {
+        "type": "data",
+        "direction": "I",
+        "left": "0",
+        "right": "0",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          }
+        }
+      },
+      "fibonnaci_output": {
+        "type": "data",
+        "direction": "O",
+        "left": "47",
+        "right": "0",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": [
+              "xilinx.com:interface:datatypes:1.0 {",
+              "DATA {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value {}} bitwidth {attribs {resolve_type immediate dependency {} format long minimum {}",
+              "maximum {}} value 48} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} real {fixed {fractwidth {attribs {resolve_type immediate dependency {} format",
+              "long minimum {} maximum {}} value 0} signed {attribs {resolve_type immediate dependency {} format bool minimum {} maximum {}} value true}}}}}",
+              "}"
+            ],
+            "value_src": "const_prop"
+          }
+        }
+      },
+      "n": {
+        "type": "data",
+        "direction": "I",
+        "left": "7",
+        "right": "0",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          }
+        }
+      }
+    },
+    "components": {
+      "fibonnaci_1": {
+        "vlnv": "User_Company:VMC:fibonnaci:1.0",
+        "xci_name": "fibonnaci_bd_fibonnaci_1_0",
+        "xci_path": "ip\\fibonnaci_bd_fibonnaci_1_0\\fibonnaci_bd_fibonnaci_1_0.xci",
+        "inst_hier_path": "fibonnaci_1"
+      }
+    },
+    "nets": {
+      "clk_1": {
+        "ports": [
+          "clk",
+          "fibonnaci_1/clk"
+        ]
+      },
+      "en_1": {
+        "ports": [
+          "en",
+          "fibonnaci_1/en"
+        ]
+      },
+      "fibonnaci_1_fibonnaci_output": {
+        "ports": [
+          "fibonnaci_1/fibonnaci_output",
+          "fibonnaci_output"
+        ]
+      },
+      "n_1": {
+        "ports": [
+          "n",
+          "fibonnaci_1/n"
+        ]
+      }
+    }
+  }
+}
