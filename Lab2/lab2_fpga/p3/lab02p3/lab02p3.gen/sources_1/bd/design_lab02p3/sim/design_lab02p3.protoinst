@@ -1,0 +1,9 @@
+{
+	"version": "1.0",
+	"modules": {
+		"design_lab02p3": {
+			"proto_instances": {
+			}
+		}
+	}
+}

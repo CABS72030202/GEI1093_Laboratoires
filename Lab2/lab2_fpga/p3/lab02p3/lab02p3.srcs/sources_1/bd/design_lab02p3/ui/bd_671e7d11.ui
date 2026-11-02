@@ -1,0 +1,38 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"1.11677",
+   "Default View_TopLeft":"2,-65",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.0r6  2020-01-29 bk=1.5227 VDI=41 GEI=36 GUI=JA:10.0 non-TLS
+#  -string -flagsOSRD
+preplace inst zynq_ultra_ps_e_0 -pg 1 -lvl 4 -x 1320 -y 470 -defaultsOSRD
+preplace inst DP32_0 -pg 1 -lvl 3 -x 810 -y 350 -defaultsOSRD
+preplace inst vio_0 -pg 1 -lvl 2 -x 500 -y 360 -defaultsOSRD
+preplace inst ila_0 -pg 1 -lvl 1 -x 270 -y 380 -defaultsOSRD
+preplace netloc Net 1 0 5 160 150 360 440 650 560 N 560 1540
+preplace netloc vio_0_probe_out0 1 0 3 160 610 N 610 630
+preplace netloc vio_0_probe_out1 1 2 1 N 360
+preplace netloc vio_0_probe_out2 1 2 1 640 340n
+preplace netloc DP32_0_o_x16 1 0 4 150 620 370 620 NJ 620 970
+preplace netloc DP32_0_o_x1 1 0 4 20 10 NJ 10 NJ 10 1020
+preplace netloc DP32_0_o_x2 1 0 4 30 20 NJ 20 NJ 20 1100
+preplace netloc DP32_0_o_x3 1 0 4 40 30 NJ 30 NJ 30 1090
+preplace netloc DP32_0_o_x4 1 0 4 50 40 NJ 40 NJ 40 1080
+preplace netloc DP32_0_o_x5 1 0 4 60 50 NJ 50 NJ 50 1070
+preplace netloc DP32_0_o_x6 1 0 4 70 60 NJ 60 NJ 60 1060
+preplace netloc DP32_0_o_x7 1 0 4 80 70 NJ 70 NJ 70 1050
+preplace netloc DP32_0_o_x8 1 0 4 90 80 NJ 80 NJ 80 1040
+preplace netloc DP32_0_o_x9 1 0 4 100 90 NJ 90 NJ 90 1030
+preplace netloc DP32_0_o_x10 1 0 4 110 100 NJ 100 NJ 100 1010
+preplace netloc DP32_0_o_x11 1 0 4 120 110 NJ 110 NJ 110 1000
+preplace netloc DP32_0_o_x12 1 0 4 130 120 NJ 120 NJ 120 990
+preplace netloc DP32_0_o_x13 1 0 4 140 130 NJ 130 NJ 130 980
+preplace netloc DP32_0_o_x14 1 0 4 150 140 NJ 140 NJ 140 970
+preplace netloc DP32_0_o_x15 1 0 4 140 630 NJ 630 NJ 630 980
+levelinfo -pg 1 0 270 500 810 1320 1560
+pagesize -pg 1 -db -bbox -sgen 0 0 1560 640
+"
+}
+{
+   "da_zynq_ultra_ps_e_cnt":"1"
+}
