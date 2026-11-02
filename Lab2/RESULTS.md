@@ -5,14 +5,16 @@ Ce document présente les résultats obtenus sous la forme des tableaux demandé
 ### Tableau 2. Fibonacci : latence FPGA et Cortex-A53
 | Implémentation           | Conditions | f (MHz) | Cycles min | Cycles moy. | Cycles max | Temps moy. (ns) |
 |----------------          |:----------:|:-------:|:----------:|:-----------:|:----------:|:---------------:|
-| FPGA - DSP48E2, n = 20   | -          | 100     | | | | |
-| FPGA - DSP48E2, n = 69   | -          | 100     | | | | |
+| FPGA - DSP48E2, n = 20   | -          | 100     | 24 | 24 | 24 | 240 |
+| FPGA - DSP48E2, n = 69   | -          | 100     | 73 | 73 | 73 | 730 |
 | A53 - fib_iter, n = 20   | -O0, chaud | 1200    | 348        | 350,0       | 388        | 291,7           |
 | A53 - fib_iter, n = 20   | -O2, chaud | 1200    | 79         | 80,5        | 344        | 67,1            |
 | A53 - fib_iter, n = 20   | -O2, froid | 1200    | 83         | 88,4        | 107        | 73,7            |
 | A53 - fib_iter, n = 69   | -O2, chaud | 1200    | 226        | 227,5       | 479        | 189,6           |
 | A53 - fib_series, n = 69 | -O2, chaud | 1200    | 294        | 295,6       | 578        | 246,3           |
 | A53 - fib_rec, n = 20    | -O2, chaud | 1200    | 202 786    | 202 799,7   | 206 068    | 169 000,1       |
+
+FPGA : latence mesurée à l'ILA (`lab2_fpga/p1/iladata_1_n19.csv` et `iladata_1_n69.csv`), du front montant de `en` (échantillon 100) à l'apparition du résultat final ; F(20) = 6 765 à l'échantillon 124 et F(69) = 117 669 030 460 994 à l'échantillon 173. Latence = n + 4 cycles (4 cycles de démarrage, puis 1 terme par cycle). Fixe au cycle près : min = moy. = max.
 
 ### Tableau 3. Division Q16.16 : latence, débit et précision
 | Implémentation             | Conditions | f (MHz) | Latence moy. (cycles) | Latence max (cycles) | Débit (div/µs) | Erreur max (LSB) |
@@ -37,10 +39,8 @@ Ce document présente les résultats obtenus sous la forme des tableaux demandé
 | A53 - par colonnes                 | -O0, chaud | 1200    | 11 323     | 11 333,7    | 11 568     | 9 444,8         |
 
 ### Tableau 5. Ressources et timing de l'implémentation FPGA
-Cible : ZUBoard 1CG (xczu1cg-sbva484-1-e), horloge `pl_clk0` = 100 MHz. Valeurs à relever dans Vivado après l'implémentation (Report Utilization, Report Timing Summary).
-
 | Algorithme              | LUT | FF | DSP48E2 | BRAM | WNS (ns) |
 |----------------         |:---:|:--:|:-------:|:----:|:--------:|
-| Fibonacci               | | | | | |
+| Fibonacci               | 1 461 | 2 605 | 1 | 1,5 | 7,410 |
 | Division Newton-Raphson | | | | | |
 | Matrice x vecteur       | | | | | |
