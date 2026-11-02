@@ -1,0 +1,24 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"1.41121",
+   "Default View_TopLeft":"-10,-91",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.0r6  2020-01-29 bk=1.5227 VDI=41 GEI=36 GUI=JA:10.0 non-TLS
+#  -string -flagsOSRD
+preplace inst zynq_ultra_ps_e_0 -pg 1 -lvl 3 -x 910 -y 300 -defaultsOSRD
+preplace inst Newton_Rhapson_0 -pg 1 -lvl 2 -x 500 -y 140 -defaultsOSRD
+preplace inst vio_0 -pg 1 -lvl 1 -x 160 -y 90 -defaultsOSRD
+preplace inst ila_0 -pg 1 -lvl 3 -x 910 -y 140 -defaultsOSRD
+preplace netloc zynq_ultra_ps_e_0_pl_clk0 1 0 4 10 190 330 40 680J 60 1130
+preplace netloc vio_0_probe_out0 1 1 2 320 20 690
+preplace netloc vio_0_probe_out1 1 1 1 300 80n
+preplace netloc vio_0_probe_out2 1 1 1 N 100
+preplace netloc vio_0_probe_out3 1 1 1 N 120
+preplace netloc Newton_Rhapson_0_gateway_out 1 0 3 20 180 310 30 670
+levelinfo -pg 1 -10 160 500 910 1150
+pagesize -pg 1 -db -bbox -sgen -10 0 1150 390
+"
+}
+{
+   "da_zynq_ultra_ps_e_cnt":"1"
+}

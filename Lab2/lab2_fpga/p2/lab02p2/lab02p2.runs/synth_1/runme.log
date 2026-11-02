@@ -1,0 +1,236 @@
+
+*** Running vivado
+    with args -log design_p2_wrapper.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_p2_wrapper.tcl
+
+
+
+****** Vivado v2022.2 (64-bit)
+  **** SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+  **** IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source design_p2_wrapper.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/Xilinx/tempReel/p2/netlist/ip'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/2022/Vivado/2022.2/data/ip'.
+Command: synth_design -top design_p2_wrapper -part xczu1cg-sbva484-1-e
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xczu1cg'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xczu1cg'
+INFO: [Device 21-403] Loading part xczu1cg-sbva484-1-e
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 22208
+INFO: [Synth 8-11241] undeclared symbol 'REGCCE', assumed default net type 'wire' [C:/Xilinx/2022/Vivado/2022.2/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:2170]
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 1386.695 ; gain = 405.363
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'design_p2_wrapper' [c:/Users/yoyol/lab02p2/lab02p2.gen/sources_1/bd/design_p2/hdl/design_p2_wrapper.vhd:17]
+INFO: [Synth 8-3491] module 'design_p2' declared at 'c:/Users/yoyol/lab02p2/lab02p2.gen/sources_1/bd/design_p2/synth/design_p2.vhd:14' bound to instance 'design_p2_i' of component 'design_p2' [c:/Users/yoyol/lab02p2/lab02p2.gen/sources_1/bd/design_p2/hdl/design_p2_wrapper.vhd:21]
+INFO: [Synth 8-638] synthesizing module 'design_p2' [c:/Users/yoyol/lab02p2/lab02p2.gen/sources_1/bd/design_p2/synth/design_p2.vhd:21]
+INFO: [Synth 8-3491] module 'design_p2_Newton_Rhapson_0_0' declared at 'C:/Users/yoyol/lab02p2/lab02p2.runs/synth_1/.Xil/Vivado-43724-Portable_Yohan/realtime/design_p2_Newton_Rhapson_0_0_stub.vhdl:5' bound to instance 'Newton_Rhapson_0' of component 'design_p2_Newton_Rhapson_0_0' [c:/Users/yoyol/lab02p2/lab02p2.gen/sources_1/bd/design_p2/synth/design_p2.vhd:63]
+INFO: [Synth 8-638] synthesizing module 'design_p2_Newton_Rhapson_0_0' [C:/Users/yoyol/lab02p2/lab02p2.runs/synth_1/.Xil/Vivado-43724-Portable_Yohan/realtime/design_p2_Newton_Rhapson_0_0_stub.vhdl:17]
+INFO: [Synth 8-3491] module 'design_p2_ila_0_0' declared at 'C:/Users/yoyol/lab02p2/lab02p2.runs/synth_1/.Xil/Vivado-43724-Portable_Yohan/realtime/design_p2_ila_0_0_stub.vhdl:5' bound to instance 'ila_0' of component 'design_p2_ila_0_0' [c:/Users/yoyol/lab02p2/lab02p2.gen/sources_1/bd/design_p2/synth/design_p2.vhd:72]
+INFO: [Synth 8-638] synthesizing module 'design_p2_ila_0_0' [C:/Users/yoyol/lab02p2/lab02p2.runs/synth_1/.Xil/Vivado-43724-Portable_Yohan/realtime/design_p2_ila_0_0_stub.vhdl:14]
+INFO: [Synth 8-3491] module 'design_p2_vio_0_0' declared at 'C:/Users/yoyol/lab02p2/lab02p2.runs/synth_1/.Xil/Vivado-43724-Portable_Yohan/realtime/design_p2_vio_0_0_stub.vhdl:5' bound to instance 'vio_0' of component 'design_p2_vio_0_0' [c:/Users/yoyol/lab02p2/lab02p2.gen/sources_1/bd/design_p2/synth/design_p2.vhd:78]
+INFO: [Synth 8-638] synthesizing module 'design_p2_vio_0_0' [C:/Users/yoyol/lab02p2/lab02p2.runs/synth_1/.Xil/Vivado-43724-Portable_Yohan/realtime/design_p2_vio_0_0_stub.vhdl:17]
+INFO: [Synth 8-3491] module 'design_p2_zynq_ultra_ps_e_0_0' declared at 'C:/Users/yoyol/lab02p2/lab02p2.runs/synth_1/.Xil/Vivado-43724-Portable_Yohan/realtime/design_p2_zynq_ultra_ps_e_0_0_stub.vhdl:5' bound to instance 'zynq_ultra_ps_e_0' of component 'design_p2_zynq_ultra_ps_e_0_0' [c:/Users/yoyol/lab02p2/lab02p2.gen/sources_1/bd/design_p2/synth/design_p2.vhd:87]
+INFO: [Synth 8-638] synthesizing module 'design_p2_zynq_ultra_ps_e_0_0' [C:/Users/yoyol/lab02p2/lab02p2.runs/synth_1/.Xil/Vivado-43724-Portable_Yohan/realtime/design_p2_zynq_ultra_ps_e_0_0_stub.vhdl:13]
+INFO: [Synth 8-256] done synthesizing module 'design_p2' (0#1) [c:/Users/yoyol/lab02p2/lab02p2.gen/sources_1/bd/design_p2/synth/design_p2.vhd:21]
+INFO: [Synth 8-256] done synthesizing module 'design_p2_wrapper' (0#1) [c:/Users/yoyol/lab02p2/lab02p2.gen/sources_1/bd/design_p2/hdl/design_p2_wrapper.vhd:17]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 1481.738 ; gain = 500.406
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 1481.738 ; gain = 500.406
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 1481.738 ; gain = 500.406
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1481.738 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [c:/Users/yoyol/lab02p2/lab02p2.gen/sources_1/bd/design_p2/ip/design_p2_zynq_ultra_ps_e_0_0/design_p2_zynq_ultra_ps_e_0_0/design_p2_zynq_ultra_ps_e_0_0_in_context.xdc] for cell 'design_p2_i/zynq_ultra_ps_e_0'
+Finished Parsing XDC File [c:/Users/yoyol/lab02p2/lab02p2.gen/sources_1/bd/design_p2/ip/design_p2_zynq_ultra_ps_e_0_0/design_p2_zynq_ultra_ps_e_0_0/design_p2_zynq_ultra_ps_e_0_0_in_context.xdc] for cell 'design_p2_i/zynq_ultra_ps_e_0'
+Parsing XDC File [c:/Users/yoyol/lab02p2/lab02p2.gen/sources_1/bd/design_p2/ip/design_p2_Newton_Rhapson_0_0/design_p2_Newton_Rhapson_0_0/design_p2_Newton_Rhapson_0_0_in_context.xdc] for cell 'design_p2_i/Newton_Rhapson_0'
+Finished Parsing XDC File [c:/Users/yoyol/lab02p2/lab02p2.gen/sources_1/bd/design_p2/ip/design_p2_Newton_Rhapson_0_0/design_p2_Newton_Rhapson_0_0/design_p2_Newton_Rhapson_0_0_in_context.xdc] for cell 'design_p2_i/Newton_Rhapson_0'
+Parsing XDC File [c:/Users/yoyol/lab02p2/lab02p2.gen/sources_1/bd/design_p2/ip/design_p2_vio_0_0/design_p2_vio_0_0/design_p2_vio_0_0_in_context.xdc] for cell 'design_p2_i/vio_0'
+Finished Parsing XDC File [c:/Users/yoyol/lab02p2/lab02p2.gen/sources_1/bd/design_p2/ip/design_p2_vio_0_0/design_p2_vio_0_0/design_p2_vio_0_0_in_context.xdc] for cell 'design_p2_i/vio_0'
+Parsing XDC File [c:/Users/yoyol/lab02p2/lab02p2.gen/sources_1/bd/design_p2/ip/design_p2_ila_0_0/design_p2_ila_0_0/design_p2_ila_0_0_in_context.xdc] for cell 'design_p2_i/ila_0'
+Finished Parsing XDC File [c:/Users/yoyol/lab02p2/lab02p2.gen/sources_1/bd/design_p2/ip/design_p2_ila_0_0/design_p2_ila_0_0/design_p2_ila_0_0_in_context.xdc] for cell 'design_p2_i/ila_0'
+Parsing XDC File [C:/Xilinx/tempReel/p2/netlist/ip/constrs/newton_rhapson.xdc]
+Finished Parsing XDC File [C:/Xilinx/tempReel/p2/netlist/ip/constrs/newton_rhapson.xdc]
+Parsing XDC File [C:/Users/yoyol/lab02p2/lab02p2.runs/synth_1/dont_touch.xdc]
+Finished Parsing XDC File [C:/Users/yoyol/lab02p2/lab02p2.runs/synth_1/dont_touch.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1494.086 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 1494.086 ; gain = 0.000
+INFO: [Synth 8-11241] undeclared symbol 'REGCCE', assumed default net type 'wire' [C:/Xilinx/2022/Vivado/2022.2/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:2170]
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 1494.086 ; gain = 512.754
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xczu1cg-sbva484-1-e
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 1494.086 ; gain = 512.754
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+Applied set_property KEEP_HIERARCHY = SOFT for design_p2_i. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for design_p2_i/zynq_ultra_ps_e_0. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for design_p2_i/Newton_Rhapson_0. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for design_p2_i/vio_0. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for design_p2_i/ila_0. (constraint file  auto generated constraint).
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 1494.086 ; gain = 512.754
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 1494.086 ; gain = 512.754
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 216 (col length:72)
+BRAMs: 216 (col length: RAMB18 72 RAMB36 36)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 1494.086 ; gain = 512.754
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1593.605 ; gain = 612.273
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1593.605 ; gain = 612.273
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1612.680 ; gain = 631.348
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 1618.500 ; gain = 637.168
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 1618.500 ; gain = 637.168
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 1618.500 ; gain = 637.168
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 1618.500 ; gain = 637.168
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 1618.500 ; gain = 637.168
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 1618.500 ; gain = 637.168
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++------+------------------------------+----------+
+|      |BlackBox name                 |Instances |
++------+------------------------------+----------+
+|1     |design_p2_Newton_Rhapson_0_0  |         1|
+|2     |design_p2_ila_0_0             |         1|
+|3     |design_p2_vio_0_0             |         1|
+|4     |design_p2_zynq_ultra_ps_e_0_0 |         1|
++------+------------------------------+----------+
+
+Report Cell Usage: 
++------+-----------------------------------+------+
+|      |Cell                               |Count |
++------+-----------------------------------+------+
+|1     |design_p2_Newton_Rhapson_0_0_bbox  |     1|
+|2     |design_p2_ila_0_0_bbox             |     1|
+|3     |design_p2_vio_0_0_bbox             |     1|
+|4     |design_p2_zynq_ultra_ps_e_0_0_bbox |     1|
++------+-----------------------------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 1618.500 ; gain = 637.168
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 1 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:08 ; elapsed = 00:00:12 . Memory (MB): peak = 1618.500 ; gain = 624.820
+Synthesis Optimization Complete : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 1618.500 ; gain = 637.168
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1618.500 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1650.102 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete, checksum: 23ac63d7
+INFO: [Common 17-83] Releasing license: Synthesis
+31 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:16 ; elapsed = 00:00:17 . Memory (MB): peak = 1650.102 ; gain = 1166.371
+INFO: [Common 17-1381] The checkpoint 'C:/Users/yoyol/lab02p2/lab02p2.runs/synth_1/design_p2_wrapper.dcp' has been generated.
+INFO: [runtcl-4] Executing : report_utilization -file design_p2_wrapper_utilization_synth.rpt -pb design_p2_wrapper_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Mon Nov  2 15:24:20 2026...
