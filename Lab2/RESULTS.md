@@ -29,7 +29,7 @@ Ce document présente les résultats obtenus sous la forme des tableaux demandé
 ### Tableau 4. Produit matrice 16 x 16 x vecteur : latence FPGA et Cortex-A53
 | Implémentation                     | Conditions | f (MHz) | Cycles min | Cycles moy. | Cycles max | Temps moy. (ns) |
 |----------------                    |:----------:|:-------:|:----------:|:-----------:|:----------:|:---------------:|
-| FPGA - séquencement par colonnes   | -          | 100     | | | | |
+| FPGA - séquencement par colonnes   | -          | 100     | 24 | 24 | 24 | 240 |
 | A53 - par lignes                   | -O2, chaud | 1200    | 2 063      | 2 071,9     | 2 310      | 1 726,6         |
 | A53 - par colonnes                 | -O2, chaud | 1200    | 2 028      | 2 039,4     | 2 332      | 1 699,5         |
 | A53 - NEON                         | -O2, chaud | 1200    | 349        | 350,5       | 607        | 292,1           |
@@ -40,5 +40,5 @@ Ce document présente les résultats obtenus sous la forme des tableaux demandé
 | Algorithme              | LUT | FF | DSP48E2 | BRAM | WNS (ns) |
 |----------------         |:---:|:--:|:-------:|:----:|:--------:|
 | Fibonacci               | 1 461 | 2 605 | 1 | 1,5 | 7,410 |
-| Division Newton-Raphson | 1 491 | 2 825 | 12 | 3 |  |
+| Division Newton-Raphson | 1 491 | 2 825 | 12 | 3 | 5,112 |
 | Matrice x vecteur       | 3 437 | 6 406 | 16 | 72,5 | 5,017 |
