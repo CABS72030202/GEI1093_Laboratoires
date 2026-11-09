@@ -1,0 +1,43 @@
+typedef struct {
+    double angle_base;
+    double angle_a1;
+    double angle_a2;
+    uint16_t ccr_base;
+    uint16_t ccr_a1;
+    uint16_t ccr_a2;
+} ArmAnglesCCR_t;
+
+
+ArmAnglesCCR_t ArmAnglesCCR_centered(double x, double y, double z)
+{
+    ArmAnglesCCR_t result;
+
+    // ---- Paramètres physiques ----
+    const double L = 75.0;          // longueur des segments (mm)
+    const uint16_t CCR_MIN = 1000;  // CCR correspondant à -90°
+    const uint16_t CCR_MAX = 2000;  // CCR correspondant à +90°
+    const uint16_t CCR_CENTER = (CCR_MIN + CCR_MAX) / 2;
+    const double CCR_SCALE = (CCR_MAX - CCR_MIN) / 180.0; // µs par degré
+
+    // ---- Calcul des angles ----
+    double b = atan2(y, x);               // angle base (radians)
+    double l = sqrt(x*x + y*y);           // distance horizontale
+    double h = sqrt(l*l + z*z);           // distance totale
+    double phi = atan2(z, l);             // angle vertical de l'axe
+    double theta = acos(h / (2.0 * L));   // loi du cos pour bras
+
+    double a1 = phi + theta;              // angle bras 1 (radians)
+    double a2 = phi - theta;              // angle bras 2 (radians)
+
+    // conversion en degrés
+    result.angle_base = b  * 180.0 / M_PI;
+    result.angle_a1   = a1 * 180.0 / M_PI;
+    result.angle_a2   = a2 * 180.0 / M_PI;
+
+    // ---- Conversion en CCR centrés ----
+    result.ccr_base = CCR_CENTER + (int16_t)(result.angle_base * CCR_SCALE);
+    result.ccr_a1   = CCR_CENTER + (int16_t)(result.angle_a1 * CCR_SCALE);
+    result.ccr_a2   = CCR_CENTER + (int16_t)(result.angle_a2 * CCR_SCALE);
+
+    return result;
+}
