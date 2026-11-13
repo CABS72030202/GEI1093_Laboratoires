@@ -21,6 +21,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include <stdlib.h>   /* rand() : requis par GCC 14+ (implicit declaration = erreur) */
 
 /* USER CODE END Includes */
 

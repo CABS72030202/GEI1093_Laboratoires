@@ -1,0 +1,114 @@
+GEI-1093 - Laboratoire 3 : pièges relevés dans le simulateur fourni
+=====================================================================
+
+Source : analyse de Sensor_gei1093_3/Core/Src/main.c (carte STM32L432KC,
+simulateur du bras) et de xyz_2_ccr.txt. À valider sur le banc avant de
+bâtir la logique de la superloop.
+
+
+Rappel de l'interface entre les deux cartes
+-------------------------------------------
+  Signal                     Sens          Broche L432 (simulateur)
+  PWM servo base (b1)        L476 -> L432  PA8  (TIM1_CH1, input capture)
+  PWM servo bras 1 (a1)      L476 -> L432  PA5  (TIM2_CH1)
+  PWM servo bras 2 (a2)      L476 -> L432  PA3  (TIM15_CH2)
+  Demande des angles         L476 -> L432  PA11 (EXTI, front montant)
+  Angles (3 octets SPI)      L432 -> L476  SPI1 MAÎTRE : SCK PA1, MOSI PA7, NSS PB0
+                                           -> la L476 doit être ESCLAVE en réception
+                                              (mode 0, MSB en premier, 8 bits, 1 Mbit/s)
+  Commande pince             L476 -> L432  PA6  (entrée, pull-down)
+  Capteur de force           L432 -> L476  PA4  (DAC1) -> entrée ADC sur la L476
+  Bouton pièce manquée       sur la L432   PA9  (EXTI)
+  Bouton perturbation base   sur la L432   PA10 (EXTI)
+  MASSE COMMUNE              obligatoire entre les deux cartes
+
+Timers du simulateur : SYSCLK 32 MHz, prescaler 160 -> 200 kHz -> 5 µs par
+point, ARR 4000 -> 20 ms. La PWM de la L476 doit donc avoir une période de
+20 ms divisée en 4000 points (ex. SYSCLK 80 MHz : PSC = 400-1, ARR = 4000-1).
+Le simulateur mesure la largeur de l'impulsion HAUTE (reset du compteur sur le
+front montant, capture sur le front descendant).
+
+
+PIÈGE 1 - La « calibration » de -4 % décale les angles d'environ 10 à 13°
+-------------------------------------------------------------------------
+Le simulateur fait :  period = period - 4 * (period / 100)
+puis ccr_to_angle() : 1000 -> 0°, 2000 -> 180°.
+
+Si la PWM de la L476 est exacte, voici ce qui revient par SPI :
+
+  Position        CCR envoyés (b, a1, a2)   Angles attendus   Angles retournés
+  (30,  65, 10)   1862, 1884, 1205          155°, 159°, 37°   142°, 146°, 28°
+  (30, -65, 10)   1138, 1884, 1205           25°, 159°, 37°    16°, 146°, 28°
+  Repos           1500, 1500, 1500           90°,  90°, 90°    79°,  79°, 79°
+
+Conséquence : l'écart sur la base dépasse 10° en permanence, donc le mode
+fail-opérationnel se déclencherait à CHAQUE cycle.
+
+À faire : premier test sur le banc -> envoyer CCR = 1500 sur les 3 servos,
+lever PA11 et lire les 3 octets. Si on obtient ~79° au lieu de 90°, il faut
+tenir compte de cet écart systématique dans la vérification de position
+(ex. comparer avec l'angle « attendu tel que vu par le simulateur ») et en
+parler au professeur. Il est possible que ce -4 % compense une différence
+d'horloge réelle entre les cartes du labo : seule la mesure tranchera.
+
+
+PIÈGE 2 - Le capteur de force donne ~0,83 V, pas ~1,65 V
+--------------------------------------------------------
+L'énoncé parle de ≈ 1,65 V, mais le simulateur écrit 1024 dans le DAC 12 bits :
+  1024 / 4095 x 3,3 V ≈ 0,83 V  -> environ 1024 comptes sur un ADC 12 bits
+                                   (et non ~2048).
+
+À faire : mesurer la valeur ADC réelle (pince fermée, puis bouton PA9) et fixer
+le seuil dans une seule constante, par exemple :
+  #define SEUIL_FORCE_ADC   (500U)   /* objet présent si ADC > seuil */
+
+
+PIÈGE 3 - Délai de 100 ms avant l'envoi SPI
+-------------------------------------------
+Sur réception de PA11, le simulateur fait HAL_Delay(100) PUIS
+HAL_SPI_Transmit(..., HAL_MAX_DELAY).
+
+Conséquences :
+  - Un HAL_SPI_Receive() bloquant sur la L476 gèle la superloop au moins
+    100 ms (et le timeout doit être > 100 ms, sinon HAL_TIMEOUT).
+  - Pendant ces 100 ms, la superloop ne voit ni les pièces manquées ni les
+    autres événements sporadiques.
+
+Approche recommandée (déterministe, sans interruption) :
+  1. Lever PA11 (impulsion), mémoriser l'heure de la demande.
+  2. Aux itérations suivantes, vérifier sans bloquer si un octet est arrivé
+     (drapeau RXNE du SPI) et le lire ; sinon, continuer la boucle.
+  3. Timeout BORNÉ (ex. 200 ms) -> passer en état d'erreur si dépassé
+     (règle JPL : boucles et attentes bornées).
+Attention aussi à ne pas relever PA11 avant d'avoir reçu les 3 octets.
+
+
+PIÈGE 4 - Le bouton PA9 BASCULE l'état (toggle)
+-----------------------------------------------
+Code : flag_PA9 = !flag_PA9;
+Après un appui, le DAC reste à 0 jusqu'au prochain appui : TOUTES les pièces
+suivantes sont « manquées » et le compteur augmente à chaque cycle. C'est le
+comportement voulu, pas un bogue. Appuyer une seconde fois pour revenir à la
+normale pendant la démo.
+
+
+Autres remarques utiles
+-----------------------
+- Bouton PA10 (perturbation) : il ajoute buffer[9] à l'angle de la base au
+  PROCHAIN envoi SPI seulement, puis se réarme (flag_PA10 = 0). La boucle
+  for sur buffer[] ne conserve que la dernière valeur, et rand() n'est pas
+  initialisé (pas de srand) : la perturbation est donc toujours la même
+  valeur, entre 10 et 20°. Comme le critère est « écart > 10° », une valeur
+  de exactement 10 ne déclencherait pas le mode fail-opérationnel.
+
+- ArmAnglesCCR_centered() (xyz_2_ccr.txt) utilise des double, atan2, sqrt et
+  acos. Le FPU du Cortex-M4 ne fait que la simple précision : les double sont
+  émulés en logiciel (lent, WCET plus long). Comme seules deux positions
+  alternent, calculer les deux jeux de CCR UNE FOIS à l'initialisation.
+
+- Vérification d'entrée (JPL, programmation défensive) : acos() exige
+  h / (2L) <= 1 (L = 75 mm), sinon le résultat est NaN. Valider (x, y, z)
+  avant le calcul.
+
+- Correspondance des angles : 0..180° reçus par SPI = -90..+90° dans la loi
+  de commande ; CCR = 1500 = 90° reçu = 0° commandé = position de repos.
