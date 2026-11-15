@@ -25,6 +25,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "robot.h"
 
 /* USER CODE END Includes */
 
@@ -93,6 +94,7 @@ int main(void)
   MX_SPI2_Init();
   MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
+  Robot_Init();
 
   /* USER CODE END 2 */
 
@@ -103,6 +105,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    Robot_SuperloopStep();
   }
   /* USER CODE END 3 */
 }
@@ -157,6 +160,19 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
+
+/**
+  * @brief  Aiguillage des interruptions EXTI vers les modules.
+  *         Fonction globale de la HAL (définie une seule fois) : elle ne
+  *         contient aucune logique, seulement la répartition par broche.
+  */
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
+{
+  if (GPIO_Pin == BTN_FAILSAFE_Pin)
+  {
+    Robot_FailSafe();
+  }
+}
 
 /* USER CODE END 4 */
 
