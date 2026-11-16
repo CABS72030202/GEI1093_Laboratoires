@@ -27,6 +27,24 @@ typedef struct
     uint8_t  derniers_angles[3];   /**< base, a1, a2 reçus par SPI (0..180°)      */
 } Robot_Stats_t;
 
+typedef enum
+{
+    ETAT_CALCUL = 0,
+    ETAT_MOUVEMENT,
+    ETAT_STABILISATION,
+    ETAT_DEMANDE_ANGLES,
+    ETAT_RECEPTION_ANGLES,
+    ETAT_VERIFICATION,
+    ETAT_CORRECTION_BASE,
+    ETAT_PREHENSION,
+    ETAT_LECTURE_FORCE,
+    ETAT_RETOUR,
+    ETAT_RELACHE,
+    ETAT_ERREUR_FATALE
+} Etat_t;
+
+extern volatile Etat_t s_etat;
+
 extern volatile Robot_Stats_t g_robot_stats;
 
 void Robot_Init(void);

@@ -118,21 +118,7 @@
 /*  Types                                                                     */
 /* ========================================================================= */
 
-typedef enum
-{
-    ETAT_CALCUL = 0,
-    ETAT_MOUVEMENT,
-    ETAT_STABILISATION,
-    ETAT_DEMANDE_ANGLES,
-    ETAT_RECEPTION_ANGLES,
-    ETAT_VERIFICATION,
-    ETAT_CORRECTION_BASE,
-    ETAT_PREHENSION,
-    ETAT_LECTURE_FORCE,
-    ETAT_RETOUR,
-    ETAT_RELACHE,
-    ETAT_ERREUR_FATALE
-} Etat_t;
+
 
 /* Résultat de l'action d'un état; ProchainEtat() en déduit la transition. */
 typedef enum
@@ -184,7 +170,7 @@ static const Ccr_t k_ccr_repos = { CCR_REPOS, CCR_REPOS, CCR_REPOS };
 
 volatile Robot_Stats_t g_robot_stats;
 
-static Etat_t   s_etat;
+volatile Etat_t   s_etat;
 static uint32_t s_t_entree_etat;        /* HAL_GetTick() à l'entrée de l'état   */
 static uint8_t  s_index_position;
 static Ccr_t    s_ccr_cible;
