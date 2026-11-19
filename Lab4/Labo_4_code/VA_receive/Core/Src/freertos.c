@@ -459,8 +459,13 @@ void StartTaskDiagnostic(void *argument)
       /* Anti-rebond logiciel : on ignore les appuis trop rapproches. */
       if ((now - lastPress) >= DEBOUNCE_MS)
       {
-        lastPress = now;
         run_diagnostic();
+
+        /* Les appuis survenus pendant l'envoi (~1,2 s) ont deja libere le
+         * semaphore : on le vide pour les ignorer, et l'anti-rebond repart
+         * de la FIN du diagnostic plutot que de son debut. */
+        (void)osSemaphoreAcquire(Sem_ButtonHandle, 0U);
+        lastPress = osKernelGetTickCount();
       }
     }
   }
