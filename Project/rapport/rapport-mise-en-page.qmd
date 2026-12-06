@@ -1,0 +1,102 @@
+---
+lang: fr
+crossref:
+  tbl-prefix: "Tableau"
+  fig-prefix: "Figure"
+format:
+  pdf:
+    pdf-engine: xelatex
+    fontsize: 12pt
+    toc: true
+    toc-title: "Table des matières"
+    toc-depth: 3
+    lof: true
+    lot: true
+    number-sections: true
+    colorlinks: true
+    geometry:
+      - margin=2.5cm
+    include-in-header:
+      text: |
+        \usepackage{fontspec}
+        \setmainfont{Arial}
+        \setmonofont{Consolas}
+        \usepackage[section]{placeins}
+        \usepackage{fancyhdr}
+        \usepackage{titlesec}
+        \titleformat{\section}{\normalfont\Large\bfseries}{\thesection.}{1em}{}
+        \titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection.}{1em}{}
+        \titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection.}{1em}{}
+        \titleformat{\paragraph}{\normalfont\normalsize\bfseries}{\theparagraph.}{1em}{}
+        \titlespacing*{\paragraph}{0pt}{2.5ex plus 1ex minus .2ex}{0.5em}
+        \titleformat{\subparagraph}{\normalfont\normalsize\itshape}{\thesubparagraph.}{1em}{}
+        \titlespacing*{\subparagraph}{0pt}{2.5ex plus 1ex minus .2ex}{0.5em}
+        \usepackage{caption}
+        \captionsetup[table]{name=Tableau,labelsep=period}
+        \captionsetup[figure]{name=Figure,labelsep=period}
+        \usepackage[titles]{tocloft}
+        \renewcommand{\cftsecaftersnum}{.}
+        \renewcommand{\cftsubsecaftersnum}{.}
+        \renewcommand{\cftsubsubsecaftersnum}{.}
+        \usepackage{etoolbox}
+        \AfterEndPreamble{
+          \renewcommand{\listfigurename}{Liste des figures}
+          \renewcommand{\listtablename}{Liste des tableaux}
+          \pretocmd{\tableofcontents}{\clearpage\phantomsection\addcontentsline{toc}{section}{\contentsname}}{}{}
+          \pretocmd{\listoffigures}{\clearpage\phantomsection\addcontentsline{toc}{section}{\listfigurename}}{}{}
+          \pretocmd{\listoftables}{\clearpage\phantomsection\addcontentsline{toc}{section}{\listtablename}}{}{}
+        }
+        \usepackage{tikz}
+        \usetikzlibrary{positioning}
+        \newcommand{\sectionbreak}{\clearpage}
+        \newlength{\titlebiggap}
+        \setlength{\titlebiggap}{1.9cm}
+        \newlength{\titlesmalllgap}
+        \setlength{\titlesmalllgap}{0.5cm}
+        \pagestyle{fancy}
+        \fancyhead[L]{GEI1093 --- Systèmes en temps réel}
+        \fancyhead[R]{Projet de session --- Simulation en temps réel}
+        \fancyfoot[C]{\thepage}
+        \fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}}
+        \usepackage{pdfpages}
+    include-before-body:
+      text: |
+        \begin{titlepage}
+        \centering
+        \vfill
+        UNIVERSITÉ DU QUÉBEC À TROIS-RIVIÈRES
+        \vfill
+        RAPPORT DE PROJET\\[\titlesmalllgap]
+        PRÉSENTÉ À\\[\titlesmalllgap]
+        M. MICHEL LEMAIRE
+        \vfill
+        COMME EXIGENCE PARTIELLE\\[\titlesmalllgap]
+        DU COURS\\[\titlesmalllgap]
+        CONCEPTION DES SYSTÈMES EN TEMPS RÉEL\\[\titlesmalllgap]
+        POUR LES APPLICATIONS D'INGÉNIERIE (GEI1093-00)
+        \vfill
+        PAR\\[\titlebiggap]
+        \begin{tabular}{cc}
+        WALID BEN YAHIA & SÉBASTIEN CABANA \\[\titlesmalllgap]
+        YOHAN LEFEBVRE & SOKHNA FALO LO
+        \end{tabular}
+        \vfill
+        RAPPORT D'ÉQUIPE --- SIMULATION EN TEMPS RÉEL D'UN MOTEUR\\[\titlesmalllgap]
+        À COURANT CONTINU ALIMENTÉ PAR UN CONVERTISSEUR ABAISSEUR
+        \vfill
+        23 DÉCEMBRE 2026
+        \vfill
+        \end{titlepage}
+        \newcounter{savepage}
+        \pagenumbering{roman}
+        \setcounter{page}{2}
+---
+
+```{=latex}
+\clearpage
+\setcounter{savepage}{\value{page}}
+\pagenumbering{arabic}
+\setcounter{page}{\value{savepage}}
+```
+
+{{< include rapport-contenu.md >}}

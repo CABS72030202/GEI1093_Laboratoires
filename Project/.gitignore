@@ -1,0 +1,73 @@
+# =====================================================================
+# Projet de session GEI1093 : fichiers générés, à ne pas partager
+# (tout ce qui est ignoré ici se régénère avec Vivado, Vitis ou MATLAB)
+# =====================================================================
+
+# ----- Système / éditeurs -----
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*~
+
+# ----- Vivado -----
+# Partagé : *.xpr et *.srcs/ (block design .bd, IP .xci, VHDL, XDC)
+*.cache/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+.Xil/
+*.jou
+*.log
+*.str
+*.dcp
+*.backup.*
+vivado_pid*.zip
+vivado_pid*.str
+
+# ----- Vitis -----
+# L'espace de travail Vitis reste local (voir vitis/README.md).
+# Seules les sources (vitis/App_*) et le .xsa exporté par Vivado sont partagés.
+Zuboard_exemple_comm/vitis_export_archive_labo.ide/
+.metadata/
+RemoteSystemsTempFiles/
+Debug/
+Release/
+*.o
+*.d
+*.a
+*.elf
+BOOT.BIN
+
+# ----- MATLAB / Simulink -----
+slprj/
+*.slxc
+*.asv
+*.autosave
+*.slx.r20*
+*.mexw64
+*_ert_rtw/
+*_grt_rtw/
+codegen/
+
+# ----- Python -----
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# ----- Rapport (Quarto / LaTeX) -----
+rapport/.quarto/
+rapport/*_files/
+rapport/*.tex
+rapport/*.aux
+rapport/*.toc
+rapport/*.out
+rapport/*.lof
+rapport/*.lot
+rapport/rapport-mise-en-page.pdf
