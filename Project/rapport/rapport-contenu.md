@@ -23,7 +23,7 @@
 # Introduction
 
 <!--
-Responsable : ____________
+Responsable : Sébastien Cabana
 Court (1/2 page) : contexte, objectif (simulation temps réel d'un moteur CC
 alimenté par un buck sur le Zynq UltraScale+ de la ZUBoard 1CG), et
 répartition des modèles : électronique sur le FPGA (200 ns), mécanique
@@ -95,7 +95,7 @@ Responsable : ____________
 ## Interface graphique Python
 
 <!--
-Responsable : ____________
+Responsable : Sébastien Cabana
 - Connexion au SoC, affichage en temps réel des courants et des vitesses.
 - Modification de la consigne de vitesse et du couple résistif.
 - Capture d'écran de l'interface.
@@ -153,7 +153,7 @@ GPIO + oscilloscope…), nombre de mesures, comment le pire cas est obtenu.
 # Conclusion
 
 <!--
-Responsable : ____________
+Responsable : Sébastien Cabana
 Chaque membre ajoute ses problèmes dans la liste ci-dessous.
 Le texte final sera rédigé à partir de cette liste.
 -->
