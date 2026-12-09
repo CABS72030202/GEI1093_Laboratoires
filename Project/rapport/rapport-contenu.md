@@ -35,7 +35,7 @@ sur l'A53 (10 µs), contrôle sur le R5 + MLI sur le FPGA (20 kHz).
 ## Architecture générale
 
 <!--
-Responsable : ____________
+Responsable : Sokhna Falo Lo
 - Figure : schéma des unités de calcul (FPGA, A53, R5 contrôle, R5 FreeRTOS,
   PC) avec les données échangées et le pas de calcul de chacune.
 - Un paragraphe qui explique la figure.
@@ -44,7 +44,7 @@ Responsable : ____________
 ## Modèle d'électronique de puissance (FPGA)
 
 <!--
-Responsable : ____________
+Responsable : Yohan Lefebvre
 - Fonctionnement : modèle résistif des interrupteurs, 3 variables d'état
   (iL, vC, ia), 4 jeux de matrices, commutation naturelle de la diode.
 - Structure des calculs : équation d'état discrète, discrétisation avec
@@ -55,7 +55,7 @@ Responsable : ____________
 ## Modèle mécanique (ARM Cortex-A53)
 
 <!--
-Responsable : ____________
+Responsable : Yohan Lefebvre
 - Fonctionnement : modèle à deux masses (Jm, JL, Ks), variables d'état
   ωm, ωL, θs ; Te = kt·ia ; couple résistif de base de 5 N·m.
 - Structure des calculs : discrétisation avec Matrix_mec.m (pas de 10 µs).
@@ -66,7 +66,7 @@ Responsable : ____________
 ## Modèle de contrôle (ARM Cortex-R5 et MLI sur FPGA)
 
 <!--
-Responsable : ____________
+Responsable : Yohan Lefebvre
 - Fonctionnement : cascade boucle de vitesse / boucle de courant, MLI 20 kHz.
 - Structure des calculs : PI discrets, réglage (Tune…), saturation de
   l'intégrateur à 0, période de chaque boucle.
@@ -77,7 +77,7 @@ Responsable : ____________
 ## Communication et synchronisation
 
 <!--
-Responsable : ____________
+Responsable : Sokhna Falo Lo
 - Échanges : FPGA → R5/A53 (courants), A53 → R5/FPGA (vitesses),
   R5 → FPGA (rapport cyclique), R5 → A53 (consignes, paramètres).
 - Mécanisme retenu (DMA, mémoire partagée, interruptions…) et comment
@@ -87,7 +87,7 @@ Responsable : ____________
 ## Acquisition et communication Ethernet (ARM-R5, FreeRTOS et lwIP)
 
 <!--
-Responsable : ____________
+Responsable : Walid Ben Yahia
 - Tampon circulaire : taille, données stockées, gestion du débordement.
 - lwIP : protocole (TCP/UDP), format des paquets, facteur de décimation.
 -->
@@ -104,7 +104,7 @@ Responsable : Sébastien Cabana
 # Validation
 
 <!--
-Responsable : ____________
+Responsable : Yohan Lefebvre
 Comparer le SoC au modèle Simulink hors ligne : superposer ia(t) et ωL(t).
 Préciser les conditions : valeur de la consigne, du couple, durée,
 décimation des données du SoC.
@@ -124,7 +124,7 @@ décimation des données du SoC.
 
 # Budget temporel
 
-<!-- Responsable : ____________ -->
+<!-- Responsable : Sokhna Falo Lo -->
 
 ## Méthode de mesure
 
