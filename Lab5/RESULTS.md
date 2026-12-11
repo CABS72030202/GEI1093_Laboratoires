@@ -24,7 +24,11 @@ Ce document regroupe les mesures et relevés demandés dans l'énoncé du labora
 | Mode                         | TEC | REC | LEC | Remarques |
 |----------------              |:---:|:---:|:---:|-----------|
 | Silent Loopback              | 0   | 0   | 0 (ok) | tx = 13 520 en 135 s (≈ 100 trames/s), rejets 0 ; rx = 0 car la trame 0x0C0 n'est pas dans les filtres et le bus externe n'est pas entendu |
-| Normal (ECU isolée du bus)   | à mesurer | à mesurer | à mesurer (attendu : 3, ACK) | attendu : TEC bloqué à 128 (error passive) |
+| Normal (ECU isolée du bus)   | 128 | 0   | 3 (ACK) | error passive ; TEC bloqué à 128 ; tx 3 (les 3 boîtes d'émission restent pleines), file pleine (fmax 16), rejets en hausse |
+
+Pourquoi TEC cesse de monter à 128 : un nœud en error passive qui ne reçoit pas d'ACK (et ne voit aucune erreur dominante) n'incrémente plus son TEC (exception ISO 11898-1). Sans cette règle, un nœud seul sur le bus passerait en bus-off.
+
+Dépannage : au premier essai en mode Normal, LEC = erreur de bit dominant et TEC dépassait 128 (cycles de bus-off). Un test des broches (PB9 forcé à 0, relecture de PB8) a montré que le transceiver de l'ECU ne renvoyait jamais le bit dominant : SLNT du module CAN Pal de l'ECU n'était pas relié à GND (mode silencieux). Corrigé en reliant SLNT à GND.
 
 ### 1.5 Trois cartes sur le bus
 | Carte  | TEC | REC | LEC | État affiché |

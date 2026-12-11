@@ -21,6 +21,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "console.h"  /* DIAG temporaire */
 #include "app.h"
 
 /* USER CODE END Includes */
@@ -46,6 +47,8 @@ CAN_HandleTypeDef hcan1;
 UART_HandleTypeDef huart2;
 
 /* USER CODE BEGIN PV */
+/* DIAG TEMPORAIRE : test du transceiver (TX=PA12, RX=PA11) */
+static uint8_t s_diag[4];
 
 /* USER CODE END PV */
 
@@ -60,6 +63,45 @@ static void MX_USART2_UART_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+/* DIAG TEMPORAIRE */
+static uint8_t diag_rx(void)
+{
+  volatile uint32_t i;
+  for (i = 0u; i < 200u; i++) { }
+  return (HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_11) == GPIO_PIN_SET) ? 1u : 0u;
+}
+static void diag_transceiver(void)
+{
+  GPIO_InitTypeDef g = {0};
+  g.Pin = GPIO_PIN_11; g.Mode = GPIO_MODE_INPUT; g.Pull = GPIO_PULLDOWN;
+  HAL_GPIO_Init(GPIOA, &g);
+  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_12, GPIO_PIN_SET);
+  g.Pin = GPIO_PIN_12; g.Mode = GPIO_MODE_OUTPUT_PP; g.Pull = GPIO_NOPULL; g.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOA, &g);
+  HAL_Delay(2);
+  s_diag[0] = diag_rx();
+  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_12, GPIO_PIN_RESET);
+  s_diag[1] = diag_rx();
+  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_12, GPIO_PIN_SET);
+  s_diag[2] = diag_rx();
+  g.Pin = GPIO_PIN_11; g.Mode = GPIO_MODE_INPUT; g.Pull = GPIO_PULLUP;
+  HAL_GPIO_Init(GPIOA, &g);
+  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_12, GPIO_PIN_RESET);
+  s_diag[3] = diag_rx();
+  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_12, GPIO_PIN_SET);
+  g.Pin = GPIO_PIN_11 | GPIO_PIN_12; g.Mode = GPIO_MODE_AF_PP; g.Pull = GPIO_NOPULL;
+  g.Speed = GPIO_SPEED_FREQ_VERY_HIGH; g.Alternate = GPIO_AF9_CAN1;
+  HAL_GPIO_Init(GPIOA, &g);
+}
+static void diag_afficher(void)
+{
+  console_texte("DIAG RX repos(pd)="); console_naturel(s_diag[0]);
+  console_texte(" TX0->RX="); console_naturel(s_diag[1]);
+  console_texte(" TX1->RX="); console_naturel(s_diag[2]);
+  console_texte(" TX0->RX(pu)="); console_naturel(s_diag[3]);
+  console_texte("  (attendu 1 0 1 0)");
+  (void)console_envoyer();
+}
 
 /* USER CODE END 0 */
 
@@ -95,6 +137,7 @@ int main(void)
   MX_CAN1_Init();
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
+  diag_transceiver();  /* DIAG temporaire, avant app_init() */
   app_init();
 
   /* USER CODE END 2 */
@@ -106,6 +149,8 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    { static uint32_t t_diag = 0u;  /* DIAG temporaire : toutes les 2 s */
+      if ((HAL_GetTick() - t_diag) >= 2000u) { t_diag = HAL_GetTick(); diag_afficher(); } }
     app_boucle();
   }
   /* USER CODE END 3 */
