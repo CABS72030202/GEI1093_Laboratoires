@@ -1,0 +1,18 @@
+Banc d'integration Partie 1 + Partie 2 (voir MODIFICATIONS_PARTIE1.md, section 5)
+
+Ce banc compile sur PC les VRAIES routines d'interruption step_isr() de
+a53_meca/src/main.c et r5_ctrl/src/main.c (mode normal, SYNC_TEST_MODE 0),
+simule les registres de sync_core et remplace le FPGA par buck_fx_ref.c
+(modele C bit-exact du VHDL de la Partie 1).
+
+  harness.c     : boucle de simulation, registres sync_core, memoire partagee
+  tu_a53.c      : inclut main.c de l'A53 et expose step_isr() et l'initialisation
+  tu_r5.c       : idem pour le R5
+  stubs/, stubs_impl.c : bouchons des pilotes Xilinx (GIC, MMU, MPU, xil_printf)
+  executer.sh   : compile et lance (Linux ou WSL avec gcc)
+
+  sh executer.sh <dossier de buck_fx_ref.c>
+
+Consigne 100 rad/s, T_load 5 N.m puis 10 N.m a 3 s, 5 s simulees.
+Resultat attendu : pic de wL 107,99 rad/s, ia 16,57 A puis 33,42 A, DUTY max 85.
+Sur PC, harness.c reserve la memoire partagee a 0xFFFC0000 avec mmap (Linux 64 bits).
