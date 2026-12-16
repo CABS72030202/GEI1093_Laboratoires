@@ -3,6 +3,8 @@
 Auteur : Yohan Lefebvre (Partie 1), le 14 décembre 2026.
 Base : le dossier `vitis` de la Partie 2 (Sokhna), tel que reçu le 14 décembre (pull request n° 1, `partie-2` → `main`).
 
+**Mise à jour du 16 décembre 2026 :** réponses de `sync_core.v` aux questions de l'écart 4 (section 3), et nouveaux noms des ports de `sim_core` pour le branchement (section 4) : la partie 1 retient désormais l'architecture **parallèle** du modèle du buck, dont les fichiers utilisent des noms explicites. Le code C de ce dossier n'a pas changé.
+
 Ce document liste **chaque fichier modifié ou ajouté**, ce qui a changé et pourquoi. Le but est de brancher les vrais modèles de la Partie 1 (`mech_step()` sur l'A53, `ctrl_step()` sur le R5) sur le mécanisme de synchronisation de la Partie 2, **sans changer ce mécanisme**.
 
 ---
@@ -53,7 +55,7 @@ sync_wr(SYNC_DUTY, n_duty);             /* 0..250 pas de 200 ns (pwm_gen) */
 
 **Justification.** Le modèle du buck ne voit l'état du MOSFET qu'une fois par pas de 200 ns. Une résolution de 10 ns ne serait donc pas utilisée. La résolution réelle est de 1/250 = 0,4 % de rapport cyclique.
 
-**Hypothèse sur le matériel, à confirmer avec Sokhna.** `duty_out` de `sync_core` est une copie directe du registre DUTY, dont les 16 bits bas vont à `duty_in` de `sim_core`. Le README de la Partie 2 (section 3, « 0 à 5000 ») et le commentaire de `sync_shared.h` (`PWM_PERIOD_CYC`, « pleine échelle de DUTY ») ne sont plus exacts. `PWM_PERIOD_CYC` n'est plus utilisé par `r5_ctrl`.
+**Confirmé en lisant `sync_core.v`** (branche `partie-2`) : `duty_out` est une copie directe du registre DUTY (`assign duty_out = duty_reg;`), sans mise à l'échelle. Ses 16 bits bas vont à l'entrée `rapport_cyclique_in` de `sim_core`. Le README de la Partie 2 (section 3, « 0 à 5000 ») et le commentaire de `sync_shared.h` (`PWM_PERIOD_CYC`, « pleine échelle de DUTY ») ne sont plus exacts. `PWM_PERIOD_CYC` n'est plus utilisé par `r5_ctrl`.
 
 ### Écart 2 : format des grandeurs (float32 ou Q16.16)
 
@@ -105,42 +107,50 @@ Les fonctions provisoires ont été **supprimées**. Une fonction `static` et un
 
 ## 3. Écart 4, non corrigé ici : alignement des deux bases de temps dans le FPGA
 
-**Pourquoi ce n'est pas corrigé.** Ça touche le VHDL (`sim_core.vhd`) et le block design, que la Partie 2 demande de ne pas modifier avant la fusion. Il faut aussi connaître le comportement exact de `sync_core.v`, qui n'est pas dans ce dossier.
+**Pourquoi ce n'est pas corrigé.** Ça touche le VHDL et le block design, que la Partie 2 demande de ne pas modifier avant la fusion.
 
 **Le problème.**
 - `sync_core` (Partie 2) a son propre compteur de 10 µs (`PERIOD` = 1 000 cycles). Il génère l'interruption et fige IA, IL et VC.
 - `sim_core` (Partie 1) a aussi son compteur de 10 µs (50 pas de 200 ns = 1 000 cycles) et fige déjà ia, iL et vC à son propre top.
 
 Les deux comptent 1 000 cycles de la même horloge : ils ne dérivent pas. Mais leur **déphasage** dépend du cycle où chacun démarre :
-1. **Âge de ia.** Selon le déphasage, la valeur figée par `sync_core` a entre 0 et presque 10 µs de retard. Le retard est constant, donc déterministe, mais il doit être connu pour le rapport.
-2. **Phase de la MLI.** Le R5 calcule au pas où `STEP_CNT % 5 == 0`, et `pwm_gen` n'applique DUTY qu'au début de sa période de 50 µs. Si la période commence au pas même du calcul, la nouvelle valeur (écrite environ 3,4 µs après le top) attend **50 µs**. Si elle commence au top suivant, le retard n'est que de **10 µs**.
+1. **Âge de ia.** Si `sim_core` démarre au premier `step_tick`, il fige ia environ 2 cycles **après** la capture de `sync_core` : celui-ci capture donc chaque fois la valeur figée environ 997 cycles plus tôt, soit **10 µs de retard en plus**. Le retard est constant, donc déterministe, mais inutile.
+2. **Phase de la MLI.** Le R5 calcule au pas où `STEP_CNT % 5 == 0`, et `pwm_gen` n'applique DUTY qu'au début de sa période de 50 µs. Selon la phase, la nouvelle valeur (écrite environ 3,4 µs après le top) attend **10 à 50 µs**.
 
-**Solution proposée, à décider avec Sokhna après la fusion.** Démarrer `sim_core` (entrée `run`) **au même cycle** que la base de temps de `sync_core` : par exemple avec un signal EN exporté, ou une bascule mise à 1 au premier `step_tick`. On peut aussi faire suivre à `sim_core` le `step_tick` de `sync_core` au lieu de son compteur interne. Dans les deux cas, on mesure ensuite le déphasage sur la carte (sortie `gate` ou ILA), et on choisit le reste `STEP_CNT % 5` du calcul pour que la période MLI commence au top qui suit le calcul.
+**Réponses trouvées dans `sync_core.v`** (commit `10dbb41`, branche `partie-2`) :
 
-**Questions pour Sokhna :**
-- `step_tick` est-il une impulsion d'un cycle au début de chaque pas ?
-- Le bit EN de CTRL est-il disponible comme port ?
-- `duty_out` est-il une copie directe du registre DUTY ?
+| Question | Réponse |
+|:--|:--|
+| `duty_out` est-il une copie du registre DUTY ? | **Oui**, 32 bits, sans mise à l'échelle |
+| `step_tick` est-il une impulsion d'un cycle ? | **Oui**, issue d'un registre, au même front que la capture de `ia_in`, `il_in`, `vc_in` et l'incrément de `STEP_CNT`. Le premier top arrive 1 000 cycles après la mise à 1 de EN. |
+| Le bit EN de CTRL est-il un port ? | **Non**, il reste interne. Le premier `step_tick` indique que la base de temps a démarré. |
+| Autre point | `STEP_CNT` n'est remis à zéro que par le reset matériel, pas quand EN repasse à 0 : le numéro du premier pas n'est pas toujours 1. |
 
----
+**Solution proposée, à décider avec Sokhna après la fusion :**
+1. **Une petite enveloppe VHDL** (`sim_core_bd.vhd`, nouveau fichier, `sim_core` inchangé) : ports `std_logic_vector(31 downto 0)` acceptés par *Add Module*, seulement les bits 15 à 0 de `duty_out`, et `en_marche` mis à 1 après un délai fixe compté depuis le premier `step_tick`, pour que `sim_core` fige ia **juste avant** la capture de `sync_core` (retard de moins de 200 ns au lieu de 10 µs).
+2. **Une ligne dans le R5** : calculer au pas où `(step − premier_pas) % 5 == 0`, pour que DUTY soit appliqué au début de période suivant, environ 10 µs après la mesure.
+
+On vérifiera le tout en simulation avec le vrai `sync_core.v` avant de l'intégrer.
 
 ## 4. Branchement prévu dans le block design (après la fusion de `partie-2`)
 
+Fichiers de la Partie 1 à utiliser (**architecture parallèle retenue**, noms explicites) : `0_PARTIE 1/1_1_ElecPuissance/Parallele/` (`sim_buck_pkg.vhd`, `buck_model.vhd`, `sim_core.vhd`) et `0_PARTIE 1/1_3_ModeleControle/pwm_gen.vhd`.
+
 | `sync_core` | ↔ | `sim_core` (Partie 1) |
 |:--|:--:|:--|
-| `duty_out` (16 bits bas) | → | `duty_in` (`unsigned(15 downto 0)`, 0 à 250) |
-| `wm_out` | → | `omega_in` (`signed(31 downto 0)`, Q16.16) |
-| `ia_in`, `il_in`, `vc_in` | ← | `ia_q16`, `il_q16`, `vc_q16` (Q16.16) |
-| (EN ou `step_tick`) | → | `run` (voir la section 3) |
-| | | `clear` relié à 0 ; `tick`, `tick_cnt`, `s_tick`, `d_tick` libres ; `gate` libre ou vers une broche d'observation |
+| `duty_out` (16 bits bas) | → | `rapport_cyclique_in` (`unsigned(15 downto 0)`, 0 à 250) |
+| `wm_out` | → | `vitesse_rotor_in` (`signed(31 downto 0)`, Q16.16) |
+| `ia_in`, `il_in`, `vc_in` | ← | `ia_q16_out`, `il_q16_out`, `vc_q16_out` (Q16.16) |
+| `step_tick` (premier top) | → | `en_marche` (via l'enveloppe, voir la section 3) |
+| | | `effacer_etats` relié à 0, `reinit` au reset (actif à 1) ; `top_10us`, `nombre_tops`, `mosfet_au_top`, `diode_au_top` libres ; `commande_mosfet` libre ou vers une broche d'observation |
 
 Ces liaisons remplacent le bloc *Constant* à 0 relié à `ia_in`, `il_in` et `vc_in` pour le mode TEST.
 
 Le registre AXI de la Partie 1 (`sim_axi_lite.vhd`, prévu à 0xA001_0000) **n'est plus utilisé** : `sync_core` le remplace et occupe cette adresse.
 
-Si *Add Module* refuse les ports `signed`/`unsigned` de `sim_core`, il faudra une petite enveloppe avec des ports `std_logic_vector`. Les sources de la Partie 1 sont compatibles VHDL-93, comme l'exige un module de référence.
+Si *Add Module* refuse les ports `signed`/`unsigned` de `sim_core`, l'enveloppe de la section 3 les convertit en `std_logic_vector`. Les sources de la Partie 1 sont compatibles VHDL-93, comme l'exige un module de référence.
 
----
+**Ressources de la Partie 1** (`sim_core` hors contexte, Vivado 2022.2) : 82 DSP sur 216 (38 %), 3 033 LUT, 3 882 registres, WNS +4,780 ns à 100 MHz. `sync_core` et l'exemple DMA n'utilisent aucun DSP.
 
 ## 5. Vérifications effectuées
 
