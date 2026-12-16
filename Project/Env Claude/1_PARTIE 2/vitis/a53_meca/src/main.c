@@ -3,13 +3,10 @@
  *
  * A chaque debut de pas (interruption du FPGA, toutes les 10 us) :
  *   1. lit ia (fige par le FPGA au debut du pas) et le couple resistif
- *   2. appelle mech_step()  <- code de la Partie 1 (mech_model.c)
- *   3. ecrit wm (Q16.16, lu par le modele electrique) et wL (float32, lu par le R5)
+ *   2. appelle mech_step()  <- code de la Partie 1
+ *   3. ecrit wm et wL dans le FPGA (lus par le modele electrique et le R5)
  *   4. mesure latence et temps d'execution (compteur 10 ns du FPGA)
  * Toutes les secondes : affiche le budget temporel de l'A53 et du R5.
- *
- * Integration Partie 1 (voir MODIFICATIONS_PARTIE1.md) : modele mecanique a
- * 3 etats de mech_model.c, IA lu en Q16.16, WM ecrit en Q16.16.
  * ========================================================================== */
 #include <stdio.h>
 #include "xparameters.h"
@@ -18,18 +15,25 @@
 #include "xil_exception.h"
 #include "xil_mmu.h"
 #include "sync_shared.h"
-#include "mech_model.h"   /* Partie 1 : modele mecanique (+ mech_coeffs.h, sim_interface.h) */
 
 static XScuGic  gic;
 static uint32_t last_step;
 static int      first_step = 1;
 
 /* ===================== MODELE MECANIQUE ==================================
- * Partie 1 : mech_model.c (3 etats wm, wL, theta_s ; Tustin a 10 us).
- * La fonction provisoire mech_step() de la Partie 2 a ete retiree : le vrai
- * mech_step() garde son etat dans une structure explicite (meca).
+ * PROVISOIRE : une seule masse, Euler, parametres fictifs.
+ * A REMPLACER par le code genere par la Partie 1 (Matrix_mec.m / Embedded
+ * Coder). Garder la meme signature pour ne rien changer d'autre.
  * ======================================================================== */
-static mech_state_t meca;
+static void mech_step(float ia, float T_load, float *wm, float *wl)
+{
+    static float w = 0.0f;
+    const float kt = 1.0f, J = 0.05f, B = 0.01f, Ts = STEP_US * 1e-6f;
+    w += Ts * (kt * ia - T_load - B * w) / J;
+    if (w < 0.0f) w = 0.0f;
+    *wm = w;
+    *wl = w;
+}
 
 /* ===================== ROUTINE D'INTERRUPTION ============================ */
 static void step_isr(void *ref)
@@ -52,16 +56,12 @@ static void step_isr(void *ref)
     if (step > 2U && sync_rd(SYNC_VC) != step - 1U)   s->a53.test_err++;
     sync_wr(SYNC_WM, step);
 #else
-    float      w_ref;
-    float      T_load;
-    float64_t  ia;
-    mech_out_t sortie;
-
+    float w_ref, T_load, wm, wl;
     cmd_read(&w_ref, &T_load);
-    ia = sim_reg_vers_reel(sync_rd(SYNC_IA));              /* ia fige, Q16.16 */
-    mech_step(&meca, ia, (float64_t)T_load, &sortie);       /* T_load sur la charge */
-    sync_wr(SYNC_WM, sim_reel_vers_reg(sortie.omega_m));    /* Q16.16 -> sim_core (e = ke*wm) */
-    sync_wr_f(SYNC_WL, (float)sortie.omega_l);              /* float32, lu par le R5 seulement */
+    float ia = sync_rd_f(SYNC_IA);
+    mech_step(ia, T_load, &wm, &wl);
+    sync_wr_f(SYNC_WM, wm);
+    sync_wr_f(SYNC_WL, wl);
 #endif
 
     uint32_t t_out = sync_rd(SYNC_TIME_LO);
@@ -120,7 +120,6 @@ int main(void)
 
     stats_reset(&s->a53);
     s->a53.axi_rd = measure_axi_read();
-    mech_init(&meca);                   /* Partie 1 : etats mecaniques a zero */
 
     if (gic_setup() != XST_SUCCESS) {
         xil_printf("ERREUR : configuration du GIC\r\n");

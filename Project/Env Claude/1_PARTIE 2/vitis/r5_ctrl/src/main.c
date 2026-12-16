@@ -14,7 +14,6 @@
  *   - lit ia (fige) et wL (ecrit par l'A53), et la consigne w_ref
  *   - tous les CTRL_DIV pas (5 x 10 us = 50 us = 1 periode MLI) :
  *       calcule le rapport cyclique -> registre DUTY  <- code de la Partie 1
- *       (control.c ; DUTY en pas de 200 ns, 0..250, lu par pwm_gen)
  *   - pousse {pas, ia, wm, wL} dans la file pour le R5 lwIP (Partie 3)
  *   - mesure latence et temps d'execution
  * ========================================================================== */
@@ -24,24 +23,40 @@
 #include "xil_exception.h"
 #include "xil_mpu.h"
 #include "sync_shared.h"
-#include "control.h"      /* Partie 1 : controle en cascade (+ sim_interface.h) */
 
 static XScuGic  gic;
 static uint32_t last_step;
 static int      first_step = 1;
 
 /* ===================== CONTROLE EN CASCADE ===============================
- * Partie 1 : control.c (PI vitesse + PI courant, Euler avant, anti-emballement).
- * La fonction provisoire ctrl_step() de la Partie 2 a ete retiree.
- * Appel tous les CTRL_DIV pas (50 us, synchronise sur la MLI) : ts = 50 us ;
- * boucle de vitesse 1 appel sur 2 = 100 us (comme dans la co-simulation).
- * Retour : rapport cyclique en pas de 200 ns (0..250), ecrit tel quel dans DUTY.
+ * PROVISOIRE : PI vitesse + PI courant avec gains fictifs.
+ * A REMPLACER par le code de la Partie 1 (gains du bouton Tune... de Simulink).
+ * Retour : rapport cyclique entre 0 et 1.
  * ======================================================================== */
-#define CTRL_TS_S        ((float64_t)CTRL_DIV * SIM_TICK_S)   /* 50 us */
-#define CTRL_SPEED_DIV   (2U)                                 /* 2 x 50 us = 100 us */
+static float ctrl_step(float w_ref, float wl, float ia)
+{
+    static float int_w = 0.0f, int_i = 0.0f;
+    const float Ts = CTRL_DIV * STEP_US * 1e-6f;
+    const float KP_W = 0.5f, KI_W = 5.0f, IA_MAX = 20.0f;
+    const float KP_I = 0.05f, KI_I = 1.35f;
 
-static ctrl_state_t  ctrl_etat;
-static ctrl_params_t ctrl_par;
+    float ew = w_ref - wl;
+    int_w += KI_W * Ts * ew;
+    if (int_w < 0.0f) int_w = 0.0f;
+    if (int_w > IA_MAX) int_w = IA_MAX;
+    float ia_ref = KP_W * ew + int_w;
+    if (ia_ref < 0.0f) ia_ref = 0.0f;
+    if (ia_ref > IA_MAX) ia_ref = IA_MAX;
+
+    float ei = ia_ref - ia;
+    int_i += KI_I * Ts * ei;
+    if (int_i < 0.0f) int_i = 0.0f;   /* l'abaisseur ne fait pas de tension negative */
+    if (int_i > 1.0f) int_i = 1.0f;
+    float d = KP_I * ei + int_i;
+    if (d < 0.0f) d = 0.0f;
+    if (d > 1.0f) d = 1.0f;
+    return d;
+}
 
 /* ===================== ROUTINE D'INTERRUPTION ============================ */
 static void step_isr(void *ref)
@@ -65,24 +80,18 @@ static void step_isr(void *ref)
     sync_wr(SYNC_DUTY, step);
     ring_push(step, (float)step, 0.0f, 0.0f);
 #else
-    float     w_ref;
-    float     T_load;
-    float64_t ia;
-    float64_t wm;
-    float     wl;
-    uint32_t  n_duty;
-
+    float w_ref, T_load;
     cmd_read(&w_ref, &T_load);
-    ia = sim_reg_vers_reel(sync_rd(SYNC_IA));   /* Q16.16 fige par le FPGA      */
-    wm = sim_reg_vers_reel(sync_rd(SYNC_WM));   /* Q16.16 ecrit par l'A53       */
-    wl = sync_rd_f(SYNC_WL);                    /* float32 ecrit par l'A53      */
+    float ia = sync_rd_f(SYNC_IA);
+    float wm = sync_rd_f(SYNC_WM);
+    float wl = sync_rd_f(SYNC_WL);
 
     /* Boucle synchronisee sur la MLI : 1 calcul par periode de 50 us */
     if ((step % CTRL_DIV) == 0U) {
-        n_duty = ctrl_step(&ctrl_etat, &ctrl_par, (float64_t)w_ref, (float64_t)wl, ia);
-        sync_wr(SYNC_DUTY, n_duty);             /* 0..250 pas de 200 ns (pwm_gen) */
+        float d = ctrl_step(w_ref, wl, ia);
+        sync_wr(SYNC_DUTY, (uint32_t)(d * (float)PWM_PERIOD_CYC + 0.5f));
     }
-    ring_push(step, (float)ia, (float)wm, wl);
+    ring_push(step, ia, wm, wl);
 #endif
 
     uint32_t t_out = sync_rd(SYNC_TIME_LO);
@@ -133,12 +142,6 @@ int main(void)
     s->ring_overflow = 0;
     stats_reset(&s->r5);
     s->r5.axi_rd = measure_axi_read();
-
-    /* --- Partie 1 : parametres et etat du controle --- */
-    ctrl_default_params(&ctrl_par);
-    ctrl_par.ts        = CTRL_TS_S;
-    ctrl_par.speed_div = CTRL_SPEED_DIV;
-    ctrl_init(&ctrl_etat);
     mem_barrier();
     s->magic = SHARED_MAGIC;            /* l'A53 et le R5 lwIP peuvent demarrer */
 
