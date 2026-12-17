@@ -10,11 +10,13 @@
       "component_parameters": {
         "TOP_DEPART": [ { "value": "5", "resolve_type": "user", "format": "long", "usage": "all" } ],
         "DELAI_DEPART": [ { "value": "994", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "SILENCE_MAX": [ { "value": "1000", "resolve_type": "user", "format": "long", "usage": "all" } ],
         "Component_Name": [ { "value": "design_1_sim_core_bd_0_0", "resolve_type": "user", "usage": "all" } ]
       },
       "model_parameters": {
         "TOP_DEPART": [ { "value": "5", "resolve_type": "generated", "format": "long", "usage": "all" } ],
-        "DELAI_DEPART": [ { "value": "994", "resolve_type": "generated", "format": "long", "usage": "all" } ]
+        "DELAI_DEPART": [ { "value": "994", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "SILENCE_MAX": [ { "value": "1000", "resolve_type": "generated", "format": "long", "usage": "all" } ]
       },
       "project_parameters": {
         "ARCHITECTURE": [ { "value": "zynquplus" } ],

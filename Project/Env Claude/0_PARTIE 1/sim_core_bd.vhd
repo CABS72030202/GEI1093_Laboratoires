@@ -27,8 +27,6 @@
 --       precede les pas 6, 11, 16, ... : le R5, qui calcule aux pas
 --       5, 10, 15, ... (step % 5 == 0), a donc ecrit DUTY juste avant.
 --       Aucune modification du main.c du R5 n'est necessaire.
---   Hypotheses : PERIOD = 1000 (defaut de sync_core) et EN mis a 1 une
---   seule fois apres le reset. Pour redemarrer : reset du PL.
 --
 -- Verifie avec tb_sim_core_bd.vhd (GHDL, VHDL-93).
 -- ============================================================================
@@ -39,7 +37,8 @@ use ieee.numeric_std.all;
 entity sim_core_bd is
   generic (
     TOP_DEPART   : natural := 5;    -- step_tick apres lequel sim_core demarre
-    DELAI_DEPART : natural := 994   -- cycles entre ce step_tick et en_marche
+    DELAI_DEPART : natural := 994;  -- cycles entre ce step_tick et en_marche
+    SILENCE_MAX  : natural := 1000  -- plus de 1000 cycles sans step_tick => base de temps arretee
   );
   port (
     clk             : in  std_logic;                      -- pl_clk0, 100 MHz
@@ -70,11 +69,14 @@ architecture rtl of sim_core_bd is
   signal attente       : std_logic := '0';
   signal compte_delai  : natural range 0 to DELAI_DEPART := 0;
   signal en_marche     : std_logic := '0';
+  signal compte_silence: natural range 0 to SILENCE_MAX := 0;
+  signal arret         : std_logic;
 
   signal ia_s, il_s, vc_s : signed(31 downto 0);
 
 begin
   reinit <= not resetn;
+  arret  <= not en_marche;
 
   -- --------------------------------------------------------------------------
   -- Demarrage aligne : compte les step_tick, puis attend DELAI_DEPART cycles
@@ -82,7 +84,27 @@ begin
   demarrage : process (clk)
   begin
     if rising_edge(clk) then
-      if en_marche = '0' then
+      -- surveillance : temps ecoule depuis le dernier step_tick
+      if step_tick = '1' then
+        compte_silence <= 0;
+      elsif compte_silence < SILENCE_MAX then
+        compte_silence <= compte_silence + 1;
+      end if;
+
+      if compte_silence = SILENCE_MAX and
+         (en_marche = '1' or attente = '1' or nb_ticks /= 0) then
+        -- plus de step_tick : sync_core a ete arrete (EN = 0).
+        -- On arrete le modele, on efface ses etats et on recommence
+        -- a compter les step_tick pour le prochain demarrage.
+        en_marche    <= '0';
+        attente      <= '0';
+        compte_delai <= 0;
+        if step_tick = '1' then
+          nb_ticks <= 1;        -- ce tick est le premier du nouveau depart
+        else
+          nb_ticks <= 0;
+        end if;
+      elsif en_marche = '0' then
         if attente = '1' then
           if compte_delai = DELAI_DEPART then
             en_marche <= '1';
@@ -98,11 +120,13 @@ begin
           nb_ticks <= nb_ticks + 1;
         end if;
       end if;
+
       if reinit = '1' then
-        nb_ticks     <= 0;
-        attente      <= '0';
-        compte_delai <= 0;
-        en_marche    <= '0';
+        nb_ticks       <= 0;
+        attente        <= '0';
+        compte_delai   <= 0;
+        en_marche      <= '0';
+        compte_silence <= 0;
       end if;
     end if;
   end process;
@@ -112,7 +136,7 @@ begin
       clk                 => clk,
       reinit              => reinit,
       en_marche           => en_marche,
-      effacer_etats       => '0',
+      effacer_etats       => arret,
       rapport_cyclique_in => unsigned(duty_in(15 downto 0)),
       vitesse_rotor_in    => signed(wm_in),
       ia_q16_out          => ia_s,

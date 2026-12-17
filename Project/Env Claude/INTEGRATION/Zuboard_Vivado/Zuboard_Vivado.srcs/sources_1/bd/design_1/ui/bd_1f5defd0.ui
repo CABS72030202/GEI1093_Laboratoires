@@ -1,7 +1,7 @@
 {
    "ActiveEmotionalView":"Default View",
    "Default View_ScaleFactor":"0.825945",
-   "Default View_TopLeft":"726,220",
+   "Default View_TopLeft":"724,220",
    "ExpandedHierarchyInLayout":"",
    "guistr":"# # String gsaved with Nlview 7.0r6  2020-01-29 bk=1.5227 VDI=41 GEI=36 GUI=JA:10.0 non-TLS
 #  -string -flagsOSRD
@@ -19,15 +19,15 @@ preplace netloc axi_stream_data_extr_0_data_out 1 6 1 N 220
 preplace netloc axi_stream_data_extr_0_data_valid 1 6 1 N 240
 preplace netloc counter_0_count_out 1 3 1 1330 410n
 preplace netloc rst_ps8_0_99M_peripheral_aresetn 1 1 5 380 210 680 230 1350 40 1720 110 2120J
-preplace netloc sync_core_0_irq 1 2 4 700 20 N 20 N 20 2090
-preplace netloc zynq_ultra_ps_e_0_pl_clk0 1 0 6 20 20 370 20 690 50 1340 480 1690 350 2130
-preplace netloc zynq_ultra_ps_e_0_pl_resetn0 1 0 4 30 30 NJ 30 NJ 30 1320
-preplace netloc sync_core_0_step_tick 1 3 3 1380 530 1690J 580 2070
-preplace netloc sync_core_0_duty_out 1 3 3 1360 520 1700J 570 2080
-preplace netloc sync_core_0_wm_out 1 3 3 1370 540 1680J 590 2100
+preplace netloc sim_core_bd_0_ia_out 1 4 1 1710 470n
 preplace netloc sim_core_bd_0_il_out 1 4 1 1720 490n
 preplace netloc sim_core_bd_0_vc_out 1 4 1 1730 510n
-preplace netloc sim_core_bd_0_ia_out 1 4 1 1710 470n
+preplace netloc sync_core_0_duty_out 1 3 3 1360 520 1700J 570 2080
+preplace netloc sync_core_0_irq 1 2 4 700 20 N 20 N 20 2090
+preplace netloc sync_core_0_step_tick 1 3 3 1380 530 1690J 580 2070
+preplace netloc sync_core_0_wm_out 1 3 3 1370 540 1680J 590 2100
+preplace netloc zynq_ultra_ps_e_0_pl_clk0 1 0 6 20 20 370 20 690 50 1340 480 1690 350 2130
+preplace netloc zynq_ultra_ps_e_0_pl_resetn0 1 0 4 30 30 NJ 30 NJ 30 1320
 preplace netloc axi_dma_0_M_AXIS_MM2S 1 5 1 N 210
 preplace netloc axi_dma_0_M_AXI_MM2S 1 1 5 380 0 NJ 0 NJ 0 NJ 0 2110
 preplace netloc axi_dma_0_M_AXI_S2MM 1 1 5 390 10 NJ 10 NJ 10 NJ 10 2100
