@@ -11,4 +11,5 @@ L'espace de travail Vitis n'est pas dans Git : seules les sources de `App_r5/` e
 
 **Réglage de BSP modifié (lwIP, FreeRTOS…) ?** Notez-le ici :
 
-- (aucun pour l'instant)
+- **Platform_R5 > BSP > lwip211 > temac_adapter_options > `phy_link_speed`** : passer de `CONFIG_LINKSPEED_AUTODETECT` à `CONFIG_LINKSPEED100` (ou `CONFIG_LINKSPEED1000` selon le PC) — indispensable sur la ZUBoard 1CG sinon l'autonégociation retourne `0 Mbps` et le réseau ne démarre pas.
+- **App_r5 > C/C++ Build Settings > ARM R5 gcc linker > Libraries** : ajouter `m` (`-lm`) pour utiliser `sinf()` / `cosf()` (requis uniquement quand `MODE_TEST_SINUS == 1`).
