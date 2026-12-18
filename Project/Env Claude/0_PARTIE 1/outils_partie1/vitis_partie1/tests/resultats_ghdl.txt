@@ -1,0 +1,9 @@
+Résultats des bancs d'essai VHDL (GHDL 4.1, --std=08)
+tb_sim_core, vect_ferme.txt (boucle fermée, démarrage, 2000 tops) :
+  FIN : 2000 tops compares, 0 ecart(s), duree max d'un pas = 17 cycles (limite 20)
+  SUCCES : FPGA identique bit pour bit au modele de reference
+tb_sim_core, vect_ouvert.txt (boucle ouverte D=0,3, e=29,97 V, départ à zéro, 1500 tops) :
+  FIN : 1500 tops compares, 0 ecart(s), duree max d'un pas = 17 cycles (limite 20)
+  SUCCES : FPGA identique bit pour bit au modele de reference
+tb_sim_axi_lite :
+  TICK_CNT = 5 ; SUCCES : enveloppe AXI4-Lite conforme
