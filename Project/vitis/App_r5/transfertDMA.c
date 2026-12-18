@@ -24,7 +24,7 @@ void receive_and_forward_task(void *pvParameters)
     int Status, i ;
 
     xil_printf("\r\nR5: Attente initialisation systeme...\r\n");
-    vTaskDelay((1 * 60 * 1000) / portTICK_RATE_MS);  // Attendre 1 minutes
+    //vTaskDelay((1 * 60 * 1000) / portTICK_RATE_MS);  // Attendre 1 minutes
 
 
     xil_printf("  R5:  FPGA vers A53 \r\n");
@@ -47,7 +47,7 @@ void receive_and_forward_task(void *pvParameters)
 
         if (Status != XST_SUCCESS) {
             xil_printf("R5: ERREUR - DMA RX echoue\r\n");
-            vTaskDelete(NULL);  // Terminer la t‚che
+            vTaskDelete(NULL);  // Terminer la t√¢che
             return;
         }
 
@@ -120,6 +120,9 @@ int init_transfert_dma(void)
     //  CONFIGURATION MEMOIRE NON-CACHEABLE
 
     Xil_SetTlbAttributes(0x70000000,  0xC06); //  Xil_SetTlbAttributes(0x70000000, DEVICE_MEMORY);
+
+    // Remplacer Xil_SetTlbAttributes(0x70000000, 0xC06); par :
+    //Xil_SetMPURegion(0x07000000, 0x10000, PRIV_RW_USER_RW | NON_CACHEABLE);
 
     // Initialiser memoire partagee
     *SHARED_FLAG = 0;
