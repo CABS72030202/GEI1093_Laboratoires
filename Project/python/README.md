@@ -36,3 +36,5 @@ python tests.py
 ```
 
 Le protocole est décrit dans `PROTOCOLE.md`.
+
+`validation/mesures_simulateur.csv` : export de l'interface avec le simulateur, utilisé pour la figure `rapport/fig/python-validation-simulateur.png`.
