@@ -1,0 +1,9 @@
+FS=16 FCA=24 FCC=20 : maxerr iL=1.844e-01 vC=2.385e-02 ia=9.921e-02 | diode mism=0 | ia moy (50ms fin) double=14.88477 fixe=14.81482 | |ia|max=17.0
+FS=20 FCA=28 FCC=24 : maxerr iL=6.519e-03 vC=9.371e-04 ia=3.351e-03 | diode mism=0 | ia moy (50ms fin) double=14.88477 fixe=14.88236 | |ia|max=17.0
+FS=24 FCA=30 FCC=24 : maxerr iL=1.312e-03 vC=2.390e-04 ia=2.865e-04 | diode mism=0 | ia moy (50ms fin) double=14.88477 fixe=14.88477 | |ia|max=17.0
+FS=24 FCA=33 FCC=25 : maxerr iL=2.665e-04 vC=2.892e-05 ia=1.713e-04 | diode mism=0 | ia moy (50ms fin) double=14.88477 fixe=14.88463 | |ia|max=17.0
+FS=28 FCA=33 FCC=25 : maxerr iL=2.306e-04 vC=2.042e-05 ia=1.653e-04 | diode mism=0 | ia moy (50ms fin) double=14.88477 fixe=14.88463 | |ia|max=17.0
+--- départ à zéro (transitoire, diode active)
+FS=20 FCA=28 FCC=24 : maxerr iL=1.040e+01 vC=1.702e+00 ia=3.923e+00 | diode mism=532 | ia moy (50ms fin) double=15.17102 fixe=15.18187 | |ia|max=73.5
+FS=24 FCA=33 FCC=25 : maxerr iL=1.389e-03 vC=2.105e-04 ia=6.393e-04 | diode mism=0 | ia moy (50ms fin) double=15.17102 fixe=15.17084 | |ia|max=73.5
+FS=28 FCA=33 FCC=25 : maxerr iL=1.406e-03 vC=2.175e-04 ia=6.441e-04 | diode mism=0 | ia moy (50ms fin) double=15.17102 fixe=15.17085 | |ia|max=73.5
