@@ -299,11 +299,15 @@ La chaîne complète a ensuite été vérifiée à partir d'un export CSV de l'i
 
 L'interface a enfin été essayée avec la carte, les trois cœurs en fonctionnement (20 décembre). La consigne de vitesse est passée de 0 à 100 rad/s, puis le couple résistif de 5 à 10 N·m environ 14 s plus tard (@fig-carte-echelons). Sur 61,3 s d'enregistrement, soit 61 300 échantillons à 1 kHz, aucun échantillon n'a été perdu. Le courant d'induit moyen passe de 16,67 A à 33,33 A, ce qui correspond bien au couple résistif divisé par la constante de couple. Cet essai visait la chaîne d'acquisition : la carte tournait déjà depuis environ 45 minutes et avait reçu d'autres consignes. Ses intégrateurs n'étaient donc pas à zéro, et sa réponse à l'échelon de vitesse est plus lente (90 % de la consigne en 0,60 s, sans dépassement). La validation des modèles a été refaite à partir d'un lancement neuf (section sur la validation, @fig-validation-1khz). Les données sont dans `python/validation/essai_carte_100rads_10Nm.csv`. Les problèmes corrigés pendant cet essai sont décrits dans la conclusion.
 
-![Interface connectée à la carte](fig/python-carte-echelons.png){#fig-carte-echelons width=80%}
+![Interface connectée à la carte](fig/python-carte-echelons.png){#fig-carte-echelons width=80% fig-pos="H"}
 
 Les temps de traitement de l'interface ont été mesurés afin de vérifier qu'ils tiennent dans la période de rafraîchissement d'environ 33 ms (@tbl-temps-interface), sur 20 000 images (500 pour l'extraction). La première mesure a montré que l'extraction de la fenêtre affichée était l'opération la plus coûteuse, avec un pire cas de 9,3 ms. Pour trouver les échantillons des 10 dernières secondes, elle copiait d'abord tout le tampon en ordre chronologique, soit 120 000 échantillons, puis cherchait le début de la fenêtre par recherche binaire sur le temps. Son coût dépendait donc de la taille du tampon, et non de la fenêtre affichée.
 
 L'extraction estime maintenant le nombre d'échantillons de la fenêtre avant de copier quoi que ce soit. La période d'échantillonnage est calculée sur les 50 derniers échantillons : c'est l'écart de temps entre le premier et le dernier, divisé par 49. Une moyenne est nécessaire, car le temps est transmis en float32 : après environ 4 h, sa résolution atteint l'ordre de la période de 1 ms, et deux échantillons voisins peuvent porter le même temps. La durée de la fenêtre divisée par cette période, majorée de 10 % pour absorber les variations de la période, donne le nombre d'échantillons à copier, soit environ 11 000 pour une fenêtre de 10 s au lieu de 120 000. La recherche binaire sur le temps fixe ensuite le début exact de la fenêtre dans cette copie. Le coût devient proportionnel à la fenêtre affichée : le temps moyen passe de 2,7 ms à 0,12 ms, et le pire cas mesuré de 9,3 ms à 0,52 ms. Ces maximums sont mesurés et non garantis, puisque le système d'exploitation du PC n'est pas temps réel, ce qui est acceptable pour un affichage dont la contrainte est souple.
+
+```{=latex}
+\needspace{9\baselineskip}
+```
 
 | Opération | Moyenne | Maximum mesuré |
 |:--------------------------------------------------------------|----------------:|-------------------:|
