@@ -1,5 +1,8 @@
 ---
 lang: fr
+filters:
+  - quarto
+  - code-coupable.lua
 crossref:
   tbl-prefix: "Tableau"
   fig-prefix: "Figure"
@@ -59,6 +62,9 @@ format:
         \fancyfoot[C]{\thepage}
         \fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}}
         \usepackage{pdfpages}
+        \AtBeginEnvironment{longtable}{\small\setlength{\tabcolsep}{4pt}}
+        \renewcommand{\arraystretch}{1.15}
+        \setlength{\emergencystretch}{3em}
     include-before-body:
       text: |
         \begin{titlepage}
