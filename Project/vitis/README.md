@@ -25,7 +25,7 @@ Le dossier `scripts/` fait tout avec XSCT. Il suffit de double-cliquer sur un `.
 | `creer_espace.bat` | Crée les trois plateformes et les trois applications à partir du `.xsa` d'intégration, avec tous les réglages de BSP ci-dessus, puis compile (une seule fois, environ 10 min) |
 | `compiler.bat` | Recompile les trois applications et affiche les erreurs du compilateur en cas d'échec |
 | `lancer_essai.bat` | Programme le FPGA, lance `App_r5`, `a53_meca` et `r5_ctrl` dans le bon ordre (TCM initialisées), affiche 15 s de console (COM15), compte les pas pendant 1 s et pingue la carte |
-| `diagnostic_reseau.bat` | État et vitesse de la carte réseau du PC (`Ethernet 5`), ping, table ARP et routes |
+| `diagnostic_reseau.bat` | État et vitesse de la carte réseau du PC (celle en 192.168.1.x, ou `CARTE_PC`), ping, table ARP et routes |
 | `stats_ethernet.bat` | Compteurs du contrôleur Ethernet de la carte et de la carte réseau du PC pendant un ping, sans réinitialiser la carte |
 | `lire_phy.bat` | État de la puce Ethernet de la carte (lien, délais RGMII) et ping, sans rien modifier |
 

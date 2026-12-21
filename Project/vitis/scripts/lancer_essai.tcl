@@ -36,11 +36,10 @@ after 1000
 psu_ps_pl_isolation_removal
 after 1000
 psu_ps_pl_reset_config
-# psu_protection volontairement omis : les protections XMPU/XPPU bloquaient le DMA Ethernet (comme dans un lancement Vitis par défaut)
+# psu_protection n'est pas appelé, comme dans un lancement Vitis par défaut.
 
 # Les deux R5 en mode séparé (split). Leurs TCM sont initialisées au lancement (voir lancer).
 if {[catch {enable_split_mode} err]} { puts "ATTENTION : mode split non activé : $err" }
-
 
 # Méthode validée par la partie 1 (lancer_r5.tcl) : on remet les TCM du R5 à zéro
 # depuis le R5 lui-même (ATCM à 0x0, BTCM à 0x20000, 64 Ko chacune), ce qui initialise

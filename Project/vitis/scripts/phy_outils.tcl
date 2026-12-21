@@ -12,6 +12,6 @@ proc mmd_ecrire {dev reg val} { ecrire 13 $dev; ecrire 14 $reg; ecrire 13 [expr 
 proc phy_etat {} { return [format "BMSR=%04x R31=%04x RXDLL=%04x TXDLL=%04x" [lire 1] [lire 31] [mmd_lire 2 76] [mmd_lire 2 77]] }
 proc phy_delais_on {} { foreach r {76 77} { mmd_ecrire 2 $r [expr {[mmd_lire 2 $r] & ~0x1000}] } }
 proc compteurs {} { global GEM; return [format "émises %u, reçues %u, sous-alim. TX %u" \
-    [lindex [mrd -force -value [expr {$GEM+0x108}]] 0] [lindex [mrd -force -value [expr {$GEM+0x158}]] 0] [lindex [mrd -force -value [expr {$GEM+0x11C}]] 0]] }
+    [lindex [mrd -force -value [expr {$GEM+0x108}]] 0] [lindex [mrd -force -value [expr {$GEM+0x158}]] 0] [lindex [mrd -force -value [expr {$GEM+0x134}]] 0]] }
 proc ping_essai {titre} { compteurs; catch {exec ping -n 6 192.168.1.10} s; set n ?
     regexp {Received = (\d+)} $s -> n; puts "=== Ping $titre : réponses $n/6 ; carte : [compteurs]" }
