@@ -364,7 +364,7 @@ La vitesse de la charge suit la consigne et revient à 100 rad/s après l'augmen
 
 Avec le simulateur, la réception a traité 20 paquets par seconde sans aucune perte, et les paquets dont la taille est invalide ont été rejetés. Le tampon circulaire a été vérifié lorsqu'il déborde, y compris lorsqu'un seul ajout dépasse sa capacité. Les consignes datées par l'interface ont été comparées aux instants où le simulateur les a réellement appliquées : l'écart est inférieur à 1 ms. Ces vérifications sont automatisées dans `tests.py`.
 
-L'interface a ensuite été essayée avec la carte, les trois cœurs en fonctionnement (20 décembre). La consigne de vitesse est passée de 0 à 100 rad/s, puis le couple résistif de 5 à 10 N·m environ 14 s plus tard (@fig-carte-echelons). Sur 61,3 s d'enregistrement, soit 61 300 échantillons à 1 kHz, aucun échantillon n'a été perdu. Après l'échelon de vitesse, la vitesse de la charge atteint 90 % de la consigne en 0,60 s et reste à ±2 rad/s de la consigne après 2,0 s. Après l'échelon de couple, elle descend à 88,9 rad/s, puis revient à ±1 rad/s de la consigne en 3,9 s. Le courant d'induit moyen passe de 16,67 A à 33,33 A, ce qui correspond bien au couple résistif divisé par la constante de couple. Les données sont dans `python/validation/essai_carte_100rads_10Nm.csv`.
+L'interface a ensuite été essayée avec la carte, les trois cœurs en fonctionnement (20 décembre). La consigne de vitesse est passée de 0 à 100 rad/s, puis le couple résistif de 5 à 10 N·m environ 14 s plus tard (@fig-carte-echelons). Sur 61,3 s d'enregistrement, soit 61 300 échantillons à 1 kHz, aucun échantillon n'a été perdu. Le courant d'induit moyen passe de 16,67 A à 33,33 A, ce qui correspond bien au couple résistif divisé par la constante de couple. Cet essai visait la chaîne d'acquisition : la carte tournait déjà depuis environ 45 minutes et avait reçu d'autres consignes. Ses intégrateurs n'étaient donc pas à zéro, et sa réponse à l'échelon de vitesse est plus lente (90 % de la consigne en 0,60 s, sans dépassement). La validation des modèles a été refaite à partir d'un lancement neuf (section sur la validation, @fig-validation-1khz). Les données sont dans `python/validation/essai_carte_100rads_10Nm.csv`.
 
 ![Interface connectée à la carte : échelon de vitesse de 0 à 100 rad/s, puis échelon de couple de 5 à 10 N·m](fig/python-carte-echelons.png){#fig-carte-echelons width=90%}
 
@@ -411,9 +411,23 @@ La référence est la structure du modèle Simulink fourni (même fonction MATLA
 - départ d'un lancement neuf (intégrateurs à zéro), $T_L = 5$ N·m ;
 - échelon de consigne de 0 à 100 rad/s, observé pendant 5 s ;
 - puis échelon de $T_L$ de 5 à 10 N·m, observé pendant 5 s ;
-- acquisition : lecture des registres de `sync_core` par le débogueur (XSCT), environ 16 lectures par seconde, temps donné par l'horloge du PC. Il n'y a pas de décimation au sens de la chaîne Ethernet : chaque lecture est un instantané d'un pas de 10 µs. La chaîne des parties 3 et 4 permettra une acquisition à 1 kHz.
+- acquisition : lecture des registres de `sync_core` par le débogueur (XSCT), environ 16 lectures par seconde, temps donné par l'horloge du PC. Il n'y a pas de décimation au sens de la chaîne Ethernet : chaque lecture est un instantané d'un pas de 10 µs. La chaîne des parties 3 et 4 a ensuite permis une acquisition à 1 kHz (@fig-validation-1khz).
 
 ![Validation sur la carte : ωL et ia du SoC (points) superposés à la co-simulation (traits), pour l'échelon de vitesse et l'échelon de couple](fig/validation-soc-echelons.png)
+
+La validation a enfin été reprise sur la carte le 20 décembre, à 1 kHz, avec l'acquisition des parties 3 et 4. La carte part d'un lancement neuf, avec une consigne nulle pendant environ 135 s ; elle reçoit ensuite l'échelon de vitesse, puis l'échelon de couple 7,86 s plus tard, envoyés par l'interface. L'interface a reçu 18 600 échantillons à 1 kHz après l'échelon de vitesse, sans aucune perte. La co-simulation est lancée aux mêmes instants et avec les mêmes pas, dans deux conditions initiales : au repos (intégrateurs et courant à zéro) et en équilibre (consigne nulle pendant 60 s, ce qui donne le même état que la carte au moment de l'échelon : $\omega_L = -0{,}56$ rad/s et $i_a = 16{,}67$ A).
+
+| Critère | Carte (1 kHz) | Co-simulation en équilibre | Co-simulation au repos |
+|:--|:--:|:--:|:--:|
+| $t_{90}$ ($\omega_L \geq 90$ rad/s) | 0,424 s | 0,404 s | 0,474 s |
+| Pic de $\omega_L$ | 109,9 rad/s à 0,81 s | 112,8 rad/s à 0,79 s | 108,0 rad/s à 0,85 s |
+| Creux de $\omega_L$ après l'échelon de couple | 89,0 rad/s à 0,28 s | 89,0 rad/s à 0,28 s | 89,0 rad/s à 0,28 s |
+| $i_a$ moyen à 5 N·m / à 10 N·m | 16,62 A / 33,71 A | 16,61 A / 33,71 A | 16,65 A / 33,71 A |
+| $\omega_L$ 5 s après l'échelon de couple | 99,48 rad/s | 99,47 rad/s | 99,48 rad/s |
+
+L'échelon de couple, qui part d'un régime permanent, se superpose à la co-simulation : même creux, au même instant, et même courant moyen. Le courant $i_a$ de la carte reste dans l'enveloppe de la co-simulation pendant les deux échelons, et sa moyenne et son écart-type concordent à 2 % près, même si l'acquisition à 1 kHz ne voit qu'un échantillon de l'oscillation du filtre LC tous les 100 pas. L'échelon de vitesse, lui, dépend de l'état des intégrateurs au départ : la carte se situe entre les deux conditions initiales de la co-simulation, avec un pic 2,8 rad/s (2,5 %) sous celui de la co-simulation en équilibre. Sur l'ensemble de l'essai, l'écart RMS de $\omega_L$ avec la co-simulation en équilibre est de 0,75 rad/s. Le détail et le script d'analyse sont dans `Env Claude/INTEGRATION/validation/ANALYSE_VALIDATION.md`, section 6.
+
+![Validation à 1 kHz : ωL et ia de la carte, reçus par l'interface, superposés à la co-simulation en équilibre, pour l'échelon de vitesse et l'échelon de couple](fig/validation-soc-1khz.png){#fig-validation-1khz width=100%}
 
 ## Échelon de consigne de vitesse
 

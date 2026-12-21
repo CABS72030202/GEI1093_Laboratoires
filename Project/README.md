@@ -60,7 +60,7 @@ Plus simple : `vitis/scripts/lancer_essai.bat` fait les étapes 2 à 5 et vérif
 
 1. Lancez `python interface.py -c` dans `Project/python`, puis cliquez sur *Connecter*. Au premier lancement, Windows demande d'autoriser Python dans le pare-feu : acceptez pour les réseaux privés;
 2. Entrez une consigne de 100 rad/s, puis cliquez sur *Envoyer*. Une dizaine de secondes plus tard, entrez un couple de 10 N·m, puis cliquez de nouveau sur *Envoyer*;
-3. Vérifiez que la liaison est « active », que le nombre d'échantillons perdus reste à 0, et que la réponse ressemble à celle de l'essai du 20 décembre (`python/validation/essai_carte_100rads_10Nm.csv`) : $\omega_L$ atteint 90 rad/s en environ 0,6 s, puis descend à environ 89 rad/s lors de l'échelon de couple et revient à 100 rad/s en environ 4 s;
+3. Vérifiez que la liaison est « active », que le nombre d'échantillons perdus reste à 0, et que la réponse ressemble à celle de la validation du 20 décembre (`Env Claude/INTEGRATION/validation/ANALYSE_VALIDATION.md`, section 6) : $\omega_L$ atteint 90 rad/s en environ 0,42 s avec un pic d'environ 110 rad/s, puis descend à 89 rad/s lors de l'échelon de couple;
 4. Cliquez sur *Enregistrer en CSV…* pour garder les mesures.
 
 Pour une validation, partez d'un lancement neuf (*Run* avec *Reset entire system*) : un essai précédent laisse les intégrateurs des PI chargés, et la réponse est alors plus lente.
