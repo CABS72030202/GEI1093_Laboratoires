@@ -412,7 +412,7 @@ Les mesures ont été faites en deux temps. Le mode TEST (échanges seuls, sans 
 ## Résultats
 
 | Unité | Tâche | Pas exigé | Pas retenu | Exécution pire cas | Latence de communication |
-|:-------|:-----------------|:-----------|:---------------|:-----------------|:---------------------------|
+|:-----------|:----------------|:---------|:--------------|:---------------|:-----------------------|
 | FPGA | Modèle électronique | 200 ns | 200 ns | 110 ns (11 cycles à 100 MHz) | Valeurs figées 20 ns avant la capture par `sync_core` |
 | FPGA | MLI | 50 µs (20 kHz) | 50 µs (250 pas de 200 ns) | Matériel, sans calcul | Rapport cyclique appliqué à la période suivante |
 | FPGA | Base de temps (`sync_core`) | — | 10 µs | 1 cycle (10 ns) | Impulsion d'interruption de 160 ns |
