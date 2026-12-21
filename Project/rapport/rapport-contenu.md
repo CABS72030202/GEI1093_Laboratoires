@@ -56,7 +56,7 @@ Le cœur est écrit en VHDL : `sim_buck_pkg.vhd` (matrices et coefficients en vi
 Le choix de l'architecture dépend de la structure du calcul. Un pas compte 5 produits scalaires de 4 termes ($y_1$, trois lignes d'état, $i_a$), soit 20 multiplications 36 × 36 bits, dont 16 dépendent de la décision de la diode. Il doit tenir en 20 cycles de 10 ns. Nous avons implémenté et mesuré trois architectures (@tbl-architectures), qui donnent toutes les mêmes résultats bit pour bit en simulation.
 
 | Architecture | Principe | Cycles par pas | WNS à 100 MHz | DSP | LUT | Registres |
-|:-------------|:----------------------------------|:--------:|:----------:|:---------:|:-------:|:---------:|
+|:-----------------|:-------------------------------|:--------:|:----------:|:---------:|:-------:|:---------:|
 | Sans optimisation | Tout le pas dans un seul cycle | 1 | −6,384 ns (échec) | 49 | 3 243 | 833 |
 | Parallèle (retenue) | 4 multiplicateurs pour $y_1$, puis 16 en parallèle pour les 4 lignes, avec des registres entre les étages | 11 | +4,780 ns | 82 (38 %) | 3 033 | 3 882 |
 | Pipeline | 4 multiplicateurs réutilisés pour les 5 calculs | 17 | +5,357 ns | 20 (9,3 %) | 1 421 | 1 627 |
@@ -96,7 +96,7 @@ Le @tbl-implementation donne le résultat de l'implémentation du système compl
 
 La @fig-buck montre le modèle du FPGA en régime établi : la commutation de S et de D, et l'ondulation de $i_L$ (environ 12 A crête à crête) et de $v_C$.
 
-![Formes d'onde du modèle du buck en régime établi](fig/buck-formes-onde.png){#fig-buck}
+![Formes d'onde du modèle du buck en régime établi](fig/buck-formes-onde.png){#fig-buck width=85%}
 
 ## Modèle mécanique (ARM Cortex-A53)
 
@@ -261,7 +261,7 @@ L'interface graphique s'exécute sur le PC hôte. Elle reçoit les mesures envoy
 Le format des paquets est celui du code de la partie 3. Les échanges utilisent UDP : une perte de paquet ne fait que retirer quelques points des graphiques, alors que TCP retarderait toutes les données suivantes pour retransmettre le paquet perdu, ce qui nuirait à l'affichage en temps réel. Les nombres sont codés en virgule flottante de 32 bits en little-endian, l'ordre natif de l'ARM et du PC, ce qui évite toute conversion du côté de la carte.
 
 | Sens | Port | Contenu | Taille |
-|:-----------|:-------------------------:|:-----------------------------------------------|:-----------:|
+|:----------------|:---------------------:|:---------------------------------------------|:-----------:|
 | PC → carte | 5005 | Consigne $\omega_L^*$ [rad/s] et couple résistif $T_L$ [N·m] | 8 octets |
 | Carte → PC | Port source de la commande | $N$ fois $(t, i_a, \omega_m, \omega_L)$, sans en-tête | $16N$ octets |
 
@@ -435,6 +435,10 @@ Les temps des unités synchronisées sont mesurés avec le compteur libre de 64 
 Chaque cœur met à jour ses statistiques à chaque pas (minimum, moyenne, maximum) dans la mémoire partagée, et l'A53 les affiche une fois par seconde. Le pire cas est le maximum observé sur toute la durée de la mesure. Les statistiques sont remises à zéro après le démarrage, base de temps arrêtée, pour exclure la phase de lancement par le débogueur : le premier appel, caches vides, atteignait 6,46 µs sur l'A53, une valeur qui ne revient plus ensuite.
 
 Les mesures ont été faites en deux temps. Le mode TEST (échanges seuls, sans calcul des modèles, 36 s) a d'abord mesuré le coût de la synchronisation seule. Les pires cas retenus viennent ensuite d'un essai d'endurance avec les vrais modèles, d'environ 16 h, soit environ 5,7 milliards de pas. Le R5 n° 0 est mesuré avec le compteur de cycles PMU du Cortex-R5 (`CCNT` à 500 MHz, résolution de 2 ns), qui n'ajoute aucun accès AXI. Les temps de l'interface Python sont mesurés sur le PC (@tbl-temps-interface).
+
+```{=latex}
+\needspace{20\baselineskip}
+```
 
 ## Résultats
 
