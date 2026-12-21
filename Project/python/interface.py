@@ -99,7 +99,9 @@ class FenetrePrincipale(QtWidgets.QMainWindow):
             graph.setClipToView(True)
             graph.setDownsampling(auto=True, mode="peak")
             for c in champs:
-                self.courbes[c] = graph.plot(pen=pg.mkPen(COULEURS[c], width=1.5), name=NOMS[c])
+                # Trait de 1 pixel : avec un trait plus épais, Qt trace beaucoup plus lentement
+                # et, avec une fenêtre de 25 s ou plus, l'interface ne répondait plus à la saisie.
+                self.courbes[c] = graph.plot(pen=pg.mkPen(COULEURS[c], width=1), name=NOMS[c])
         self.ligne_consigne = pg.InfiniteLine(
             angle=0, pen=pg.mkPen("#888888", width=1, style=QtCore.Qt.PenStyle.DashLine))
         self.graph_w.addItem(self.ligne_consigne)
