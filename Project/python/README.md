@@ -38,3 +38,5 @@ python tests.py
 Le protocole est décrit dans `PROTOCOLE.md`.
 
 `validation/mesures_simulateur.csv` : export de l'interface avec le simulateur, utilisé pour la figure `rapport/fig/python-validation-simulateur.png`.
+
+`validation/essai_carte_100rads_10Nm.csv` : essai avec la carte du 20 décembre (0 → 100 rad/s, puis 5 → 10 N·m), utilisé pour la figure `rapport/fig/python-carte-echelons.png`. `capture_fenetre.ps1` enregistre une image de la fenêtre de l'interface pour le rapport.

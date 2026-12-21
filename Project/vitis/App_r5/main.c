@@ -75,6 +75,22 @@ static void configure_phy_100m_fd(struct netif *netif)
 		reg4 |= 0x0180U;         /* Annoncer 100M FD + 100M HD (garde Pause/selector) */
 		XEmacPs_PhyWrite(xemacp, phy_addr, 4U, reg4);
 
+		/* Activer les delais internes RGMII du KSZ9131 (MMD 2, reg. 76 = RXC DLL,
+		 * reg. 77 = TXC DLL, bit 12 = 0). Au demarrage, le TXC DLL est contourne
+		 * (0x16D1) : les trames emises par la carte arrivent alors corrompues au PC
+		 * (la carte recoit les requetes ARP mais le PC ne recoit aucune reponse). */
+		for (u16 reg = 76U; reg <= 77U; reg++) {
+			u16 dll = 0U;
+			XEmacPs_PhyWrite(xemacp, phy_addr, 13U, 0x0002U);
+			XEmacPs_PhyWrite(xemacp, phy_addr, 14U, reg);
+			XEmacPs_PhyWrite(xemacp, phy_addr, 13U, 0x4002U);
+			XEmacPs_PhyRead(xemacp, phy_addr, 14U, &dll);
+			XEmacPs_PhyWrite(xemacp, phy_addr, 13U, 0x0002U);
+			XEmacPs_PhyWrite(xemacp, phy_addr, 14U, reg);
+			XEmacPs_PhyWrite(xemacp, phy_addr, 13U, 0x4002U);
+			XEmacPs_PhyWrite(xemacp, phy_addr, 14U, (u16)(dll & (u16)(~0x1000U)));
+		}
+
 		/* Relancer l'auto-negociation SANS soft-reset (0x8000) */
 		XEmacPs_PhyWrite(xemacp, phy_addr, 0U, 0x1200U);
 	}
