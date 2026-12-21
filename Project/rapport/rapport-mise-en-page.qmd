@@ -48,7 +48,7 @@ format:
           \renewcommand{\listtablename}{Liste des tableaux}
           \pretocmd{\tableofcontents}{\clearpage\phantomsection\addcontentsline{toc}{section}{\contentsname}}{}{}
           \pretocmd{\listoffigures}{\clearpage\phantomsection\addcontentsline{toc}{section}{\listfigurename}}{}{}
-          \pretocmd{\subsection}{\needspace{9\baselineskip}}{}{}
+          \pretocmd{\subsection}{\needspace{14\baselineskip}}{}{}
           \pretocmd{\subsubsection}{\needspace{7\baselineskip}}{}{}
           \pretocmd{\listoftables}{\clearpage\phantomsection\addcontentsline{toc}{section}{\listtablename}}{}{}
         }
