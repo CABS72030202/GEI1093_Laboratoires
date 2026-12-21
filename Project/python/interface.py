@@ -10,13 +10,21 @@ from __future__ import annotations
 
 import argparse
 import math
+import os
 import socket
 import sys
 import time
 
 import numpy as np
+
+# Qt : PySide6 de préférence ; PyQt5 si PySide6 ne se charge pas (par exemple avec
+# Anaconda, dont les bibliothèques C++ sont trop anciennes pour PySide6 récent).
+try:
+    from PySide6 import QtCore, QtWidgets
+except ImportError:
+    os.environ["PYQTGRAPH_QT_LIB"] = "PyQt5"
+    from PyQt5 import QtCore, QtWidgets
 import pyqtgraph as pg
-from PySide6 import QtCore, QtWidgets
 
 import protocole as p
 from synchro import HorlogeCarte, JournalConsignes
@@ -57,7 +65,8 @@ class FenetrePrincipale(QtWidgets.QMainWindow):
         self.horloge = HorlogeCarte()
         self.journal = JournalConsignes()
         self.dernier_t: float | None = None
-        self.nb_paquets = self.nb_perdus = self.nb_rejetes = 0
+        self.nb_paquets = self.nb_perdus = self.nb_rejetes = self.nb_ignores = 0
+        self.ip_source = ip_carte
         self.derniere_reception = 0.0
         self.unite_trmin = False
 
@@ -90,7 +99,9 @@ class FenetrePrincipale(QtWidgets.QMainWindow):
             graph.setClipToView(True)
             graph.setDownsampling(auto=True, mode="peak")
             for c in champs:
-                self.courbes[c] = graph.plot(pen=pg.mkPen(COULEURS[c], width=1.5), name=NOMS[c])
+                # Trait de 1 pixel : avec un trait plus épais, Qt trace beaucoup plus lentement
+                # et, avec une fenêtre de 25 s ou plus, l'interface ne répondait plus à la saisie.
+                self.courbes[c] = graph.plot(pen=pg.mkPen(COULEURS[c], width=1), name=NOMS[c])
         self.ligne_consigne = pg.InfiniteLine(
             angle=0, pen=pg.mkPen("#888888", width=1, style=QtCore.Qt.PenStyle.DashLine))
         self.graph_w.addItem(self.ligne_consigne)
@@ -183,6 +194,7 @@ class FenetrePrincipale(QtWidgets.QMainWindow):
             QtWidgets.QMessageBox.critical(self, "Connexion", f"Impossible d'ouvrir le port : {err}")
             return
         self.sock = sock
+        self.ip_source = self.champ_ip.text().strip()
         self.dernier_t = None
         self.horloge.reinitialiser()
         self.derniere_reception = time.monotonic()
@@ -235,11 +247,16 @@ class FenetrePrincipale(QtWidgets.QMainWindow):
     def _recevoir(self):
         while self.sock is not None:
             try:
-                paquet = self.sock.recv(2048)
+                paquet, (ip_source, _port) = self.sock.recvfrom(2048)
             except BlockingIOError:
                 return
             except OSError:
                 return
+            if ip_source != self.ip_source:
+                # Ignorer tout autre émetteur (par exemple le simulateur resté ouvert
+                # sur le PC, qui envoie lui aussi sur le port du PC)
+                self.nb_ignores += 1
+                continue
             try:
                 ech = p.decoder_mesures(paquet)
             except ValueError:
@@ -317,7 +334,8 @@ def exporter_csv(chemin: str, d: np.ndarray, journal: JournalConsignes) -> int:
     entete = ("# w_ref et T_load : consignes envoyees par l'interface, datees dans le temps de la carte "
               "(estimation de l'horloge de la carte, precision de quelques ms)\n"
               "t [s],ia [A],wm [rad/s],wL [rad/s],w_ref [rad/s],T_load [N.m]")
-    np.savetxt(chemin, colonnes, delimiter=",", header=entete, comments="", fmt="%.6g")
+    np.savetxt(chemin, colonnes, delimiter=",", header=entete, comments="",
+               fmt=["%.4f", "%.6g", "%.6g", "%.6g", "%.6g", "%.6g"])   # t au 0,1 ms près
     return len(d)
 
 

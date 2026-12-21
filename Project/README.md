@@ -44,6 +44,8 @@ Le matériel est déjà prêt : `Env Claude/INTEGRATION/Zuboard_Vivado/design_1_
 
 Le détail et les justifications de ces choix sont dans `Env Claude/INTEGRATION/MODIFICATIONS_INTEGRATION.md`, section 4.
 
+Plus simple : `vitis/scripts/creer_espace.bat` fait toutes ces étapes sans ouvrir Vitis (voir `vitis/README.md`).
+
 ### 3. Lancer la carte
 
 1. Reliez la ZUBoard au PC par le câble USB (JTAG et console) et par le câble Ethernet, puis mettez-la sous tension;
@@ -52,11 +54,13 @@ Le détail et les justifications de ces choix sont dans `Env Claude/INTEGRATION/
 4. Dans *Xilinx > XSCT Console*, corrigez la variable `ELF_R5` au début de `Env Claude/INTEGRATION/lancer_r5.tcl` selon votre espace de travail, puis lancez `source <repo>/Project/Env Claude/INTEGRATION/lancer_r5.tcl`. Après la mise sous tension, le R5 n° 1 s'arrête sur une erreur des TCM : le script les initialise et le relance seulement s'il est bloqué;
 5. Vérifiez les consoles : l'A53 affiche une fois par seconde `manques 0` et `depass. 0`, et le R5 n° 0 affiche `[Partie 3] OCM prete !`.
 
+Plus simple : `vitis/scripts/lancer_essai.bat` fait les étapes 2 à 5 et vérifie le ping. Le journal est dans `lancer_essai.log`.
+
 ### 4. Lancer l'interface
 
 1. Lancez `python interface.py -c` dans `Project/python`, puis cliquez sur *Connecter*. Au premier lancement, Windows demande d'autoriser Python dans le pare-feu : acceptez pour les réseaux privés;
 2. Entrez une consigne de 100 rad/s, puis cliquez sur *Envoyer*. Une dizaine de secondes plus tard, entrez un couple de 10 N·m, puis cliquez de nouveau sur *Envoyer*;
-3. Vérifiez que la liaison est « active », que le nombre d'échantillons perdus reste à 0, et que la réponse ressemble à celle de la co-simulation : $\omega_L$ atteint 90 rad/s en environ 0,45 s, avec un pic d'environ 107 rad/s;
+3. Vérifiez que la liaison est « active », que le nombre d'échantillons perdus reste à 0, et que la réponse ressemble à celle de la validation du 20 décembre (`Env Claude/INTEGRATION/validation/ANALYSE_VALIDATION.md`, section 6) : $\omega_L$ atteint 90 rad/s en environ 0,42 s avec un pic d'environ 110 rad/s, puis descend à 89 rad/s lors de l'échelon de couple;
 4. Cliquez sur *Enregistrer en CSV…* pour garder les mesures.
 
 Pour une validation, partez d'un lancement neuf (*Run* avec *Reset entire system*) : un essai précédent laisse les intégrateurs des PI chargés, et la réponse est alors plus lente.
@@ -70,3 +74,7 @@ Pour une validation, partez d'un lancement neuf (*Run* avec *Reset entire system
 | Le R5 n° 0 se fige au lancement des trois cœurs | `USE_AMP` absent sur le R5 n° 1 | Ajoutez `-DUSE_AMP=1` au BSP de `Platform_R5_1`, puis recompilez |
 | Le compteur de pas du R5 n° 1 reste figé | Erreur des TCM après la mise sous tension | Relancez `lancer_r5.tcl` |
 | Les vitesses restent à 0, mais les consoles défilent | `SYNC_TEST_MODE` encore à 1 | Mettez 0 dans les deux `sync_shared.h`, puis recompilez |
+| Le ping répond « Destination host unreachable », alors que le lien est actif | Délai d'émission RGMII désactivé sur la puce Ethernet | Vérifiez que `App_r5` contient la correction de `configure_phy_100m_fd()` ; `vitis/scripts/lire_phy.bat` doit afficher `TXDLL=06d1` |
+| Temps aberrants ou milliards d'échantillons perdus | Un autre programme (simulateur) envoie aussi sur le port 5006 | L'interface ignore les paquets qui ne viennent pas de l'IP de la carte ; fermez le simulateur |
+| `ImportError: DLL load failed while importing QtCore` avec Anaconda | PySide6 trop récent pour les bibliothèques d'Anaconda | L'interface utilise alors PyQt5 (fourni avec Anaconda) |
+| Les champs de l'interface réagissent lentement | Fenêtre de temps très longue : le tracé occupe l'interface (corrigé en partie : trait de 1 pixel) | Gardez une fenêtre de 10 s, ou cochez *Figer l'affichage* le temps de saisir la consigne |

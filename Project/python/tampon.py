@@ -40,8 +40,10 @@ class Tampon:
         """
         if self.n < 2:
             return self.derniers()
-        t1, t2 = self.derniers(2)["t"]
-        periode = max(float(t2 - t1), 1e-6)
+        # Période moyenne sur les 50 derniers échantillons : avec t en float32, deux
+        # échantillons voisins peuvent avoir le même temps après quelques heures.
+        recents = self.derniers(min(self.n, 50))["t"]
+        periode = max(float(recents[-1] - recents[0]) / (len(recents) - 1), 1e-6)
         d = self.derniers(int(duree / periode * 1.1) + 2)
         return d[np.searchsorted(d["t"], d["t"][-1] - duree):]
 
